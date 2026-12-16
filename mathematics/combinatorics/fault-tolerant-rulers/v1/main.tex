@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\ResearchSetup{A missing aperture for 22 sensors with one failure}{Adrián Castro}{A missing aperture for 22 sensors}{Combinatorics}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\feas}{\mathcal D}
+\newcommand{\site}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\tabhead}[2]{\par\medskip\refstepcounter{table}\label{#1}%
+  {\small\noindent\textbf{Table \thetable.}\enspace #2\par}\nobreak\smallskip}
+\newcommand{\shortrow}[1]{\par\nobreak\smallskip
+  {\centering\small\(\displaystyle #1\)\par}\nobreak\smallskip}
+\newcommand{\figsite}[3]{\put(#1,#2){\circle*{5.7}}%
+  \put(#1,#2){\makebox(0,0)[t]{\raisebox{-13pt}[0pt][0pt]{\strut #3}}}}
+\newcommand{\pairline}[2]{\put(#1,#2){\line(1,0){144}}%
+  \put(#1,#2){\makebox(144,0)[b]{\raisebox{4pt}{36}}}}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+Place 22 sensors at distinct integer positions with the endpoints exactly \(D\) units apart. Can every distance from 1 to \(D-1\) still be measured after any one sensor is lost? The answer is yes at 86, no at 87 and yes at 88. We give explicit placements and a computer-assisted exclusion. At 87 there are exactly 15 reflection classes with at least two pairs at each required distance. In every class some deletion destroys a distance at most 36. At 88 the robust layout is unique up to translation and reflection. Call an infeasible aperture between two feasible ones at fixed population a gap. No gap occurs below 87 or with fewer than 22 sensors. Thus stopping an increasing search at the first infeasible aperture can miss the optimum.
+\end{abstract}
+
+\section{Exact separation and guaranteed range}\label{sec:question}
+
+Suppose a rail of length 87 must carry 22 sensors, one at each end. Protecting distance 86 is easy. Place sensors at 1 and 86 to get the disjoint pairs \((0,86)\) and \((1,87)\). The difficulty is to protect all shorter distances at the same time. This proves impossible, yet a rail one unit longer admits a layout protecting every distance through 87.
+
+Translate a set \(S\) of \(n\ge 2\) distinct integers so that \(\min S=0\) and \(\max S=D\). Its \emph{aperture} is this exact separation \(D\). Each pair \(a<b\) measures \(b-a\). Let \(G(S)\) be the largest integer \(r\ge 0\) such that, for every \(x\in S\), all distances in \([1,r]\) occur among the sites of \(S\setminus\{x\}\). Intervals are integral. Either endpoint can fail. The target uses the original span. Since only one pair measures \(D\), we have \(G(S)\le D-1\).
+
+Write \(\feas_n\) for the set of \emph{feasible} apertures, those admitting a layout with \(G(S)=D-1\). A \emph{gap} is an infeasible aperture strictly between two feasible ones for the same \(n\).
+
+\begin{theorem}[Computer-assisted]\label{thm:gap}
+For \(4\le n\le21\), \(\feas_n\) is an interval starting at \(n-1\). For 22 sensors,
+\[
+   \feas_{22}=[21,86]\cup\{88\}.
+\]
+At 88 the layout is unique up to translation and reflection. The least population admitting a gap is 22. The smallest gap over all populations is 87.
+\end{theorem}
+
+Let \(m(D)\) be the least population making \(D\) feasible. It exists for \(D\ge3\), since the full grid then works. For \(D=86,87,88\), respectively, \(m(D)\) is 22, 23, 22. With 22 sensors at those exact spans the best values of \(G\) are 85, 85, 87. If a rail supplies only an upper limit \(L\), every placement that fits still fits as \(L\) increases. Section~\ref{sec:first} also gives the optima under this cap.
+
+Two witnesses and the exclusion at 87 suffice to disprove a stopping rule. Uniqueness needs all candidates at 88. Maximality needs the larger lengths as well. Locating the first gap requires the intervening lengths and the smaller populations.
+
+\newpage
+\section{Witnesses and a local obstruction}\label{sec:examples}
+
+Let \(w_S(d)\) count pairs at distance \(d>0\), each counted once. A layout is \emph{double-covered} if \(w_S(d)\ge2\) for \(1\le d<D\). Two pairs can share a sensor~\cite{zhu17,liu19}. Wu et al.~\cite{wu}, steps 106--107, already require four distinct sites when a distance below the aperture occurs exactly twice.
+
+\begin{lemma}\label{lem:pair}
+A distance survives every single deletion if and only if two of its pairs have no common site.
+\end{lemma}
+\begin{proof}
+Disjoint pairs suffice. Conversely, edges of length \(d\) form disjoint paths within residue classes modulo \(d\). At least two edges are necessary. If the only two are \((x-d,x)\) and \((x,x+d)\), deleting \(x\) removes both. With at least three, take one edge from each of two paths or the first and third on one path.
+\end{proof}
+
+For \(0<d<D\), a sole pair has an interior endpoint, and the common site of two intersecting pairs is interior. Thus for \(n\ge4\) feasibility is equivalent to retaining every distance through \(D\) under every \emph{interior} deletion. The diameter always survives such a deletion. See Kubo~\cite[Lemma 1]{kubo}.
+
+\tabhead{tab:sites}{Three layouts with 22 sensors. Positions are in units of one grid spacing.}
+{\centering\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rll@{}}
+\toprule
+\(D\)& Positions & \(G\)\\
+\midrule
+86 & 0, 1, 2, 3, 4, 5, 6, 7, 16, 18, 27, 40, 48, 50, 57, 60, 67, 71, 78, 79, 85, 86 & 85 \\
+87 & 0, 1, 2, 3, 4, 5, 6, 36, 42, 46, 50, 53, 58, 60, 65, 67, 72, 74, 79, 81, 85, 87 & 85 \\
+88 & 0, 1, 2, 4, 6, 8, 10, 12, 27, 28, 32, 39, 52, 53, 66, 69, 72, 75, 82, 85, 87, 88 & 87 \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+
+Delete each mark in turn and form all differences of the remaining 21 marks. In the first and third rows all 20 interior deletions retain the entire interval, and either endpoint loss removes just the diameter. In the middle row the surviving prefixes have lengths 85 twice, 86 once and 87 nineteen times. The sole pair at distance 86 is \((1,87)\).
+
+\subsection{Why moving one endpoint cannot work}
+
+Remove 88 from the last row. Distance 86 has only \((1,87)\), forcing the replacement to be 86. But distance 36 has only \((39,75)\). To help, the new site would need a partner at 50 or 122. Neither is present.
+
+Alternatively, remove 0 and keep the interval \([1,88]\). Distance 85 has only \((2,87)\), forcing the replacement to be 3 or 86. Distance 28 has only \((4,32)\). The necessary partner at 31 or 58, respectively, is absent. This excludes all \(2\cdot67=134\) moves of one endpoint to a vacant site at span 87. The global search allows the whole layout to change.
+
+\par\medskip
+{\centering\small\setlength{\unitlength}{1pt}
+\begin{picture}(423,80)
+\linethickness{.65pt}
+\put(2,60){\makebox(45,0)[l]{\(D=86\)}}
+\pairline{76}{60}
+\pairline{260}{60}
+\figsite{76}{60}{4}
+\figsite{220}{60}{40}
+\figsite{260}{60}{50}
+\figsite{404}{60}{86}
+\put(2,20){\makebox(45,0)[l]{\(D=87\)}}
+\pairline{68}{20}
+\pairline{212}{20}
+\figsite{68}{20}{2}
+\put(209,17){\color{white}\rule{6pt}{6pt}}
+\put(209,17){\framebox(6,6){}}
+\put(212,20){\makebox(0,0)[t]{\raisebox{-13pt}[0pt][0pt]{\strut 38}}}
+\figsite{356}{20}{74}
+\end{picture}\par}
+\refstepcounter{figure}\label{fig:pairs}
+{\small\noindent\textbf{Figure \thefigure.}\enspace All pairs of length 36 in the first row of Table~\ref{tab:sites} and in class 5 of Table~\ref{tab:masks}, at the same grid spacing. Other sensors are omitted. Removing the square at 38 breaks both pairs in the second row.\par}
+
+\newpage
+\section{Excluding aperture 87 with both orientations}\label{sec:layers}
+
+We enumerate double-covered sets, then test each deletion. The search uses Kubo's capacity and shell-finalization arguments~\cite[Lemmas 3 and 4]{kubo}. We retain both orientations at every depth, starting with the \(\binom{86}{20}\) possible choices between 0 and 87.
+
+\subsection{A partition by depth}
+
+Initially only the endpoints are chosen. At depth \(j\), starting at 1, decide which of \(j,87-j\) to take. Try each subset that uses at most the remaining population and leaves enough space. Each interior determines one sequence of decisions. Once all marks have been placed, the remaining sites are vacant.
+
+Let \(T\) be the current set, \(t=|T|\) and \(r=22-t\). Two tests suffice to discard whole branches.
+
+\lead{The distance fixed at this step}At depth \(j\le43\), an edge of length \(87-j\) has its left end in \([0,j]\) and its right end in \([87-j,87]\). Each new site contributes exactly one such pair if chosen, with the opposite endpoint. The two new sites are only \(87-2j\) apart. No later site contributes. If \(i\) sites are selected in this step, reject the choice when
+\[
+                 w_T(87-j)+i<2 .
+\]
+
+\lead{The number of pairs still available}Before choosing the next layer, a partial set with \(r>0\) needs at least
+\[
+                 \sum_{d=1}^{86}\max\{0,2-w_T(d)\}
+\]
+additional pairs. Discard it if this exceeds \(\binom{22}{2}-\binom{t}{2}\). Each pair added later can contribute to at most one term. When \(r=0\), check all 86 distances against the accumulated counts. Induction on the remaining layers now shows that every double-covered layout reaches the output exactly once.
+
+\subsection{Checking the partition}
+
+At entry to depth \(j\), the interval \([j,87-j]\) contains \(88-2j\) sites. Before either test there are \(B(j,r)=\binom{88-2j}{r}\) completions with \(r\) sites left to place. For \(1\le j\le43\), partitioning subsets by their two outer positions gives
+\[
+ B(j,r)=B(j+1,r)+2B(j+1,r-1)+B(j+1,r-2),
+\]
+with impossible choices assigned weight zero. Charge a rejection at a newly fixed distance to the child. Charge a rejection for insufficient pairs to the parent at entry.
+
+Start with one arrival at \((1,20)\). Record five counts at each \((j,r)\). These are entries, immediate distance rejections, budget rejections, terminal failures and outputs. Arrivals equal entries plus immediate rejections. For \(r>0\), entries less budget rejections give the number \(E(j,r)\) of expansions. They contribute \(\binom{2}{i}E(j,r)\) arrivals at \((j+1,r-i)\) for each admissible \(i\in\{0,1,2\}\). For \(r=0\), each entry fails or is output.
+
+\lead{Reflection check}Reflection preserves each disposition. At odd diameter it fixes no site, so a partial set of odd size \(22-r\) cannot be symmetric. Each of the five counts in such a row is even. This assumes a reflection-invariant start and both orientations. Section~\ref{sec:audit} shows why even a balanced record need not be correct.
+
+\newpage
+\section{Why all fifteen classes fail}\label{sec:fifteen}
+
+\tabhead{tab:counts}{Partition of all interiors at aperture 87. Weight each disposition by \(B(j,r)\) at the row where it is charged. Both orientations are included.}
+{\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Disposition & Number of interiors\\
+\midrule
+Newly fixed distance has fewer than two pairs & 18,293,577,889,574,931,868 \\
+Too few pairs remain to meet the deficit & 163,803,192,779,049 \\
+All marks placed, multiplicity test fails & 8,210,534,408 \\
+All shorter distances occur at least twice & 30 \\
+\midrule
+Total & 18,293,741,700,978,245,355 \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+
+The search yields 30 distinct oriented sets. Reflection pairs them with no fixed point. We formed all surviving differences for each of the 660 single deletions. Every layout can lose a required distance. The exclusion rests on the exhaustive traversal in Section~\ref{sec:layers} and its execution. Table~\ref{tab:counts} alone cannot distinguish omitted branches from duplicates.
+
+\tabhead{tab:masks}{All double-covered classes at aperture 87. Bit \(p\) of each hexadecimal mask denotes site \(p\), with site 0 at the right. Each row uses the lexicographically smaller coordinate list. Deleting the indicated site destroys distance \(G+1\). The last columns give one minimum repair by addition and count all such repairs of that fixed layout.}
+{\centering\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rcrrrcr@{}}
+\toprule
+ID & Occupancy mask & \(G\)& Delete & Lost & Add & Ways\\
+\midrule
+1 & \site{C2424842844100100000FF} & 14 & 55 & 15 & 17 & 2 \\
+2 & \site{C3090A09028080400000FF} & 28 & 30 & 29 & 43 & 1 \\
+3 & \site{C2450505042081000000FF} & 20 & 66 & 21 & 9, 29 & 200 \\
+4 & \site{C51228204040404040407F} & 34 & 38 & 35 & 35 & 3 \\
+5 & \site{C31428204040404040407F} & 35 & 38 & 36 & 39 & 5 \\
+6 & \site{E0C140A04810040100407F} & 28 & 34 & 29 & 43 & 1 \\
+7 & \site{CA2448912140400000007F} & 18 & 67 & 19 & 7, 34 & 127 \\
+8 & \site{C30C304000040A1604003F} & 14 & 18 & 15 & 40 & 2 \\
+9 & \site{C6309808008102040A801F} & 19 & 67 & 20 & 37 & 2 \\
+10 & \site{E44440810204081020492F} & 9 & 11 & 10 & 38 & 2 \\
+11 & \site{F0303000C003000C0030CF} & 34 & 41 & 35 & 37 & 6 \\
+12 & \site{E631010800801A0049020F} & 6 & 9 & 7 & 7, 39 & 189 \\
+13 & \site{CCCC0001080208A003C00F} & 5 & 35 & 6 & 4, 37 & 134 \\
+14 & \site{CCCCC00000A0208070800F} & 26 & 47 & 27 & 42 & 5 \\
+15 & \site{CCD980000288040078000F} & 12 & 34 & 13 & 4, 9 & 167 \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+
+Class 5 has the largest \(G\). Its occupied sites are
+\shortrow{0,1,2,3,4,5,6,14,22,30,38,46,54,61,67,69,74,76,80,81,86,87}
+Its only pairs of length 36 are \((2,38)\) and \((38,74)\), as shown in Figure~\ref{fig:pairs}. Deleting 38 destroys 36. All distances through 35 survive every deletion.
+
+At exact aperture 87 the maximum of \(G\) over all layouts is 85 by Table~\ref{tab:sites} and the exclusion just proved. Restricting the optimization to layouts double-covered at \emph{every} distance from 1 to 86 gives 35. Requiring only that 86 survive in addition to the guaranteed prefix gives a third optimum, 83. The following layout protects 1 through 83 and 86, but has no pair at 84.
+\shortrow{0,1,4,7,10,13,16,19,22,27,49,51,53,58,62,63,79,81,82,83,86,87}
+Section~\ref{sec:audit} rules out a longer prefix while protecting 86.
+
+
+\newpage
+\section{A second search for general apertures}\label{sec:general}
+
+The second traversal handles both odd and even apertures. Both searches use the same necessary multiplicities and the capacity bound of Kubo~\cite[Lemma 3]{kubo}.
+
+\subsection{Boundary choices and symmetry}
+
+For \(D<14\), try every subset of \(n-2\) interior sites up to reflection. Otherwise the two pairs of length \(D-1\) force \(0,1,D-1,D\). Record occupancy at depths 0 through 6 from each end in two seven-bit masks, with the endpoint in bit zero. The two bands are disjoint. Reject choices using more than \(n\) marks or failing double coverage at any distance in \([D-6,D-1]\). No deeper mark can affect these distances.
+
+Keep a boundary pair if its left mask is numerically at most its right mask. Reflection exchanges unequal masks. For equal masks the interior search retains \emph{both} orientations. After completion choose the lexicographically smaller coordinate list for each class. At 87, enumerating all \(2^{12}\) boundary choices with both endpoints fixed gives 489 ordered pairs passing the six tests. Eleven have identical masks, leaving \((489+11)/2=250\) search blocks.
+
+\subsection{Choosing the next mark}
+
+Maintain the sets \(U\) of distances with fewer than two pairs and \(V\subseteq U\) of distances with none, restricted to \([1,D-1]\). Let \(P,Q\) be the distances from a new mark to previously placed sites on its two sides. Each side contributes at most one pair per distance. Hence
+\[
+ U'=\bigl(U\setminus(P\cup Q)\bigr)\cup\bigl(V\setminus(P\cap Q)\bigr),
+ \qquad V'=V\setminus(P\cup Q).
+\]
+These are Kubo's threshold updates~\cite[Lemma 6]{kubo} in complementary form. On \([1,D-1]\), \(U\) complements his set of distances seen at least twice and \(V\) the set seen at least once. The pair deficit is \(|U|+|V|\).
+
+The undecided interval starts at \([\ell,h]=[7,D-7]\). Try the left site if \(D-\ell\ge h\), the right one otherwise. Recurse with this site selected, then remove it from consideration and continue the loop. Each completion has a unique first selected site in this order. Reject insufficient room. For nonempty \(U\), let \(d=\max U\). Any new pair must touch the undecided interval, so it has length at most \(\max(D-\ell,h)\). Stop if \(d\) exceeds this value.
+
+\lead{An order-dependent rejection}The two reaches \(D-\ell\) and \(h\) start equal. Both the recursive call and the continuation of the loop reduce a maximal reach by one. Thus \mbox{\(|D-\ell-h|\le1\)} holds before every test. If \(2d>D\), \(d\in V\) and \(\min(D-\ell,h)<d\), reject. The larger reach is then at most \(d\). At most one undecided site can supply this distance, at the end of the interval attaining equality. It cannot have two neighbours at distance \(d>D/2\).
+
+With one mark left, intersect the remaining interval with the sites having a chosen neighbour at each distance in \(U\). Require both neighbours for distances in \(V\). This gives exactly the possible last sites since every new pair must use the final mark. With no mark left, accept for the deletion test exactly when \(U\) is empty.
+
+At 87 the 250 blocks took 16,214,738,230 recursive visits. Ten blocks emitted the 15 classes of Table~\ref{tab:masks}. Restoring reflections gave exactly the 30 oriented layouts of Section~\ref{sec:layers}.
+
+\lead{Why the order matters}Take the artificial state \(D=20\), \([\ell,h]=[7,11]\) and \(T=\{0,1,3,5,14,16,18,19,20\}\). The largest deficient distance is 12 and it is absent. The rule would reject, yet adding \(7,8,10\) gives a robust layout with pairs \((7,19)\) and \((8,20)\) at 12. The reaches differ by two, so this state is unreachable here.
+
+\newpage
+\section{Locating the first gap}\label{sec:first}
+
+Suppose \(D\ge2\) and \(w_S(d)\ge2\) through \(R=D-1\). The diameter pair is unused, so \(2R+1\le\binom{n}{2}\). The Fourier argument for difference bases~\cite{leech} gives, for any real \(u\),
+\[
+ 0\le\left|\sum_{x\in S}e^{iux}\right|^2
+  =n^2-2\sum_{d>0} w_S(d)(1-\cos(du))
+  \le n^2-4\sum_{d=1}^R(1-\cos(du)).
+\]
+Set \(u=3\pi/(2R+1)\). Now \(0<u/2\le\pi/2\), so the sine is positive. The geometric sum gives \(1+2\sum_{d=1}^R\cos(du)=-1/\sin(u/2)\). Using \(\sin z<z\) for \(z>0\) and \(\pi<22/7\) yields
+\[
+ n^2\ge 2\left(2R+1+\frac{1}{\sin(u/2)}\right)>\frac{80}{33}(2R+1).
+\]
+Let \(B_n\) be the largest \(D\) passing the pair bound and the last strict rational inequality. Both tests apply even to double coverage. All lengths used below satisfy \(D\ge3\).
+
+\tabhead{tab:frontier}{Largest feasible aperture \(D_n\), number \(a_n\) of robust classes there, largest double-covered aperture \(W_n\) and search ceiling \(B_n\). The two maxima through 21 agree with Kubo~\cite[Table 2]{kubo}.}
+{\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{\hspace{25pt}}rrrrr@{}}
+\toprule
+\(n\)&\(D_n\)&\(a_n\)&\(W_n\)&\(B_n\)&\(n\)&\(D_n\)&\(a_n\)&\(W_n\)&\(B_n\)\\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+4 & 3 & 1 & 3 & 3 & 14 & 36 & 2 & 37 & 40 \\
+5 & 4 & 1 & 5 & 5 & 15 & 42 & 1 & 43 & 46 \\
+6 & 6 & 2 & 7 & 7 & 16 & 47 & 2 & 48 & 53 \\
+7 & 9 & 2 & 10 & 10 & 17 & 53 & 1 & 54 & 60 \\
+8 & 12 & 2 & 13 & 13 & 18 & 59 & 1 & 60 & 67 \\
+9 & 15 & 1 & 16 & 17 & 19 & 66 & 2 & 66 & 74 \\
+10 & 19 & 2 & 20 & 21 & 20 & 72 & 4 & 73 & 82 \\
+11 & 22 & 14 & 23 & 25 & 21 & 79 & 3 & 80 & 91 \\
+12 & 26 & 20 & 27 & 30 & 22 & 88 & 1 & 88 & 100 \\
+13 & 32 & 1 & 32 & 35 &  &  &  &  &  \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+For each \(n\) in Table~\ref{tab:frontier}, search from \(B_n\) down to the first robust success, including that aperture. This gives 108 queries, nine with \(D<14\). For \(n=22\) the search excludes 89 through 100 and returns four double-covered classes at 88, just one robust (Table~\ref{tab:unique}). To detect a gap we must check \emph{every} aperture from \(n-1\) to \(D_n\). We verified 480 witnesses by all 8,351 individual deletions. The only missing entry, \((22,87)\), was excluded separately in Sections~\ref{sec:layers}--\ref{sec:general}.
+
+Fewer than four sensors cannot protect a positive distance by Lemma~\ref{lem:pair}. For \(n>22\) and \(n-1\le D\le86\), add \(n-22\) vacant sites to the 22-sensor witness at \(D\). Adding sites preserves all disjoint pairs. Thus no smaller interior gap occurs for any population.
+\end{proof}
+
+\lead{Minimum population}At 87, add 17 to class 1 to obtain the 23-sensor witness
+\shortrow{0,1,2,3,4,5,6,7,17,28,40,46,50,55,57,62,67,70,73,78,81,86,87}
+Since \(D_{21}=79\) and all earlier maxima are smaller, \(m(86),m(87),m(88)\) are \(22,23,22\). For \(D\ge3\), \(m(D+1)\le m(D)+1\). Append \(D+1\) to an optimal layout. The pairs \((0,D)\) and \((1,D+1)\) are disjoint since site 1 was compulsory. All shorter distances remain protected. The example shows that the minimum can also fall.
+
+\lead{Span limit}For 22 sensors the best guarantees at \(L=86,87,88,89\) are \(85,85,87,87\). Since \(G(S)\le D-1\), attaining \(L-1\) under \(D\le L\) requires feasibility at \(D=L\). The witnesses at 86 and 88 suffice for the lower bounds.
+
+
+\newpage
+\section{Checking the conclusions separately}\label{sec:audit}
+
+\tabhead{tab:unique}{All double-covered classes at aperture 88, in the convention of Table~\ref{tab:masks}. Each failure is witnessed by a deletion and a lost distance. The last row is the third layout in Table~\ref{tab:sites}.}
+{\centering\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}crrr@{}}
+\toprule
+Occupancy mask & \(G\)& Delete & Lost\\
+\midrule
+\site{181848488882201000000FF} & 26 & 32 & 27 \\
+\site{19803300110010508000F0F} & 33 & 34 & 34 \\
+\site{19B3300000510080078000F} & 12 & 35 & 13 \\
+\site{1A409240030008118001557} & 87 & -- & -- \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+
+At 88 the general search took 10,285,187,412 recursive visits across 250 blocks. We tested all 176 deletions of the eight oriented layouts. Only the last class preserves every distance through 87. Uniqueness also requires completeness of the enumeration at 88.
+
+For a shorter check of existence, the supplement contains one layout per aperture from 3 to 88, using 23 sensors at 87. Filling vacant sites in these 86 layouts covers all 480 positive cases through \(n=22\), independently of the upper exclusions.
+
+\subsection{Protecting distance 86 at aperture 87}
+
+Suppose 22 sensors give \(G\ge84\) and distance 86 survives. Sites 1 and 86 are forced. They supply a pair at 85. A second pair would give double coverage throughout, impossible for this \(G\) by Table~\ref{tab:masks}. Hence 2 and 85 are vacant. The only possible pairs at 84 are \((0,84)\) and \((3,87)\), forcing sites 3 and 84.
+
+Omit distance 85 from \(U,V\) and the boundary tests. With these restrictions there are 43 ordered boundaries, five equal, giving 24 blocks. They yield one class. Boundary order gives \site{DB4920012001200120481B}, with only \((0,40)\) and \((40,80)\) at distance 40. Deleting 40 destroys both. The smaller coordinate list is its reflection \site{D8120480048004800492DB}, which loses 40 on deleting 47.
+
+The layered search starts at depth 4 with the six forced sites and credits a second pair at 85 to exempt it. It returns the same two orientations. This rules out \(G\ge84\) under the extra condition. The witness in Section~\ref{sec:fifteen} attains 83.
+
+\subsection{What the counts check}
+
+In rows \((42,1)\) and \((43,1)\) of the record at 87, add \((t,-t,t)\) to the counts of entries, immediate distance rejections and pair-budget rejections. Take \(t=-1\) and \(t=2\), respectively. Arrivals and expansions are unchanged. The completion weights are 4 and 2, so the changes also cancel in Table~\ref{tab:counts}. The first row violates parity. Doubling both changes evades every one of these checks. Neither balance nor parity can establish which branches were visited or whether a rejection was justified.
+
+The original counts pass the parity test in all 142 applicable rows at 87 and all 125 in the restricted search. Its starting set \(\{0,1,3,84,86,87\}\) is reflection-invariant.
+
+\lead{Integer sizes}At a given depth, partial choices have disjoint, nonempty sets of completions before distance tests. Each count is at most \(\binom{86}{20}<2^{64}\), though the total in Table~\ref{tab:counts} exceeds the signed 64-bit limit. In Section~\ref{sec:general} a block leaves at most 87 sites and 18 marks to choose. Visits correspond to distinct subsets, as do completed layouts. Each counter is bounded by \(\sum_{i=0}^{18}\binom{87}{i}<2^{64}\). We use unsigned 64-bit counters and arbitrary precision for weighted sums.
+
+\newpage
+\section{Interpretation and previous results}\label{sec:prior}
+
+\subsection{The stopping rule}
+
+Liu and Vaidyanathan~\cite[problem (P1)]{asilomar} require a complete difference interval and only two essential sensors, the endpoints. Lemma~\ref{lem:pair} gives the equivalent feasibility test. Zhu et al.~\cite[Section III-D, (13)]{zhu17} call for a strict double difference basis. Here the target is \([1,D-1]\) and the diameter is fixed at \(D\).
+
+Kunchala and Patwari~\cite[Section 3.3]{leap} take the last successful aperture as optimal when the next stage fails. Patwari et al.~\cite[Section IV-C]{discover} also describe stopping at the first unsuccessful stage. Jung~\cite[p.~2]{jung} questions the evidence for stopping. Kubo~\cite[Section 4]{kubo} explicitly warns that one exclusion is insufficient. Our example gives a concrete failure of that inference. At 22 sensors the rule would stop at 87, giving 86 and missing 88. This leaves earlier small values intact. Searching downwards from a proved upper bound avoids the assumption.
+
+For ordinary rulers without failures, Saarela and Vanhatalo~\cite[proof of Corollary 15]{saarela} use reported minima of 21 marks at 135 and 20 at 138. They qualify the underlying computation. Our proof uses neither ordinary value.
+
+\subsection{Comparing constructions and criteria}
+
+Zhu et al.~\cite[Proposition 1]{zhu17} distinguish strictness from multiplicity. Patwari~\cite{comment} illustrates failures due to shared sensors. For the two families in~\cite[(4) and (7)]{zhu17}, the 21 spacings of a 22-mark layout require \(p=19-2m\). Summing them gives, for integer \(m\),
+\[
+ D_{\rm I}=39+18m-2m^2\le79,\qquad D_{\rm II}=23+20m-2m^2\le73 .
+\]
+In their mixed pattern (10), each of the \(m\) inner blocks has length at most \(p+3\), giving the same upper bound as the first family. Their Table I lists two layouts of diameter 79. We obtain \(G=78\) and \(38\) in printed order. In the second, deleting 40 destroys both pairs at distance 39. The third example has diameter 73 and \(G=70\).
+
+No nontrivial product in~\cite[(12)]{zhu17} works at 86, 87 or 88. It repeats a cyclic difference set of size \(k\mid22\) and index one in blocks of period \(v=k(k-1)+1\). For \(k=2\) the translated digits are \(0,w\) with \(w=1\) or 2. If \(w=2\), site 1 is absent. If \(w=1\), then \(D\equiv1\pmod3\), so 2 and \(D-2\) are absent, leaving just one pair at \(D-2\). For \(k=11\), two blocks span at least 111. For \(k=22\), the single block has no repeated positive difference. The case \(k=1\) leaves the base unchanged.
+
+The 22-site row of Malik et al.~\cite[Table 1]{malik} repeats the first diameter-79 layout. The formulas of Patwari et al.~\cite[(5)]{ula} and~\cite[(4)--(6)]{discover} give diameters 38 and 66 at 22 sensors, respectively. These comparisons concern the specified families only.
+
+Kubo~\cite{kubo} obtains maxima 79 and 80 at 21 sensors under robustness and double coverage, respectively. All four double-covered classes at 80 fail. At 22 the two maxima coincide. The gap here occurs within the same robustness criterion.
+
+For Zhu, Wang and Li~\cite{zhu21} we verified only the abstract and bibliographic record. Kubo~\cite[p.~2]{kubo} reports that their equations (27)--(33) at 21 sensors and fold two yield useful range 72 and diameter 73 within a prescribed family. This indirect comparison leaves the full scope of~\cite{zhu21} unresolved.
+
+Sanjeeva Reddy S et al.~\cite{space} already study minimum population for a target aperture. Their abstract reports apertures 6 through 45. We could not check the full text, including the precise failure convention or any additional tables. We make no claim of historical priority.
+
+
+\newpage
+\section{Scope and reproducibility}\label{sec:repro}
+
+\subsection{Repairs and physical constraints}
+
+Keep each layout of Table~\ref{tab:masks} fixed. There are \(88-22=66\) vacancies. Trying each single addition repairs ten classes. For the other five we tested all \(\binom{66}{2}=2{,}145\) pairs of vacancies. The \(15\cdot66+5\cdot2{,}145=11{,}715\) trials give 846 minimum repairs counted with their starting class and displayed orientation. Each trial includes deletion of every old and new sensor in turn.
+
+At aperture 87 with 22 sensors, protecting distance 86 in addition to the prefix reduces the best guarantee from 85 to 83. An interior-failure validator such as~\cite{malik} tests individual layouts. Proving this cost also requires excluding all better ones.
+
+For grid pitch \(\Delta\), distance \(d\) means separation \(d\Delta\). The theorem concerns the availability of pairs. Noise, coupling, calibration, estimation error and multiple failures are outside the model. No equipment was tested. The best guaranteed prefix without a span limit remains outside this calculation.
+
+\subsection{A sharper bound at aperture 100}
+
+Retaining the diameter term in Section~\ref{sec:first} adds \(2(1-\cos(Du))\) to the lower bound on \(n^2\). At \(D=100\), \(u=3\pi/199\) and \(\cos(Du)=\sin(3\pi/398)<33/1393<1/40\). Hence
+\[
+  n^2>\frac{80\cdot199}{33}+\frac{39}{20}=\frac{319687}{660}>484 .
+\]
+This excludes 22 sensors. The recorded search retains this query for comparison. See Liu and Vaidyanathan~\cite[(20)]{asilomar} and Kubo~\cite[Lemma 2]{kubo} for related stronger bounds.
+
+\subsection{Reproducing the computation}
+
+The source archive includes code and data in \site{anc/}. The guide \site{anc/index.json} lists the files and their hashes. Its SHA-256 digest is
+\begin{center}
+\ttfamily\small
+2f08938a60d498be75f71199f307e291\\
+a89d0b2258111e198be00ff01a7225b3
+\end{center}
+With Python 3.11 or later, run \verb|python3 -E -B anc/verify.py --quick| from a fresh extraction. This checks the data, negative controls and all 262,140 endpoint-fixed subsets for \(3\le D\le18\). Replace \verb|--quick| with \verb|--full| to repeat both searches at 87, all 108 upper queries and both restricted searches. This compiles the Python recursions locally using C++17 with unsigned 128-bit masks and sanitizer support. Append \verb|--python| for slower direct interpretation. This computer-assisted proof has no formal certificate.
+
+\section*{Contributions and use of AI}
+Adrián Castro posed the research question, supplied a seven-sensor example and directed the investigation. OpenAI Codex developed the proofs, software and manuscript and ran the computations. A separate ChatGPT review of earlier drafts had prior context and knew the expected results. It reported a replication and supplied the first count mutation, the parity check, the order example and the diameter refinement. No independent human replication or peer review is claimed.
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt plus 1pt}
+\bibitem{zhu17} D. Zhu, F. Hu, L. Lang, P. Tang, X. Peng and F. He.
+Double difference bases and thinned arrays with twofold redundancy.
+\emph{IEEE Transactions on Antennas and Propagation} \textbf{65} (2017), 7366--7371.
+\doi{10.1109/TAP.2017.2765738}.
+
+\bibitem{liu19} C.-L. Liu and P. P. Vaidyanathan.
+Robustness of difference coarrays of sparse arrays to sensor failures, Part I: A theory motivated by coarray MUSIC.
+\emph{IEEE Transactions on Signal Processing} \textbf{67} (2019), 3213--3226.
+\doi{10.1109/TSP.2019.2912882}.
+
+\bibitem{kubo} K. Kubo.
+The maximum length of a 21-mark sparse ruler robust to a single interior deletion.
+\href{https://aixiv.online/abs/2612.04426}{aiXiv~2612.04426v1}, 14 December 2026.
+Preprint labelled AI-authored by aiXiv.
+
+\bibitem{leech} J. Leech.
+On the representation of \(1,2,\ldots,n\) by differences.
+\emph{Journal of the London Mathematical Society} \textbf{31} (1956), 160--169.
+\doi{10.1112/jlms/s1-31.2.160}.
+
+\bibitem{asilomar} C.-L. Liu and P. P. Vaidyanathan.
+Optimizing minimum redundancy arrays for robustness.
+\emph{Proceedings of the 52nd Asilomar Conference on Signals, Systems, and Computers} (2018), 79--83.
+\mbox{\doi{10.1109/ACSSC.2018.8645482}}.
+
+\bibitem{saarela} A. Saarela and A. Vanhatalo.
+A connection between unbordered partial words and sparse rulers.
+\emph{The Electronic Journal of Combinatorics} \textbf{33}(1) (2026), P1.40.
+\doi{10.37236/13806}.
+
+\bibitem{zhu21} D. Zhu, S. Wang and G. Li.
+Multiple-fold redundancy arrays with robust difference coarrays: Fundamental and analytical design method.
+\emph{IEEE Transactions on Antennas and Propagation} \textbf{69} (2021), 5570--5584.
+\doi{10.1109/TAP.2021.3083819}.
+
+\bibitem{leap} P. Kunchala and A. Patwari.
+A leap-on-success exhaustive search method to find optimal robust minimum redundancy arrays (RMRAs): New array configurations for sensor counts 11 to 20.
+\arxiv{2507.10706v1}, 14 July 2025.
+
+\bibitem{discover} A. Patwari, Sanjeeva Reddy S and G. Ramachandra Reddy.
+Discovering optimal robust minimum redundancy arrays (RMRAs) through exhaustive search and algebraic formulation of a new sub-optimal RMRA.
+\arxiv{2512.24155v1}, 30 December 2025.
+
+\bibitem{jung} H. C. Jung.
+Robust minimum redundancy arrays for 15 to 20 sensors.
+Zenodo, version 1.0.2, 9 December 2026.
+\doi{10.5281/zenodo.25002860}.
+
+\bibitem{malik} N. Malik, A. Patwari and Sangeetha N.
+An interactive graphical tool to check the coarray continuity of two-fold redundant sparse arrays (TFRSAs) under single sensor failures.
+\arxiv{2604.23262v1}, 25 April 2026.
+
+\bibitem{wu} L. Wu et al.
+Antenna array design for a one-dimensional interferometric microwave radiometer.
+Chinese patent application \href{https://patents.google.com/patent/CN106207488A/zh}{CN106207488A}, 7 December 2016, in Chinese.
+
+\bibitem{comment} A. Patwari.
+Comments on ``Double difference bases and thinned arrays with twofold redundancy''.
+TechRxiv preprint, version 1, 6 September 2024.
+\doi{10.36227/techrxiv.172565620.02854040/v1}.
+
+\bibitem{space} Sanjeeva Reddy S, A. Patwari and G. Ramachandra Reddy.
+Aperture-limited two-fold redundant sparse arrays for physical size constrained scenarios using intelligent exhaustive search.
+\emph{IEEE Space, Aerospace and Defence Conference} (2026), 1--6.
+\doi{10.1109/SPACE70111.2026.11741546}.
+
+\bibitem{ula} A. Patwari, P. Raiguru and A. Chandrasekaran.
+ULA-inspired two-fold redundant sparse linear array with closed-form expressions and \(2/N\) fragility.
+\emph{33rd European Signal Processing Conference} (2025), 2267--2271.
+\doi{10.23919/EUSIPCO63237.2025.11226104}.
+\end{thebibliography}
+\endgroup
+\end{document}

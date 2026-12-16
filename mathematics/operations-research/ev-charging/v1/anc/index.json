@@ -1,0 +1,226 @@
+{
+  "title": "Power reserves for electric vehicle charging",
+  "contributor": "Adrián Castro",
+  "edition": "E01 v03, 16 December 2026",
+  "purpose": "Read the proofs in the paper. Recompute the finite mathematical checks from this source tree. Consult sources.json for the separate workplace exercise, which needs access to the original records and independent reconstruction.",
+  "start_here": {
+    "directory": "Use a clean extraction. Inspect the sources first. Commands below assume a POSIX shell and start in the directory containing main.tex. The TeX build and mathematical checks are independent.",
+    "verify_raw_bytes": [
+      "shasum -a 256 -c anc/sha256.log"
+    ],
+    "equivalent_gnu": "sha256sum -c anc/sha256.log",
+    "compile_pdf": [
+      "pdflatex -no-shell-escape -halt-on-error main.tex",
+      "pdflatex -no-shell-escape -halt-on-error main.tex",
+      "pdflatex -no-shell-escape -halt-on-error main.tex"
+    ],
+    "finite_checks": [
+      "cd anc",
+      "python3 -E -B independent.py expected/examples.json",
+      "python3 -E -B check.py short",
+      "python3 -E -B check.py all"
+    ],
+    "requirements": "CPython 3.9 or later, standard library only, assertions enabled. Use a fresh process for each command. No solver, network, installation of Python packages or charging equipment is required for these checks. For the PDF use pdfLaTeX with the packages listed in estilo.tex, including Latin Modern, booktabs and hyperref.",
+    "expected": "The independent checker accepts eight synthetic cases, including a strict infeasibility cut. The short check compares four targets. The full run compares all eight, including the three-slot enumeration and its sensitivity tests, and checks continuous reductions and joint obstructions. Expect a final PASS all and exit status 0. Stop at any difference, missing file or assertion. The short run does not reproduce Table 1.",
+    "targeted": "From anc/ replace all by one or more names in canonical_sha256 to recompute just those targets. For the two extra exact tests run python3 -E -B continuous_repair.py and python3 -E -B joint_obstruction.py from there. Use the full command above for coverage.",
+    "integrity": "anc/sha256.log is the output of shasum -a 256 on the other 30 members, with paths relative to the extracted root. It checks bytes. The PASS digests below are calculated from each parsed result serialized as compact JSON with sorted keys and ASCII escapes. These differ from hashes of formatted JSON files. The manifest checks consistency. It supplies no external signature.",
+    "reference_environment": "CPython 3.9.6. Random generators use fixed integer seeds. If a Python release changes a pseudo-random sequence, compare on the reference interpreter. The paper's mathematical claims do not depend on these samples.",
+    "reference_pdf": {
+      "sha256": "65b93fbb367688a82512f4934b77606cd71b9cc38aa27d05752b044af7c4b9f9",
+      "engine": "pdfLaTeX with pdfTeX 1.40.29, TeX Live 2026",
+      "environment": [
+        "SOURCE_DATE_EPOCH=1797429600",
+        "FORCE_SOURCE_DATE=1",
+        "TZ=UTC",
+        "LC_ALL=C"
+      ],
+      "scope": "Local three-pass build, with a fixed date for byte comparison. Another toolchain or a server build can yield different PDF bytes."
+    }
+  },
+  "provenance": [
+    "The article project developed these mathematical programs and synthetic cases with OpenAI Codex. The e01.py header denotes version 02 of the algorithm implementation retained in this source edition. All eight reference results predate the added order, allocation and continuous checks. The extra summaries below are separate from the eight JSON targets.",
+    "ChatGPT 6.3 Astra Pro reviewed earlier drafts and synthetic evidence and suggested a proof step in Lemma 4. The present package updates reproduction instructions. The earlier review did not see this packaging or any individual workplace records. No human peer review is claimed.",
+    "The construction and the independent checker are separate implementations within this project. The finite computations can expose errors in bounded families. General validity relies on the arguments and assumptions in the manuscript."
+  ],
+  "input_conventions": {
+    "synthetic": "All programs use artificial examples or bounded families. No real schedules or identifiers occur in the test records. Names and file paths below are relative to anc/ unless marked otherwise.",
+    "jobs": "A job is [A,E,a,U]. A lists distinct zero-based available slots. E is energy divided by slot duration. a and U bound positive power. A row is a list of [slot,power] pairs with omitted entries zero. Use integers or rational strings in JSON.",
+    "cases": "A case in expected/examples.json gives T, jobs, planning caps and either x and y (average and legal rows) or a strictly violated cut. Optional q specifies the weight of each slot. The independent script tests the inequalities and energy equalities directly.",
+    "construction": "Use e01.rational_plan with integer or Fraction inputs for a supplied capacity profile. The low-level e01.peak returns rows multiplied by the denominator of its rational peak. Scale the jobs and limits consistently before using e01.forest or e01.certify. Undo scaling for reported peaks. Drop zero demands from priority comparisons.",
+    "weights": "In Theorem 1 the prescribed weights sum to at most one overall. The proof also permits such a budget per nontrivial tree. The implementation defaults to equal shares within each tree. Distinguish those shares from a prescribed global vector.",
+    "seeds": {
+      "adversary": 261216,
+      "mixtures": 160126,
+      "comparison_trees": 1016,
+      "diagnostics_priority": 1602,
+      "prefix": 161206,
+      "reserve_test": 779818
+    },
+    "sensitivity": "The max_gap field counts the cases attaining a normalized gap of 2/3. Gains and losses compare each fill with forward allocation while keeping chosen supports fixed."
+  },
+  "canonical_sha256": {
+    "examples": "7074d1009bca6c7a69058c5364995c48c69cdfce48393fda6aa409030ba712e5",
+    "paper_cases": "c4241aa89a7a71f19f3d226f95b4118eaad4d09168f664d9951f91dce31a7d8d",
+    "adversary": "cfb00239898e7ae5c0365f696af69ded94546ef9fd96576441d14337f22d5047",
+    "prefix": "b451df87efd45093283c5199cda3bd11c8e7660f4b7134f567fafd451619434b",
+    "mixtures": "150302f30d7cabc3fd47f412f0ed15bc3ff1a5ba4bbf5c8de8ea368ea5a14f8f",
+    "reserve_test": "3c09d6b08fd7d1aa3fda13aeb7d726e4bb9ee20b32a1d6a5936b49b362cd1c3a",
+    "local": "94a942f648b0ad6135792ab2d581aa332b1bb2fabcade07054d4a9e1406fb2a7",
+    "three": "647b901d53a661f6df313f02dc73fb834b98f52f20e8f15b681a9d6f9ac960c1"
+  },
+  "additional_checks": {
+    "examples": {
+      "equal_pieces_deficit": "2/9",
+      "priority_schedules": 2928,
+      "profiles": {
+        "boundary": 620,
+        "criterion": 1451,
+        "obstructed": 7879
+      },
+      "tree_controls": {
+        "fails": 192,
+        "passes": 258
+      }
+    },
+    "sensitivity": {
+      "all_changed": 10991,
+      "all_gains": 801,
+      "all_losses": 5534,
+      "all_optimal": 102840,
+      "forward": 107573,
+      "max_gap": 190,
+      "missed_at_direct_peak": 16,
+      "missed_optimal_direct": 9,
+      "ties_changed": 1179,
+      "ties_gains": 787,
+      "ties_losses": 57,
+      "ties_optimal": 108303,
+      "tree_optimal": 112271,
+      "trials": 120558
+    },
+    "continuous": {
+      "certified_patterns": 114435,
+      "endpoints": 306387,
+      "fixed_rate": 48,
+      "impossible_by_cost": 124089,
+      "interior_crossings": 2079,
+      "mixed_rows": 16408,
+      "nonempty_prefix": 5190,
+      "patterns": 238524,
+      "untruncated_f_gt_n": 9284
+    },
+    "paired": {
+      "branch_required": 25308,
+      "common_support": 14878,
+      "conflicts_2": 441741,
+      "conflicts_3": 62402,
+      "different_positive_scales": 18513,
+      "distinct_demand_vectors": 129653,
+      "nodes": 208524,
+      "pairs": 40186,
+      "three_used_slots": 28594,
+      "unresolved": 0
+    }
+  },
+  "claims": [
+    {
+      "claim": "Opening example and model boundary",
+      "proof": "Sections 1 and 8, pp. 1 and 14",
+      "inputs_and_method": "Enumerate supports for 1.9 kWh over four one-hour slots with band [1,2] kW. Test the separate two-slot discrete menu argument for M = 5, 11 and 40.",
+      "check": "paper_cases.py, target paper_cases",
+      "expected": "Minimum peaks are 1.9 kW for full slots, 1 kW when just the last activation can be partial, and 0.475 kW with unrestricted averaging. For {0,1,M} the gap is M/2."
+    },
+    {
+      "claim": "Hull, flow and sharp lower cut",
+      "proof": "Lemma 3 and Section 2, pp. 3–4",
+      "inputs_and_method": "Use the dominant permutation, then the two capacity layers and the max-flow cut. The exact peak updates strictly decrease the size of the next violating set. Unachievable demands are excluded.",
+      "check": "e01.py, independent.py and checks.py, targets examples, local, adversary and three",
+      "expected": "The support-count calculation agrees with the row inequalities. For N jobs (E,a,U) = (6,2,5) on two slots and background (0,4N), box and hull peaks are 5N and 6N. A box plan may fail the hull test."
+    },
+    {
+      "claim": "Hardness of exact feasibility",
+      "proof": "Section 2, p. 4",
+      "inputs_and_method": "Check the reduction from 3-Partition on 3s numbers of sum sD strictly between D/4 and D/2. Set E = a equal to the item size and U = 2a.",
+      "check": "Analytical argument only",
+      "expected": "A uniform mixture fits. One activation per job and exact total load force triples of sum D. The polynomial reserve result does not decide exact feasibility."
+    },
+    {
+      "claim": "Energy-dependent rounding",
+      "proof": "Theorem 1 and Section 3, pp. 2 and 4–7",
+      "inputs_and_method": "Review the tail slack calculation, cycle cancellation, local repair and subtree weights. Check the polynomial bound separately in the proof. Use complete feasible row mixtures with global nonnegative weights of sum at most one. B_i = E_i/f_i uses the untruncated floor f_i.",
+      "check": "e01.py, checks.py, independent.py and paper_cases.py, targets examples, mixtures, local, three and paper_cases",
+      "expected": "One-sided slot increases are at most b_t(1 - q_t). The 1200 seeded mixtures include 1858 cycle cancellations. The two-row example in Figure 1 has final loads (3,0,3)."
+    },
+    {
+      "claim": "Local repair and tight prefixes",
+      "proof": "Lemma 4, Section 3.3, p. 6 and Section 6.1, p. 11",
+      "inputs_and_method": "Take one to five positive integer entries, 1 <= a <= 4 and a <= U <= 3a, sorted by symmetry. Enumerate direct support counts. Allocate four equal deficit units over the labeled tail, then test all real deficits on this same row family.",
+      "check": "checks.py, diagnostics.py and continuous_repair.py, target local and full run",
+      "expected": "760250 discrete deficit tests and 232810 directed slack checks. The continuous test covers 16408 illegal hull rows including 9284 with f larger than the support. Of 238524 patterns, 124089 are ruled out by cost and 114435 are certified. For (6,2,3) with x = (3,5/2,1/2), fixed first entry 3 may fail while (2,2,2) works."
+    },
+    {
+      "claim": "Universal profiles, obstruction and long demands",
+      "proof": "Theorem 2 and Section 4.1, pp. 2 and 7–8",
+      "inputs_and_method": "Use positive parts at scale 2m. Necessity chooses both the planning vector and availability. Test m = 1 for horizons 1 to 5 and reserves in half steps from 0 to 5/2. Use energy 31/16 for strict failures on this grid. At a common energy bound b = 2 the analogous witness uses E = a = b and U = 2b.",
+      "check": "adversary.py and diagnostics.py, target adversary and the Examples line from short or all",
+      "expected": "Of 9330 grid profiles, 1451 meet the criterion, 620 at equality, and 7879 admit obstructions. The least uniform universal reserve is 2m(1 - 1/T). For fixed C = (1,0) zero reserve suffices. Rotations justify the separate suprema over horizons, with parameter checks up to T = 1000."
+    },
+    {
+      "claim": "Pooled reserve",
+      "proof": "Proposition 5 and Section 4.2, pp. 8–9",
+      "inputs_and_method": "Compare the extra flow node with all nonempty subset cuts on 600 generated instances at scales B and 2m, testing limits around the exact threshold.",
+      "check": "reserve.py and adversary.py, targets reserve_test and adversary",
+      "expected": "44084 subset comparisons, 2400 acceptances, 1198 unsuccessful tests and 620 strict improvements over the uniform sufficient threshold. Failure of this test leaves exact feasibility open."
+    },
+    {
+      "claim": "Prefix rounding and the smaller scale",
+      "proof": "Sections 1.1 and 5, pp. 2–3 and 9–10",
+      "inputs_and_method": "Use adaptive increments followed by classical ordered rounding. Check row means and ranges over the resulting lotteries. Compare the saturated row x = (160,19,19,19,19) at (236,40,160), ten rows with (7,2,5) and the four-slot uniform average for (6,2,3).",
+      "check": "prefix.py, paper_cases.py and diagnostics.py, targets prefix, paper_cases and the Examples line",
+      "expected": "601 joint tests over 2177 schedules. Preserving the saturated coordinate forces an increase of 57 > 236/5. Lowering it to 156 permits a maximum increase of 21. Equal legal pieces leave a 2/9 shortfall in the ten-row example. At least two positions must increase in the four-slot example. These are obstructions to the specific reductions only."
+    },
+    {
+      "claim": "Enumeration and fill sensitivity",
+      "proof": "Section 6.1 and Table 1, pp. 10–12",
+      "inputs_and_method": "Use the seven bands and three backgrounds in the paper. Enumerate nonempty availability masks, positive feasible integer energies and unordered pairs with repetition. Enumerate all support tuples and slot cuts, then vary the fill with the same supports.",
+      "check": "checks.py, independent.py and diagnostics.py, target three and the Sensitivity line",
+      "expected": "283 types, 40186 pairs per background and 120558 instances. In 25937 the optimum exceeds H. The largest gap divided by B is 2/3. The forward, tied-cap leveling and full leveling variants attain 107573, 108303 and 102840 optima. The two variants change 1179 and 10991 peaks. See additional_checks for gains and losses."
+    },
+    {
+      "claim": "Joint feasibility over every mixture of the bounded pairs",
+      "proof": "Section 6.1, p. 12",
+      "inputs_and_method": "Reject simultaneous strictly violated support cuts using sums of up to three inequalities. Test the same three-slot pairs without sampling averages or weights.",
+      "check": "joint_obstruction.py, full run",
+      "expected": "40186 pairs, 14878 settled by a common support, 25308 requiring branching and zero unresolved. The deliberately false half-scale claim fails at caps (2,2,2)."
+    },
+    {
+      "claim": "Chronological priority and restricted tree",
+      "proof": "Section 6.2, p. 12",
+      "inputs_and_method": "Compare both implementations of the twelve simple schedules. Reverse slot representations while keeping vehicle order fixed. Test the tree at the exact optimum and at the direct peak in the three-slot family.",
+      "check": "comparison.py and diagnostics.py, short for order and target three for peak comparisons",
+      "expected": "2928 individual priority schedules checked. Reversing the input order of vehicles can affect priority ties. At the optimum the restricted tree succeeds 112271 times. It misses nine optima attained directly and fails 16 times at the direct peak. A failure is inconclusive."
+    },
+    {
+      "claim": "Conditional workplace comparison",
+      "proof": "Section 7, Table 2 and Section 8, pp. 13–14",
+      "inputs_and_method": "Use separate authorized access and the local procedure identified in sources.json. The proof and all synthetic computations stand independently of this exercise.",
+      "check": "No workplace records, daily certificates or raw-data conversion tools are distributed. See sources.json for methods and aggregate checks.",
+      "expected": "40 selected day models, all with matched daily cuts and schedules in the original local analysis. The reserve tests avoided zero of the 49 fallback calls. No operational savings have been established."
+    }
+  ],
+  "minimization_certificate": [
+    "continuous_repair.py tests all real reductions in Lemma 4 for the finite row family in Section 6.1. It enumerates feasible support counts inside and outside each prefix to check the hull independently. The code multiplies powers by f. The description below uses unscaled quantities.",
+    "Let beta = E/f. For each tail cap min(U,x+beta-d) distinguish unusable (below a), saturated at U and the affine part. Discarding costs strictly more than x+beta-a. Saturation can be charged zero. Entering the affine part costs max(0,x+beta-U), after which the cap is between l = max(a,x) and u = min(U,x+beta). Fixed eligible coordinates have l = u. Let D be the remaining deficit budget. Reject negative D or D = 0 with an unpaid strict inequality.",
+    "The sum of the f largest eligible caps c, padded by zeros, equals the minimum over z >= 0 of f*z + sum(max(c-z,0)). For each z this expression is at least f*z + max(sum(max(l-z,0)), sum(max(u-z,0)) - D). This relaxes the constraints on the remaining cap losses, so success of the lower bound is sufficient.",
+    "Check this bound against E at 0, beta, all intervening breakpoints and crossings of the two affine pieces in each interval. For z beyond beta the term f*z suffices. The negative controls include an artificial shortfall detectable at an interior crossing. No claim is made that every failed lower bound would refute the lemma."
+  ],
+  "joint_obstruction": [
+    "For each type pair, enumerate every feasible active support in each row. Group coincident subset-demand vectors. Failure for every support tuple requires at least one proper subset with a strict violation per tuple. The whole set cannot have a shortfall because mean energy is fixed and allowances are nonnegative.",
+    "Branch on those choices. Retain the strongest selected bound per subset. Nested cuts give a lower bound for each nonnegative linear combination of mean loads. The total protection budget subtracts at most the largest weighted slot scale. As in Section 6.1, a sum of up to three inequalities suffices to find a contradiction in every branch on this family. The test is independent of the rounding implementation.",
+    "For a deliberate failure replace the incident scale by half its value on the one-row example (E,a,U) = (3,2,4), with mean one and q = 1/3 at each slot. All caps become 2 and no legal activation fits."
+  ],
+  "failure_controls": [
+    "checks.examples rejects eight corrupted cases covering an illegal output, a mean outside the hull, a repeated slot, a site overrun, invalid planning caps, a false cut, excess weight and an availability error.",
+    "For a manual check, use a disposable extraction. Change the name of the first case in anc/expected/examples.json. The file hash must fail and, from anc/, python3 -E -B check.py examples must report DIFFERENCE examples with nonzero exit. In a separate disposable copy, replace the first nonzero output power of that case by 1. The independent checker must reject the dead-band entry. Discard the altered copies."
+  ]
+}

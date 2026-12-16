@@ -1,0 +1,217 @@
+\section{Constructing an implementation}\label{sec:proof}
+
+We prove \Thm{thm:main}. First change the individual averages without
+changing any column total. This removes cycles among the positions that
+may need extra capacity. Then assign upper bounds to those positions
+and repair the rows independently.
+
+\subsection{Which positions can exchange mass?}
+
+A vertex of the layer flow can project to a nonvertex of the row hulls
+with prescribed column sums. Take two identical rows on three slots,
+each with $(E,a,U)=(5,2,4)$. Give each row layers $(2,2,0)$ and $(0,0,1)$.
+The layers are fixed by their zero entries, supplies and bounds, so this is
+a vertex even before imposing totals $(4,4,2)$. Both projected rows are
+$(2,2,1)$. Their generator is $(3,2,0)$. Adding
+$(\varepsilon,-\varepsilon,0)$ to one row and subtracting it from the
+other preserves all projected constraints for small $|\varepsilon|$.
+We work directly with the rows.
+
+Leave legal rows unchanged. In an illegal row sort the positive entries as
+$x_1\ge\cdots\ge x_s>0$. Then $s>k$ by \eqref{eq:small}, since some
+positive entry contributes less than $a$. Take
+\[
+ h=\max\{j:0\le j<k,\ x_1+\cdots+x_j=F(j)\}.
+\]
+Write $P$ for the first $h$ positions and $R$ for the remaining positive
+positions, called the tail. The zero positions will stay zero.
+When $h>0$, $x_h\ge w_h\ge a$ by the bound at $h-1$. Also
+$x_{h+1}<w_{h+1}\le w_h$ since the next prefix is slack.
+Thus ties cannot change the partition. Put $X=x(P)$. In particular,
+\begin{equation}\label{eq:head}
+ X=F(h)\ge hE/k\ge hB_i ,
+\end{equation}
+where the first inequality uses the decreasing order of the $k$
+positive entries of $w$.
+
+The restriction to $P$ belongs to the permutation hull of $w_1,\ldots,w_h$.
+The restriction to $R$ belongs to that of $w_{h+1},\ldots,w_s$. Indeed,
+subtract $F(h)$ from the subsequent prefix bounds and use the exact
+total at $s$. Conversely one may combine any two such restricted rows
+by taking products of their convex combinations of permutations.
+All nonempty proper subset bounds inside $R$ are strict. For lengths
+below $k-h$ this follows from maximality of $h$, and for larger lengths
+from positivity up to $s$. A subset of a given size is bounded by the
+largest prefix of that size. This argument also covers repeated values
+inside either part.
+
+\subsection{Eliminating cycles}\label{sec:cycles}
+
+Join each illegal row to the slots of its tail in a bipartite graph.
+On a simple cycle, traverse each row from a donor slot $u$ to a receiver
+$v$. Moving the same small amount in every such row preserves all
+column sums. Either direction is possible by strictness inside the tails.
+In particular a vertex of the \emph{projected} system at fixed totals
+has no such cycle.
+
+A vertex computation is unnecessary. In a row the increasing inequalities
+are precisely those for subsets containing $v$ and omitting $u$. Let
+$M_j$ be the sum of the $j$ largest entries in $R\setminus\{u,v\}$,
+with $M_0=0$. The largest allowable step in the row is
+\begin{equation}\label{eq:step}
+ \min_{1\le j<|R|}
+   \bigl(F(h+j)-F(h)-x_v-M_{j-1}\bigr).
+\end{equation}
+The last term in this minimum is $x_u$ since $s-1\ge k$. Take the
+smallest step over the cycle and recompute the affected tails.
+This preserves membership by the product argument above.
+
+At least one new bound is tight. The old tight set $P$ retains its
+mass, so the sorted prefix of that length is still tight. No new
+support position appears. In a row attaining the step, either the row
+becomes legal, the tight prefix grows, or a tight set of size at least
+$k$ now contains the entire mass and the donor vanishes. Hence no tail grows in cardinality and at least one shrinks or
+disappears. In at most $\sum_i|A_i|$ steps
+we have a forest. Denote the changed rows again by $x_i$.
+
+\subsection{How far can one row be repaired?}
+
+The following lemma permits a total reduction of $B_i$ in the extra
+allowances assigned to the tail. A coordinate of the tight prefix may
+decrease. Requiring that prefix to remain fixed can invalidate the bound.
+
+\begin{lemma}[Local repair]\label{lem:local}
+Use $P,R,X$ for an illegal row as above and put $\beta=E/f$.
+For any $d_t\ge0$ on $R$ with $\sum_{t\in R}d_t\le\beta$, a legal row
+exists under the caps
+\begin{equation}\label{eq:local}
+ c_t=\begin{cases}
+  x_t & t\in P,\\
+  \min\{U,x_t+\beta-d_t\}&t\in R,\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to find at most $f$ positions with $c_t\ge a$ and total
+capacity at least $E$. Give each $a$ and distribute the remaining mass
+up to its cap. All prefix positions are eligible.
+
+Write $W=\{t\in R:x_t\ge d_t\}$ and $J=R\setminus W$.
+Each cap in $W$ is at least $\max(x_t,\beta)$. If $|W|\ge f-h$,
+take $P$ and any $f-h$ positions in $W$. Their caps sum to at least
+$h\beta+(f-h)\beta=E$ by \eqref{eq:head}.
+
+Otherwise take $P\cup W$. There is room for one more position.
+Suppose the caps so far do not suffice. Then $J$ is nonempty and the
+shortfall is at most
+\[
+ \ell=x(J)<d(J)\le\beta.
+\]
+Every $t\in J$ has $c_t\ge\ell$, since $\beta-d_t$ covers
+$x(J\setminus\{t\})$ and $U\ge\beta$. Hence any eligible position in
+$J$ finishes the construction.
+
+If all these caps are below $a$, then $\ell<a$. A position $t\in W$
+whose cap is below $U$ would have added $\beta-d_t\ge d(J)>\ell$
+to its old value, enough to cover the shortfall. Consequently every cap
+in $W$ equals $U$. The assumed shortage implies $E-X>|W|U$.
+But $E-X$ is the sum of the last $k-h$ positive entries of $w$,
+so $E-X\le(k-h)U$. Thus $h+|W|\le k-1$. Now \eqref{eq:small} gives
+\[
+  ka\ \le\ \sum_t\min(a,x_t)
+      \ \le\ (h+|W|)a+x(J)\ <\ ka,
+\]
+a contradiction. This also covers $W=\varnothing$.
+\end{proof}
+
+Computationally, take the largest $f$ eligible caps, or all if fewer.
+The proof guarantees their sum is sufficient. No subset search is needed.
+
+\paragraph{Why the prefix may have to fall.}
+For $(E,a,U)=(6,2,3)$ take $x=(3,5/2,1/2)$.
+The first position is the tight prefix and $\beta=2$.
+Reductions $(8/5,2/5)$ on the tail give caps $(3,29/10,21/10)$.
+Holding the first entry at 3 leaves 3 to deliver. Neither remaining cap
+can take 3, and two active entries need at least 4. Lowering the first
+entry permits $(2,2,2)$. The tight prefix is fixed during cycle removal
+only.
+
+\subsection{Distributing the increases}\label{sec:tree}
+
+Root every nontrivial component at a slot. Let $Q_v$ be the sum of the
+$q_t$ at slots in the subtree of vertex $v$, including $v$ if it is a
+slot. For row $i$ with parent slot $p$, apply Lemma~\ref{lem:local} with
+\[
+ d_p=B_i(1-Q_i),\qquad d_t=B_i Q_t
+ \quad\text{for each child slot }t.
+\]
+These numbers are nonnegative and sum to $B_i$ because the child
+subtrees partition the slots below the row. At slot $t$, each child
+row $i$ can add at most $B_i Q_i$. Their total increase is at most
+$b_t(Q_t-q_t)$. A parent row, if present, adds at most $b_t(1-Q_t)$.
+A root slot has no parent and $Q_t\le1$. For any slot all other
+contributions stay fixed or fall. Addition proves
+\eqref{eq:round}, including roots and isolated slots, since cycle
+elimination preserved the initial column totals. In fact one may choose
+the $q_t$ after elimination with sum at most one \emph{in each tree}.
+
+\paragraph{A two-row example.}
+Take $a=2$, $U=4$, $E=3$ in both rows and allow slots $\{1,2\}$ and
+$\{2,3\}$ respectively. The averages $(2,1,0)$ and $(0,1,2)$ have
+flat aggregate 2. Root the tree at slot 2 and use $q_t=1/3$. Each
+row has $\beta=3$ and assigns reductions 2 at the root and 1 at its
+outer slot. Its caps are therefore 2 at the root and 4 outside.
+The rows take 3 at their respective outer slots. The resulting peak
+is 3, necessarily optimal because each row must use a single slot.
+The guaranteed upper bound here is 4.
+Figure~\ref{fig:tree} shows how the bound is shared.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(384,64)
+\small
+\put(28,31){\circle{20}}
+\put(28,31){\makebox(0,0){1}}
+\put(88,21){\framebox(44,20){Row $A$}}
+\put(192,31){\circle{20}}
+\put(192,31){\makebox(0,0){2}}
+\put(192,52){\makebox(0,0){\textit{Root}}}
+\put(252,21){\framebox(44,20){Row $B$}}
+\put(356,31){\circle{20}}
+\put(356,31){\makebox(0,0){3}}
+\put(38,31){\line(1,0){50}}
+\put(132,31){\line(1,0){50}}
+\put(202,31){\line(1,0){50}}
+\put(296,31){\line(1,0){50}}
+\put(63,41){\makebox(0,0){$+2$}}
+\put(157,41){\makebox(0,0){$+1$}}
+\put(227,41){\makebox(0,0){$+1$}}
+\put(321,41){\makebox(0,0){$+2$}}
+\put(28,7){\makebox(0,0){$2\to3$}}
+\put(192,7){\makebox(0,0){$2\to0$}}
+\put(356,7){\makebox(0,0){$2\to3$}}
+\end{picture}
+\caption{Two rows share a slot. Edge labels give the allowable increases
+in power units for $q_t=1/3$. The center slot receives two allowances of
+one unit each. Below each slot are the original and implemented loads.}
+\label{fig:tree}
+\end{figure}
+
+\paragraph{Complexity.}
+The network has at most two layers per row and at most twice as many
+layer-to-slot arcs as listed incidences. Use polynomial-time maximum
+flow. Sort each affected tail once for \eqref{eq:step} and scan the
+prefix sums. Graph search and sorting take
+$O(M\log(2M))$ operations per cycle for
+$M=T+\sum_i |A_i|$. The final tree pass and cap selections are
+polynomial as well. On rational input multiply the data, including any
+supplied averages, by a common denominator of polynomial bit length.
+An integral flow exists on this scale and each cancellation uses an
+integer slack. Row entries stay bounded by the scaled upper rates.
+Only the final tree pass needs the fractions $E_i/f_i$ and sums of the
+input weights. Their bit lengths and those of the final allocations are
+polynomial in the explicit input size. This completes the proof of
+\Thm{thm:main}.

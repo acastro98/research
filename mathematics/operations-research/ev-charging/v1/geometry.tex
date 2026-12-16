@@ -1,0 +1,99 @@
+\section{Complete schedules and their averages}\label{sec:hull}
+
+\paragraph{One row and two layers.}
+Suppress $i$ and use the $n=|A|$ available positions.
+Give $a$ to each of $k$ slots. Fill the remaining $E-ka$ in these slots
+in order, up to $U$ per slot. The resulting decreasing vector $w$ has
+$k$ positive entries, with prefix sums
+\begin{equation}\label{eq:F}
+ F(j)=\min\{jU,\ E-(k-j)_+a\}\qquad(0\le j\le n).
+\end{equation}
+For a vector $z$ and a set $D$, write $z(D)=\sum_{t\in D}z_t$.
+
+\begin{lemma}\label{lem:row}
+The hull of the legal rows is the convex hull of the permutations of
+$w$. For a row $x$ of sum $E$, two equivalent tests are
+\begin{align}
+  & x(D)\le F(|D|)\quad(D\subseteq A),\label{eq:sets}\\
+  & 0\le x_t\le U,\qquad \sum_t\min(a,x_t)\ge ka. \label{eq:small}
+\end{align}
+It is also the set of sums of two nonnegative layers with respective
+masses $ka,E-ka$ and per-slot bounds $a,U-a$.
+\end{lemma}
+
+\begin{proof}
+Every legal row uses at least $k$ slots, so at least $(k-j)_+a$ is
+outside any $j$ slots. This proves \eqref{eq:sets}. Conversely, for any
+linear functional order its coefficients $c_1\ge\cdots\ge c_n$, relabelling
+$x$ accordingly. Summing by parts gives
+\[
+ c^\top x=c_n E+\sum_{j<n}(c_j-c_{j+1})\sum_{u\le j}x_u
+ \ \le\ c_n E+\sum_{j<n}(c_j-c_{j+1})F(j)=c^\top w .
+\]
+Thus no linear functional separates $x$ from the convex hull of the
+permutations. This is the majorization criterion of Rado
+\cite[p.~88]{chong}, including ties. Every permutation is legal.
+
+The singleton and complement bounds give $0\le x_t\le U$. Apply
+\eqref{eq:sets} to the positions with $x_t\ge a$ if there are fewer than
+$k$ of them. The remaining mass gives \eqref{eq:small}. Conversely,
+\eqref{eq:small} forces at least $(k-j)_+a$ outside any $j$ positions.
+
+Each permutation has the two-layer representation by construction.
+Any sum of such layers has mass at most
+\[
+ a\min(j,k)+\min\{j(U-a),E-ka\}=F(j)
+\]
+on $j$ slots. Convexity now gives both inclusions.
+\end{proof}
+
+\paragraph{The planning test.}
+Create a source arc supplying each nonempty layer and an arc from that
+layer to every available slot with its per-slot bound. Slot $t$ sends
+at most $C_t\ge0$ to the sink. Saturating all supplies is equivalent
+to feasibility of the mixtures. Define the mass forced into $S$ by
+\begin{equation}\label{eq:D}
+ D(S)=\sum_i\bigl(E_i-F_i(|A_i\setminus S|)\bigr).
+\end{equation}
+For a cut with exactly the slots $S$ on the source side, minimizing over
+the side of each layer charges the smaller of its supply and its capacity
+towards the other slots. By Lemma~\ref{lem:row}, the minimum cut for this
+$S$ has capacity $C(S)+\sum_i E_i-D(S)$. The max-flow min-cut theorem
+therefore gives
+\begin{equation}\label{eq:H}
+ D(S)\le C(S)\quad(S\subseteq\TS),\qquad
+ H=\max_{\varnothing\ne S\subseteq\TS}\frac{D(S)}{|S|},
+\end{equation}
+where $H$ is the smallest flat capacity admitting mixtures. A tight set
+and a saturating flow certify its value. With a fixed nonnegative
+background $g_t$ include $g(S)$ in the numerator.
+
+\paragraph{Finding the peak exactly.}
+Start at $p=\max_t g_t$, using zero background if none is given.
+Test $C_t=p-g_t$. After a failed flow take the slots $S$ reachable
+from the source in the residual network and set
+\[
+                  p'=\frac{D(S)+g(S)}{|S|}.
+\]
+Indeed $S$ maximizes $D(S)+g(S)-p|S|$, with strictly positive value.
+Thus $S\ne\varnothing$ and $p<p'\le H$ for the peak including $g$.
+At $p'$ its excess is zero. If another set $S'$ has positive excess
+there, it must have $|S'|<|S|$. Otherwise its excess at $p$ would
+have exceeded that of $S$. At most $T$ failed tests precede the
+first feasible flow, which attains the lower bound.
+
+\paragraph{Why the ordinary flow can fail by an arbitrary amount.}
+Take $N$ rows on two slots, each with $E=6$, $a=2$, $U=5$. The box
+relaxation permits $(5,1)$ for each row and fits $(5N,N)$. A legal
+row must use both slots, so the second slot needs at least $2N$.
+This extra $N$ grows while $m$ stays fixed. Even with a flat station limit,
+a fixed background $(0,4N)$ gives box peak $5N$ and true peak $6N$,
+the latter attained by $(4,2)$ per vehicle.
+
+\paragraph{Exact feasibility.}
+Adapt 3-Partition as in \cite[p.~9:6]{lauro}. Given $3s$ integers
+$D/4<v_i<D/2$ of total $sD$, use $s$ slots of capacity $D$, full
+availability, $E_i=a_i=v_i$ and $U_i=2v_i$. A uniform mixture fits.
+Each row must use one slot, so the fleet fits exactly when a partition
+into triples of sum $D$ exists. Exact decision remains strongly NP-hard
+even for these wide bands.

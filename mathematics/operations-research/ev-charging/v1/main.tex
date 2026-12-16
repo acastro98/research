@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\input{estilo.tex}
+\ResearchSetup{Power reserves for electric vehicle charging}{Adrián Castro}{Power reserves for electric vehicle charging}{Operations research}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\TS}{\mathcal T}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv~\nolinkurl{#1}}}}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+A charging plan can meet a power limit on average even when every
+implementation exceeds it. We ask how much extra power suffices when
+each vehicle must receive an exact energy and can be off or charge
+within a continuous positive band. Averages are taken over complete
+schedules for each vehicle.
+
+For equal time slots, let $E_i$ denote energy divided by slot duration
+and $a_i$ the minimum positive rate. We construct a schedule with
+aggregate increase at most $(1-q_t)b_t$ in slot $t$, where $b_t$ is
+the largest $E_i/\lfloor E_i/a_i\rfloor$ among vehicles available there.
+The nonnegative weights $q_t$ may be prescribed with sum at most one.
+The algorithm runs in polynomial time for rational inputs. It can lower
+an individual rate that was already legal. Preserving individual means
+can prevent this sharper bound.
+
+Over all planning limits and fleets with minimum rates at most $m$, the
+least uniform reserve for $T$ slots is $2m(1-1/T)$. We characterize all
+such universal reserve profiles and recover sufficiency independently
+by classical prefix rounding. In a local replay of 40 modeled workplace
+days, the reserve tests avoided none of the 49 solver calls left by
+simple scheduling rules. Operational savings remain unproved.
+\end{abstract}
+
+\input{problem}
+\input{geometry}
+\input{rounding}
+\input{profiles}
+\input{evidence}
+\input{references}
+\end{document}

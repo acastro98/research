@@ -1,0 +1,135 @@
+\section{How much capacity should be held back?}\label{sec:question}
+
+A car needs $1.9$ kWh in four one-hour slots. When on, it must draw between
+$1$ and $2$ kW. It can take all the energy in any one slot. Averaging the
+four choices gives $0.475$ kW throughout. Every implementable schedule
+has a peak of $1.9$ kW, since two active slots would already deliver at
+least $2$ kWh. The gap is $1.425$ kW. What happens when many such
+choices compete for the same slots?
+
+Let $\TS$ consist of $T\ge1$ explicitly listed slots of equal duration in
+chronological order. Divide each energy by
+the common duration, so that a row of powers sums to $E_i$. Vehicle $i$ has
+a known, possibly nonconsecutive availability set $A_i\subseteq\TS$ and a band $0<a_i\le U_i$. Its legal rows are
+\[
+ S_i=\left\{y\in\mathbb R^{\TS} \ \middle|\
+ \sum_t y_t=E_i,\quad y_t\in\{0\}\cup[a_i,U_i]\ (t\in A_i),\quad
+ y_t=0\ (t\notin A_i)\right\}.
+\]
+Power is constant in each slot. Stopping and restarting between slots is
+allowed. We assume individual feasibility and drop zero demands, whose
+only schedule is zero. An empty fleet requires no reserve. Otherwise put
+\begin{equation}\label{eq:constants}
+ k_i=\lceil E_i/U_i\rceil,\qquad
+ f_i=\lfloor E_i/a_i\rfloor,\qquad B_i=E_i/f_i,\qquad m=\max_i a_i.
+\end{equation}
+Individual feasibility amounts to $k_i\le\min(f_i,|A_i|)$, since $k_i$
+equal rates then suffice. We do not truncate $f_i$ at $|A_i|$. Thus
+$a_i\le B_i\le U_i$ and $B_i<(1+1/f_i)a_i\le2a_i$. Define
+$b_t=\max_{i:\,t\in A_i} B_i$, with empty maximum zero, and $B=\max_i B_i$.
+
+A plan chooses an average $x_i$ of complete rows in $S_i$ for each
+vehicle. Different vehicles may use different mixtures. There is no
+requirement that the choices can already be combined into a schedule
+under the station limit. Replacing the positive band by $[0,U_i]$
+can admit points outside this hull (\Sec{sec:hull}).
+
+\begin{theorem}[Rounding a fleet]\label{thm:main}
+Let $x_i\in\co S_i$ and $q_t\ge0$ with $\sum_{t\in\TS}q_t\le1$.
+There are $y_i\in S_i$ with
+\begin{equation}\label{eq:round}
+ \sum_i y_{it}\ \le\ \sum_i x_{it}+b_t(1-q_t)
+ \qquad (t\in\TS).
+\end{equation}
+For rational input a schedule can be constructed in polynomial time.
+If only planning capacities $C_t$ are given, a mixture with
+$\sum_i x_{it}\le C_t$ can first be found or ruled out in polynomial time.
+\end{theorem}
+
+With $q_t=1/T$ a uniform reserve of $B(1-1/T)\le2m(1-1/T)$ suffices.
+Putting all weight on one slot protects it from any increase. This is
+a one-sided aggregate guarantee. Individual means may change. The band
+can be narrow, even a single positive rate.
+
+\begin{theorem}[Universal profiles]\label{thm:profile}
+Fix $T\ge1$ and $m>0$. Call $r\in\mathbb R^T_+$ universal if,
+for \emph{every} $C\in\mathbb R^T_+$ and \emph{every} individually
+feasible fleet with $a_i\le m$, the following implication holds.
+If some $x_i\in\co S_i$ satisfy $\sum_i x_{it}\le C_t$ for all $t$,
+then some $y_i\in S_i$ satisfy $\sum_i y_{it}\le C_t+r_t$ for all $t$.
+A profile is universal if and only if
+\begin{equation}\label{eq:universal}
+               \sum_{t\in\TS}\pos{1-r_t/(2m)}\le1.
+\end{equation}
+In particular the least uniform reserve is $2m(1-1/T)$, and the least
+multiple of $m$ valid over all horizons is $2$. The characterization holds
+even if fleets are restricted to $U_i\ge2a_i$ for all $i$.
+\end{theorem}
+
+For a \emph{fixed} planning vector the condition need not be necessary.
+At $C=(1,0)$ nonnegativity forces every row in the support of a feasible
+mixture to use only the first slot. Exact energy fixes that row, so zero
+reserve suffices for every fleet admitted there.
+
+\paragraph{Using the result.}
+Let $L_t$ be the physical limit after other loads have been removed.
+Choose a sufficient $r$ and plan under $C_t=L_t-r_t\ge0$. Success gives a
+schedule within $L$. Failure at reduced capacity is inconclusive. Failure
+of the mixture test at $L$ itself rules out every legal schedule.
+\Sec{sec:profiles} proves \Thm{thm:profile} and gives a single flow
+test that chooses the profile as well.
+
+\subsection{Which part needs a new argument?}\label{sec:related}
+
+\paragraph{Rounding jobs.}
+Regard the slots as machines. When every $f_i=1$, each demand
+is an indivisible job of size $E_i=B_i$. Shmoys and Tardos
+\cite[Theorem 2.1]{st} bound overload by a job size. More precisely,
+Shchepin and Vakhania \cite[Consolidation Theorem 1]{sv} already give
+the additive peak bound $(1-1/T)$ times the largest processing time
+for an acyclic assignment. Here each job has the same size on its
+eligible machines, so one can first cancel cycles of fractional work
+without changing any machine load. The factor $1-1/T$ is also present
+in a lattice proximity result \cite[Theorem 3.4]{murota} and in
+matroidal scheduling on identical machines \cite[Theorem 6]{berczi}.
+
+The lattice result applies directly after scaling a common fixed rate
+to one. General bands can have holes. For $(E,a,U)=(3,2,4)$ the point
+$(1,1,1)$ is integral and belongs to the hull, but is illegal.
+Assignment results for fixed items, including matroidal variants
+\cite[Theorems 21 and 23]{bamas}, need a representation of each row by
+such items. Even allowing equal pieces to share a slot can fail at the
+desired reserve (\Sec{sec:alternative}).
+
+\paragraph{Rounding counts.}
+The two-order result of Knuth \cite[Theorem 1]{knuth}, unbiased matrix
+rounding \cite[Theorem 2]{doerr} and the utility guarantee of Budish
+et al.\ \cite[Theorem 9]{budish} explain why controlling prefix counts
+is useful. In \Sec{sec:alternative} we first reduce a band to increments
+whose size depends on the given average. Applying known rounding machinery
+then gives the upper direction of \Thm{thm:profile}. Our main point is
+the smaller energy-dependent scale in \Thm{thm:main}, with simultaneous
+unequal allowances. The proof repairs a row even if it must decrease
+a saturated rate. This can be essential when every mean-preserving
+lottery fails at that scale.
+
+\paragraph{Charging models.}
+Alinia et al.\ \cite[model (3)]{alinia} study commitments with rates down
+to zero. A positive threshold for a single vehicle appears in
+\cite[problem (P)]{schoot18} and more general disjoint intervals in
+\cite[Theorem 1]{schoot25}. Danner et al.\ \cite[eqs.~(9)--(11)]{danner}
+model disaggregation with thresholds and energy intervals.
+Cavalcanti Lauro et al.\ \cite[pp.~9:3--9:6]{lauro} establish hardness for
+a fleet service problem with minimum rates. Saner \cite[Sec.~II]{saner}
+optimizes one control period. Here every individual promise must be met
+exactly over the horizon.
+
+For continuous rates from zero, permutahedra \cite[Theorems 1--3]{permu},
+generalized polymatroids \cite[Theorems 1--3]{poly} and flows
+\cite[Theorem 9]{wins} describe aggregation or scheduling. In our model
+convex geometry describes only the averages. A related semicontinuous
+transportation problem has expandable supply and one-sided demand
+\cite[Sec.~5]{angulo}. General resource contraction in mixed-integer
+models \cite[eq.~(6)]{vujanic} can cost the number of coupling constraints
+times a full local range. The bound here is independent of fleet size
+and remains bounded as the number of slots grows.

@@ -1,0 +1,190 @@
+{
+  "study": "Power reserves for electric vehicle charging",
+  "edition": "E01 v03",
+  "scope": "Sections 7 and 8 only. This manifest gives source identities, a procedure and aggregate comparisons. It contains no observations. The analytical results and synthetic checks require neither dataset.",
+  "access": "Consult the providers' terms before obtaining or using the originals. Keep individual data, derived records, transformations, identifiers and certificates private. The source archive includes none of them. No provider endorsement is implied.",
+  "sources": [
+    {
+      "key": "US",
+      "reference": "[22] C. Neuman, A. Meintz and M. Jun. Workplace Charging Data. NREL (2022).",
+      "doi": "https://doi.org/10.7799/1838140",
+      "credit": "DOE/NREL/ALLIANCE",
+      "terms": "https://data.nlr.gov/node/182/license",
+      "notice": "Retain the provider's entire notice with every data copy and credit DOE/NREL/ALLIANCE in publications.",
+      "dictionary": "NREL/TP-5400-77515, pp. 2–3",
+      "file": "dataSet_Oct2021.csv",
+      "provider_url": "https://data.nlr.gov/system/files/182/dataSet_Oct2021.csv",
+      "identity": "Because the primary file was unavailable during acquisition, a mirror was used. Replacing CRLF with LF and then every LF with CRLF gave exactly the pilot file digest. A digest match does not independently authenticate the provider.",
+      "mirror_revision": "m-oviya/EV-Energy-Consumption-Analyzer@2b3bb86724ed46baeded71848ed55a8caa887c15, data/original/dataSet_Oct2021.csv",
+      "sha256_lf": "ac33392c3ee6bfd77c3721a58ed1854ce8f3703e2faf655cf51b809934b456ad",
+      "sha256_crlf": "045db2f40cd393412d12395f679aab546723585737dd8d760d0375754d2b4e55",
+      "delimiter": ",",
+      "columns": [
+        "start_date_time",
+        "end_date_time",
+        "energy_charged",
+        "max_charge_power"
+      ],
+      "units": [
+        "source time",
+        "source time",
+        "kWh delivered",
+        "kW"
+      ],
+      "window_inclusive": [
+        "2019-10-07",
+        "2019-11-01"
+      ],
+      "upper_W": "Assume 3300 if the positive recorded peak in kW is strictly below 4.95 and 6600 otherwise.",
+      "audit": {
+        "source_rows": 40979,
+        "unclassifiable_starts": 26391,
+        "in_window": 1038,
+        "retained": 943,
+        "matched_days": 20,
+        "median_gap_W": 61.5,
+        "max_gap_W": 353,
+        "excluded_by_first_reason": {
+          "end_missing_or_other_date": 4,
+          "energy_or_peak_missing_or_nonpositive": 11,
+          "empty_window": 3,
+          "too_little": 1,
+          "too_much": 76
+        }
+      }
+    },
+    {
+      "key": "Utrecht",
+      "reference": "[23] K. de Bont et al. Electric Vehicle Charging Session Data of Large Office Parking Lot. 4TU.ResearchData, version 2 (2025).",
+      "doi": "https://doi.org/10.4121/80ef3824-3f5d-4e45-8794-3b8791efbd13.v2",
+      "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "notice": "CC BY-NC-SA 4.0. The provider requests consultation before sharing data or transformations. The calculations select dates, round windows and energy, assume a band and exclude some requests. No session data or modified dataset accompanies this record.",
+      "description": "https://data.4tu.nl/file/80ef3824-3f5d-4e45-8794-3b8791efbd13/f2dbd7cf-0647-45c5-8e44-ab3b6d35ad6a",
+      "description_sha256": "a6fa2e0ced821d6a4d22a847ef7307385fe91e6486f8207b8f2589e67b10adeb",
+      "file": "Session file from version 2, identified by the following provider locator and raw digest. Omit surveys.",
+      "provider_url": "https://data.4tu.nl/file/80ef3824-3f5d-4e45-8794-3b8791efbd13/f2e3498b-1f30-45ac-a440-25215e83f94d",
+      "sha256": "033e59832cf5367ff2c9bb48869a4889724ad2b227dc6f03d19d5e8c100fc784",
+      "delimiter": ";",
+      "columns": [
+        "start_datetime",
+        "end_datetime",
+        "total_energy"
+      ],
+      "units": [
+        "source time",
+        "source time",
+        "kWh delivered"
+      ],
+      "window_inclusive": [
+        "2024-06-03",
+        "2024-06-28"
+      ],
+      "upper_W": "Assume 11000 for every vehicle under a sharing scenario.",
+      "audit": {
+        "source_rows": 55379,
+        "in_window": 1920,
+        "retained": 1764,
+        "matched_days": 20,
+        "median_gap_W": 25,
+        "max_gap_W": 253,
+        "excluded_by_first_reason": {
+          "end_missing_or_other_date": 0,
+          "energy_or_peak_missing_or_nonpositive": 0,
+          "empty_window": 2,
+          "too_little": 0,
+          "too_much": 154
+        }
+      }
+    }
+  ],
+  "selection": {
+    "calendar": "Read UTF-8 headers, allowing a byte order mark. Use ISO timestamps on the source clock. Count unclassifiable start times separately. Keep all Monday to Friday start dates within the specified windows. Each source contributes 20 days. Exclude the earlier US pilot of 9–13 September 2019. Neither the primary protocol nor the separate restricted-tree specification was publicly registered.",
+    "order": "Keep original row order within each day for ties. Retain both occurrences of an exact US duplicate. As a sensitivity only, retain the first source row per station and start time in the US. Three daily inputs changed and each still attained its own lower bound.",
+    "model": "Use one flat limit per site-day, no background, full information and 96 equal slots from midnight. Round the start up and end down to 900-second boundaries, taking the end as exclusive. Round positive delivered kWh times 1000 to the nearest Wh with ties to even using decimal arithmetic. The hypothetical demand E in power units is four times that Wh count. Take a = 1250 W and U as specified for the source. Assume constant power in each full slot, with stopping and restarting at boundaries.",
+    "first_matching_exclusion": [
+      {
+        "reason": "end_missing_or_other_date",
+        "definition": "Missing or different-date end"
+      },
+      {
+        "reason": "energy_or_peak_missing_or_nonpositive",
+        "definition": "Missing, nonfinite or nonpositive energy after checks, or missing, nonfinite or nonpositive required US peak"
+      },
+      {
+        "reason": "empty_window",
+        "definition": "No complete slot"
+      },
+      {
+        "reason": "too_little",
+        "definition": "E below a"
+      },
+      {
+        "reason": "too_much",
+        "definition": "E above U times the number of available slots"
+      }
+    ],
+    "checks": "A total of 2707 requests remain. Of the 251 exclusions, 230 exceed the modeled maximum. One retained positive demand satisfies E < 2a. Neither the original energy requirement nor the physical control band can be inferred from these assumptions."
+  },
+  "local_reconstruction": [
+    "Use authorized local inputs from the cited files. The following recipe requires independent implementation of input handling and solver calls. The archive supplies the mathematical routines in anc/. No program in the archive reads workplace files.",
+    "Represent each retained job by e01.Job(A,E,a,U), using a tuple of zero-based available slots. Keep the 96-slot clock for calculations. Let n be the size of the union of availability sets for the finite-horizon reserves. Use m = 1250 and B = max_i E_i / floor(E_i/a_i), taking the maximum over the ratios.",
+    "Compute the box and hull peaks with e01.peak(jobs,96,kind), using 'box' and 'hull'. For the latter the result is H, a tight set S, average rows scaled by d = denominator(H), and a call count. Check that the exact aggregate lower bound D(S) equals H times the nonzero size of S. Use independent.demand_inside on jobs parsed by independent.parse_jobs to count forced power directly over all feasible activation counts.",
+    "At H test feasibility with the mixed-integer model in Section 7. The original search used HiGHS 1.12.0, one thread, random seed 0, no warm start, 30 seconds per call and a limit of one improving solution. Use zero objective. For each job in input order and available slot in time order, create continuous power in [0,U] and a binary indicator, in that order. Add both linking inequalities per edge, then exact energy and an activation count in [ceil(E/U),min(f,|A|)] per job, then the slot limits.",
+    "Take indicators above 1/2 from a candidate feasible solution. For any proposed rational limit L clear its denominator h, then use e01.support_schedule with jobs scaled by h, the active sets, and a 96-entry vector of hL. Divide recovered powers by h. Check availability, uniqueness, exact energy, the band or zero, and each load against L using rational arithmetic. A feasible witness at H matching the cut proves the daily optimum. Failure to obtain a witness is inconclusive.",
+    "Run comparison.rules(jobs,96,retain=True) with three passes. Record the first departure pass, the minimum of the twelve peaks and the daily gap between that minimum and ceil(H). Verify complete schedules using independent.check_rows with kind 'legal'. Repeat with passes=5 only for the exploratory comparison.",
+    "Apply e01.forest to jobs scaled by d and the scaled hull rows at H. Apply e01.certify with its default per-tree weights and divide the peak by d. Test the restricted procedure separately with comparison.tree_test on that same forest and caps dL. Use reserve.flat(jobs,96,B) for the exploratory pooled threshold K_B. The paper's finite-horizon factors use the union size n.",
+    "For each day test L = ceil(H) plus each offset below, in W. Reject if H exceeds L. Compare individually the first rule, best simple schedule, three thresholds, pooled bound, direct peak and restricted tree. Count an additional reserve success only when the simple rules left that query open. For every H <= L below the best simple peak, repeat the separate feasibility search and exact checks at L. Exclude the reference calls at H from the fallback count even if the limits coincide.",
+    "Retain no identifiers in outputs. A different optimum certificate may be equally valid. Source versions, delivery as demand, exclusions, tie order, model assumptions and limits all matter. There is no independent external validation of these sessions."
+  ],
+  "aggregate_targets": {
+    "offsets_W": [
+      -1,
+      0,
+      100,
+      250,
+      500,
+      1250,
+      2475,
+      2500
+    ],
+    "days": 40,
+    "matching_cuts_and_schedules": 40,
+    "queries": 320,
+    "queries_rejected_by_hull": 40,
+    "queries_rejected_by_box": 29,
+    "feasible": 280,
+    "first_departure": 16,
+    "best_of_twelve": 231,
+    "thresholds": [
+      {
+        "rule": "H + 2m",
+        "covered": 40
+      },
+      {
+        "rule": "H + 2m(1 - 1/n)",
+        "covered": 80
+      },
+      {
+        "rule": "H + B(1 - 1/n)",
+        "covered": 80
+      },
+      {
+        "rule": "K_B",
+        "covered": 81
+      },
+      {
+        "rule": "Direct rounding at H",
+        "covered": 119
+      }
+    ],
+    "best_simple_strictly_below_K_B_days": 40,
+    "fallback_calls": 49,
+    "additional_reserve_successes": 0,
+    "restricted_tree_successes": 160,
+    "restricted_tree_extra_over_twelve": 1,
+    "simple_shortfall_on_that_query_W": 3,
+    "unresolved_after_twenty_simple_schedules": 34,
+    "tree_extra_over_twenty": 0,
+    "interpretation": "The limits reuse days. The counts measure decisions under a model. They establish no operational, time or monetary savings."
+  }
+}

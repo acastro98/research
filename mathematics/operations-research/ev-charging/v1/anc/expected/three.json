@@ -1,0 +1,107 @@
+{
+ "backgrounds": {
+  "(0, 0, 0)": {
+   "constructed_optima": 36205,
+   "cut_tightenings": 2247,
+   "cycles": 143,
+   "example": {
+    "hull": "4/3",
+    "jobs": [
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      "3",
+      "1",
+      "1"
+     ]
+    ],
+    "opt": "2"
+   },
+   "largest_gap_over_B": "2/3",
+   "pairs": 40186,
+   "strict_gaps": 10727
+  },
+  "(0, 2, 5)": {
+   "constructed_optima": 35954,
+   "cut_tightenings": 3625,
+   "cycles": 87,
+   "example": {
+    "hull": "17/3",
+    "jobs": [
+     [
+      [
+       0,
+       1
+      ],
+      "6",
+      "2",
+      "3"
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      "4",
+      "2",
+      "4"
+     ]
+    ],
+    "opt": "7"
+   },
+   "largest_gap_over_B": "2/3",
+   "pairs": 40186,
+   "strict_gaps": 7456
+  },
+  "(5, 1, 1)": {
+   "constructed_optima": 35414,
+   "cut_tightenings": 3361,
+   "cycles": 170,
+   "example": {
+    "hull": "17/3",
+    "jobs": [
+     [
+      [
+       1,
+       2
+      ],
+      "2",
+      "2",
+      "2"
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      "8",
+      "2",
+      "4"
+     ]
+    ],
+    "opt": "7"
+   },
+   "largest_gap_over_B": "2/3",
+   "pairs": 40186,
+   "strict_gaps": 7754
+  }
+ },
+ "instances": 120558,
+ "support_pairs": 393708,
+ "types": 283
+}

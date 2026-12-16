@@ -1,0 +1,131 @@
+{
+  "title": "A missing aperture for 22 sensors with one failure",
+  "author": "Adrián Castro",
+  "purpose": "Complete local reproduction of the computer-assisted proof, with Python as the executable specification. This is not a formal proof certificate.",
+  "read_first": [
+    "Extract the source ZIP. Work next to main.tex. Inspect the scripts before running them. No network access or external data are required.",
+    "Python 3.11 or later with assertions, standard library. Run python3 -E -B anc/verify.py --quick for checks of the data and small enumerations only.",
+    "Run python3 -E -B anc/verify.py --show to inspect the optional translation without building it.",
+    "Run python3 -E -B anc/verify.py --full for the checks AND all exhaustive searches. Expect a long serial CPU computation, possibly hours. The last line should begin FULL PASS.",
+    "The full command uses c++ or the executable in CXX. Use a GCC or Clang style C++17 compiler with unsigned 128-bit masks, bit builtins and the undefined-behaviour sanitizer. Build and execute only in a local environment permitting temporary executables. The sanitizer is used on the finite controls.",
+    "Alternatively run python3 -E -B anc/verify.py --full --python for a much slower interpreter-only run. This route needs no compiler.",
+    "For a recoverable full run add --checkpoint ../my-run.jsonl. After interruption restart with --resume ../my-run.jsonl in place of --checkpoint. Only reuse your own checked prefix, with identical inputs. Fresh results use no checkpoint as input.",
+    "The digest in the article covers the exact bytes of this index. The entries under sha256 are digests of the other files in anc/. Integrity checks alone cannot prove correctness or completeness."
+  ],
+  "model": "Distinct integers with min 0 and max D. Lose any one site, including either endpoint. The required distances stay 1 through D-1 of the original layout. Reflection classes use the smaller coordinate tuple. A maximum allowed span is a different constraint.",
+  "claims": [
+    [
+      "Sections 1 and 2",
+      "gap.json and deletions.csv, facts.tables, inventory.verify",
+      "The three exact examples have G equal to 85, 85 and 87. The 23-site example at 87 has G=86. The 134 local relocations fail. Only the exhaustive runs give the exclusions."
+    ],
+    [
+      "Sections 3 and 4",
+      "search.walk, replay.verify_layer, layers.csv, layouts.json, ledger.audit",
+      "Start with both endpoints only. All 489 oriented depth-7 subtrees, 298 rows, 57638198838 entries, 30 ordered hits. Weighted total C(86,20) = 18293741700978245355. All 660 single deletions, 15 classes, best G=35."
+    ],
+    [
+      "Section 5",
+      "search.scan, replay.general, scan87.csv, layouts.json, inventory.verify",
+      "All 250 retained boundary blocks including 11 ties, 16214738230 visits, 15 hits, zero robust. Reflection closure equals the 30 walk results."
+    ],
+    [
+      "Section 6",
+      "replay.ceiling, replay.schedule, replay.complete, upper.csv, robust.json, double.json",
+      "For each n from 4 to 22 descend from both analytic bounds to the first robust success. 108 queries, nine by literal subsets. At n=22 exclude 89 to 100. The query at 87 is separate."
+    ],
+    [
+      "Section 6",
+      "intervals.json, by-aperture.csv, facts.tables, inventory.verify",
+      "480 positive cases, 8351 literal deletions. Only (22,87) missing through the maxima. Adding sites proves minimality beyond the tabulated population range as stated in the paper."
+    ],
+    [
+      "Section 7",
+      "scan88.csv, unique.json, inventory.verify, replay.complete",
+      "250 blocks, 10285187412 visits, four double-covered classes, eight orientations, 176 deletions. One robust class at 88."
+    ],
+    [
+      "Section 7",
+      "omit85.csv, layers85.csv, sensitivity.json, facts.sensitivity, replay.verify_layer, replay.general",
+      "To protect 86 and reach at least 84, either Table 3 applies or 85 occurs once. The latter case has 43 oriented boundaries, 24 blocks, two orientations of one additional class and G=39. The separate witness attains 83."
+    ],
+    [
+      "Section 7",
+      "ledger.trial, ledger.damage_tests, small.test",
+      "142 and 125 parity rows. The unit alteration fails. The doubled one passes aggregate checks. The unbalanced interval loses three valid completions. All 262140 endpoint-fixed subsets through D=18 starting at D=3 are tested."
+    ],
+    [
+      "Section 9",
+      "facts.repairs, repairs.csv, repairs.json, inventory.verify",
+      "11715 trials, 280170 individual deletions, 846 minimum repairs across 15 fixed orientations. The refined rational bound also excludes D=100."
+    ]
+  ],
+  "method": [
+    "The two recursions implement different partitions and pruning tests. A small prefix of walk is expanded in Python before partitioning. The scanner preserves both orientations on a boundary tie. Both compare coordinates, not only cardinalities.",
+    "Python uses exact integers. In the local translation the bounded 64-bit counters, 64-bit prefixes and 128-bit working masks follow the size bounds in the paper. A left shift of a candidate mark beyond bit 127 can discard only sites outside its allowed interval. Completion weights are computed in Python.",
+    "The small tests compare every block with Python in both ordinary and sanitized native builds during --full. They test the deficient-distance cut enabled, guarded and disabled. A full exclusion depends on the proof of safe cuts and actual exhaustive computation, not just small tests or totals.",
+    "Saved records are outputs for comparison. No saved witness, rejection, branch count or solution list guides search. The analytic ceilings are evaluated with integers. A first weak success never stops the robust descent."
+  ],
+  "provenance": [
+    "Article-specific programs, computed data and descriptions. The coordinate lists and integer records come from the original searches and direct deletion tests for this article. The runnable Python implementation reproduces those searches. Inspect the paper for attribution of earlier mathematics.",
+    "Adrián Castro posed the problem, supplied a seven-sensor example and directed the investigation. OpenAI Codex developed the proofs, software and manuscript and ran the computations. A ChatGPT review of earlier drafts knew the target results and supplied several checks, as disclosed in the paper. No independent human replication or peer review is claimed."
+  ],
+  "files": {
+    "verify.py": "Entry point, inventory, recovery and run order. Use --help for instructions.",
+    "search.py": "Executable Python recursions, state initialization and boundary generation.",
+    "accelerate.py": "Optional local translation of the typed integer operations in search.py. No separate set of search decisions.",
+    "replay.py": "Full exclusion driver. Literal tests for D below 14, raw order, two searches at 87, upper descent, restricted searches.",
+    "small.py": "Finite comparison with direct subsets, bit updates, order and boundary tests.",
+    "ledger.py": "Weighted accounting, reflection, unit and doubled error controls.",
+    "facts.py": "Reconstruct examples, ceilings, damage, sensitivity, additions and local endpoint changes.",
+    "inventory.py": "Direct independent witness, block, orientation, ceiling and arithmetic checks.",
+    "intervals.json": "Population n, exact maximum D_tight and all caps L from n-1 through it. Each record stores the achieved R and marks. At L=87 for n=22 the witness spans only 86.",
+    "robust.json": "Descending robust queries [n,D-1,D,number of classes] through the first success and all its representatives.",
+    "double.json": "Analogous double-coverage maxima. Violations list each deleted site and its lost shorter distances in that representative.",
+    "by-aperture.csv": "One constructive layout per exact aperture 3 to 88, using 23 sensors at 87.",
+    "gap.json": "Examples for caps 86 to 89, exact span 87 with G=85, 23-site witness, 15 representatives with their damage.",
+    "layouts.json": "Raw ordered coordinate tuples by search and one G=83 witness. A boundary representative need not be the smaller tuple.",
+    "deletions.csv": "Individual deletions of the four examples, 15 representatives at 87 and four double-covered representatives at 88. Includes loss of D itself.",
+    "repairs.json": "All minimum additions in fixed representative orientation, by class.",
+    "repairs.csv": "Same additions in tabular form. Alternatives separated by a vertical bar.",
+    "layers.csv": "Unsymmetrized traversal at 87. Rows are depth, remaining, entered, immediately rejected, budget cuts, terminal failures, emitted.",
+    "layers85.csv": "Same columns, starting at depth 4 in the restricted traversal exempting distance 85.",
+    "scan87.csv": "No header. Left and right seven-bit masks, recursive visits, complete tests, double hits, robust hits. Numeric boundary order.",
+    "scan88.csv": "Same columns as scan87.csv for the maximum and uniqueness question.",
+    "omit85.csv": "Restricted boundary scan exempting 85. Left and right masks, visits, hits.",
+    "upper.csv": "Raw scanner hits and robust reflection classes at 87 then in the 99 upper queries with D at least 14. The other nine use literal subsets.",
+    "balance.json": "Completion-weighted partition at 87, formatted as in the paper.",
+    "numbers.json": "Coordinates, maxima, masks and first failures, by class in the paper.",
+    "unique.json": "Four classes at 88 as hexadecimal mask, G, deletion and first lost distance. Null for the robust row.",
+    "sensitivity.json": "The G=83 example and the boundary-ordered exceptional mask, at 87 with distance 86 required."
+  },
+  "sha256": {
+    "accelerate.py": "f0df740c9635af62b18d0c87f56b5200b0dc370492d53d3a99ac2755cfc488de",
+    "balance.json": "2ed59f5857dae2014b0d96680c58a2e700e96ceda2bfdc212ec303827f17b974",
+    "by-aperture.csv": "f72a9f2a21a8de4fa41a92c3d6527f66e5908e116e3883e31e490fca48fe6765",
+    "deletions.csv": "e99b81d5ceea529a35cd07be919e75081e19b825331e0ad00c91e0ae59c86acd",
+    "double.json": "477f02a60c7619f0ac0622ed2f3088846c79e95b7a4a093d8b2d983680a72a8e",
+    "facts.py": "48e79058d02983571f7633af4d5fe1e4605becdc65ec8b4f9431d7cf3e489e33",
+    "gap.json": "754b0907d3689906345ca2fc07a6c177787701031321371f13b710fc780ba118",
+    "intervals.json": "9b74b98b0651bfa033111fa8f8baf6f8274e22700decab9bc752c7af08fde78a",
+    "inventory.py": "ac1b4c60c26cb7bb0c6edf0c2625ee8fc0ce7088fc3b75890cb6fa8708fe015b",
+    "layers.csv": "6401f5d7cc63594df92cd65ba3df1cb65edb317d61433e2083b93ac91ac357b1",
+    "layers85.csv": "52f89ebad2d05b3a5264274764459c4acf13c99c631e671c9f002468e3df16c2",
+    "layouts.json": "58f0df328d282237a2f3b90659d7f46e12cd5db86738bc05d07a27c6841b5ab9",
+    "ledger.py": "487c9f965c266bfc007df06cee32317149ff996b4ca6cee763f64cc53615fa3f",
+    "numbers.json": "c6d4c9652afd99b2c97312d8d913421d27152a3f792946c4e9290ed2e3da6d2b",
+    "omit85.csv": "a6ebe6e6178735af60e22f466aec4c7150556164cffa7db32145a17026fa1795",
+    "repairs.csv": "92ad8ce918ec503f1b83292d2daa96bdf28a92c064c39feccf0548c2ad1d3760",
+    "repairs.json": "e358b05fbec10ced8bb6cf273eb1b13b91d3b465e7e10b29f29e58f4c847bfd7",
+    "replay.py": "ac3aa60a6c53965e8b89cfcc3eb62c2c14c9e4d33bb26a33a973b6e9b24449b9",
+    "robust.json": "c0dae05834e7811f0c6fdbad15f7c4c8228e4f7726f5eea0efc59a3b6a152f00",
+    "scan87.csv": "0263ae071028c7c056b5d80f78f58404e96898ad2e37e3e316971c13a3c9688c",
+    "scan88.csv": "f54ab09d1ff69cb3fc0da8daa31d2e1c3914da19c655633bfd224b838e0253ba",
+    "search.py": "eeb2ef6a67e8f5752b5ff58ffb94c5a4d9886cec8872453e30dd5e410fca1463",
+    "sensitivity.json": "75e7dafd5d0120a1d369dba0232f69d60a963787a62c138474f5ff799de12461",
+    "small.py": "f62cdf0ae686fc8359d18232038eb923a8bae2d627649fd00e4ceb140b7311d7",
+    "unique.json": "8d70780a565a2fe106170c183c9bfb9cb861e1b98da979f7a9fc2d7bb25b5eb6",
+    "upper.csv": "2f6c04486b278659eeb409fb4e0d6378da35bfb5af95bc849f21881c1aae66af",
+    "verify.py": "9576488c70a5b97f5cabeed9d7404e7048a18ac3975172a9a67dec5c91b983d5"
+  }
+}

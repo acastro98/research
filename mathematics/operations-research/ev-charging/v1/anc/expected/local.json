@@ -1,0 +1,11 @@
+{
+ "deficit_tests": 760250,
+ "directed_slacks": 232810,
+ "fixed_prefix_fails": 1398,
+ "legal": 7239,
+ "mixed_rows": 16408,
+ "nonempty_prefix": 5190,
+ "outside_hull": 522,
+ "rows_checked": 24169,
+ "unachievable": 264
+}

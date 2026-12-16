@@ -1,0 +1,212 @@
+\section{Sharpness and the choice of a reserve}\label{sec:profiles}
+
+\subsection{The worst fleet for a prescribed profile}
+
+Condition \eqref{eq:universal} is equivalent to $r(S)\ge 2m(|S|-1)$
+for every nonempty $S\subseteq\TS$. The maximum of
+$|S|-r(S)/(2m)$ over all subsets is the sum of the positive parts in
+\eqref{eq:universal}. A proper subset can be decisive.
+The converse below chooses both availability and planning capacities.
+
+\begin{proof}[Proof of \Thm{thm:profile}]
+Take $q_t=(1-r_t/(2m))_+$ in \Thm{thm:main}. This gives
+$b_t(1-q_t)\le r_t$ for every fleet admitted under any $C$.
+
+If the sum in \eqref{eq:universal} exceeds one, choose $p\in[m,2m)$
+close enough to $2m$ that $Z=\sum_t(1-r_t/p)_+>1$.
+Take one vehicle with $a=m$, $U=2m$, $E=p$ and
+$A=\{t:r_t<p\}$. Every legal row uses a single slot in $A$.
+Mix the choices with probabilities $\lambda_t=(1-r_t/p)_+/Z$
+and set $C_t=p\lambda_t$. For every available slot,
+\[
+                 C_t+r_t=(p-r_t)/Z+r_t<p .
+\]
+Thus all choices fail. Slots with $r_t\ge p$ are deliberately outside
+the availability set. If every slot must be used by some vehicle,
+add a fixed one-slot vehicle at each omitted slot and increase its
+planning capacity by exactly that load. All choices remain impossible.
+If only rational instances are desired, first choose a positive
+rational lower rate sufficiently close to $m$ from below. Strict
+failure of \eqref{eq:universal} persists. Choose $p$ rational just
+below twice that rate and approximate the probabilities by rationals
+of sum one on the same support. The strict failures persist.
+
+For a constant reserve, \eqref{eq:universal} reduces to
+$r\ge2m(1-1/T)$. Its supremum over $T$ is $2m$.
+At $T=1$ the required reserve is zero.
+\end{proof}
+
+\paragraph{A common bound on the energy scale.}
+If the class is specified only by $B_i\le b$ for some $b>0$, the same
+characterization holds with $b$ in place of $2m$. Sufficiency follows
+from \Thm{thm:main}. For necessity use the preceding construction with
+$p=a=b$ and $U=2b$. Here $f=1$, so $B_i=b$ exactly and no limit is
+needed. This matches the common scale over that class. It does not
+assert sharpness for every vector of incident maxima $b_t$.
+
+\paragraph{Long demands.}
+Fix a feasible triple $(E,a,U)$ and allow arbitrary horizon lengths.
+The least uniform bound for fleets of this type is $\beta=E/f$.
+For $T\ge f$ one vehicle can mix rotations of a schedule using $f$
+slots at $\beta$, giving mean $E/T$ at each slot. Every legal schedule
+uses at most $f$ slots, hence has peak at least $\beta$.
+The necessary extra capacity tends to $\beta$, which is sufficient by
+\Thm{thm:main}. More generally if $E_i\ge k_0a_i$ for an integer
+$k_0\ge1$, the sharp multiplier of $m$ over all horizons is
+$1+1/k_0$. The upper bound follows from \eqref{eq:constants}. Take
+$a=m$, $U=2m$ and $E$ tending to $(k_0+1)m$ from below, then use
+the same construction with $f=k_0$. These are suprema over horizons.
+They need not be the best bounds for a specific fleet or the best
+energy-specific constants at fixed $T$.
+
+\subsection{Selecting the reserve in one flow}
+
+A positive uniform reserve can fail at one slot that is already
+full. A nonuniform profile can protect it. Use a common scale
+$b\ge B$, for example $B$ or $2m$. Let $L_t\ge0$ denote the available
+physical capacity.
+
+\begin{proposition}\label{prop:pool}
+A mixture fits $L_t-b(1-q_t)$ for some $q\ge0$ with
+$\sum_t q_t\le1$ exactly when
+\begin{equation}\label{eq:pool}
+              D(S)+b(|S|-1)\le L(S)
+                \qquad(\varnothing\ne S\subseteq\TS).
+\end{equation}
+One maximum flow determines the answer and, on success, a profile and
+a mixture. For $b=2m$ this covers all universally sufficient profiles.
+\end{proposition}
+
+\begin{proof}
+Summing over $S$ proves necessity. Let $N=\{t:L_t<b\}$ and
+$g=b-\sum_{t\in N}(b-L_t)$. If $g<0$, then $N\ne\varnothing$ and the inequality for $N$ fails.
+Otherwise give slot $t$ a direct sink arc of capacity $(L_t-b)_+$ and
+access to a common node with sink capacity $g$. Arcs to that node may
+have capacity greater than total demand.
+
+For nonempty $S$, the cut condition for this network is
+$D(S)\le \sum_{t\in S}(L_t-b)_++g$. It follows by monotonicity of $D$
+and \eqref{eq:pool} on $S\cup N$. With no slots on the source side the
+cut cannot obstruct the flow. For the resulting slot loads $z_t$, take
+$q_t=(z_t+b-L_t)_+/b$. The direct arcs and the common node give
+$\sum_t(z_t+b-L_t)_+\le \sum_{t\in N}(b-L_t)+g=b$, as required.
+Finally any reserve above $b$ may be reduced to $b$ in this test.
+For $b=2m$ apply \eqref{eq:universal}.
+\end{proof}
+
+For a flat site the least capacity certified at the common scale $b$ is
+\[
+             K_b=\max_{S\ne\varnothing}
+                  \frac{D(S)+b(|S|-1)}{|S|}.
+\]
+It lies between $H$ and $H+b(1-1/T)$. This is an exact threshold
+for the certificate. Feasible schedules can exist below $K_b$.
+
+For example, let $L=(6,6,6)$. One vehicle must take 6 in the first
+slot, with band $[1,6]$. A second needs 3 in any of the three slots,
+with band $[2,5]$. Every positive uniform reserve fails in the first slot.
+With $b=4$, the profile $(0,4,4)$ allows the mixture $(0,2,1)$ for the
+second vehicle. Implementing it as $(0,0,3)$ fits $L$.
+
+\section{What prefix rounding recovers}\label{sec:alternative}
+
+There is a second route to the universal upper bound. Its limit clarifies
+the role of the local repair. We give details because a fixed splitting
+of a demand can lose feasibility.
+
+\paragraph{Adaptive increments.}
+For a single illegal average let $H_0=\{t:x_t\ge a\}$,
+$J=\{t:0<x_t<a\}$, $s=x(J)$, $h=|H_0|$, $j=\lfloor s/a\rfloor$ and
+$V=\min(U,2a)$. By \eqref{eq:small}, $h+j\ge k$. We represent $x$
+as a fixed, coordinatewise allowed base plus fractions of one common
+increment $p\le V$ on distinct positions. The fractions sum to an integer
+$n$. Choosing \emph{any} $n$ of these positions gives a legal row.
+
+If $s\le jV$, leave $H_0$ fixed and use $p=s/j$, $n=j$ on $J$ from
+zero. Here $j>0$. Otherwise let $\delta=s-jV$. If the positive slacks
+$V-x_t$ on $H_0$ sum to at least $\delta$, choose an inclusion-minimal
+cover $I$ of this amount using positive slacks. Use zero base on
+$J\cup I$, set $n=j+|I|$ and $p=(s+x(I))/n$, leaving the rest fixed.
+Now $a\le p\le V$ and $n(V-p)<V-x_t$ for every $t\in I$ by minimality.
+Hence $p$ dominates all selected means. In these two cases the fractions
+are $x_t/p$ on the variable positions.
+
+In the remaining case $V<U$ since $E\le(h+j)U$. Thus $V=2a$ and
+$j=0$ since $s>jV$ and $s<(j+1)a$. Use $p=a$, $n=h$ on $H_0\cup J$,
+with base $u=0$ on $J$ and a base $u$ on $H_0$ satisfying
+\[
+  \max(a,x_t-a)\le u_t\le\min(x_t,U-a),\qquad u(H_0)=E-ha.
+\]
+Relative to $x(H_0)-ha$, the lower endpoints add $\sum_{H_0}(2a-x_t)_+<s$.
+The upper endpoints add $\sum_{H_0}\min(a,U-x_t)\ge s$ since $hU\ge E$
+and $s<a$. Thus the base exists, and the fractions $(x_t-u_t)/a$ on
+the variable positions have sum $h$. Both levels of each coordinate
+are allowed.
+
+\paragraph{Classical step.}
+Order the rows by decreasing $p_i$. In each slot require every prefix
+count to lie between the floor and ceiling of its fractional count.
+Unbiased matrix rounding gives these counts with the prescribed
+marginals for finite binary precision \cite[Theorem 2]{doerr} and for
+rational matrices \cite{klein}. Fixed unit entries may be set aside.
+The integer row sum is itself a prefix. In the terminology of Budish
+et al.\ \cite[pp.~612--614]{budish}, the slots are recipients, each row
+supplies $n_i$ copies valued at $p_i$, and a recipient can take at most
+one copy of each type. Dummy objects of value zero can pad recipient
+totals to integers. Their Theorem 9 bounds the range across outcomes.
+
+For completeness a direct flow argument works also for real inputs.
+Each row supplies $n_i$ units through unit arcs into its positions on the
+slot chains. Each successive chain arc carries the corresponding
+prefix sum to the next position or the sink, with the stated integer
+bounds.
+All arc bounds and supplies are integral. Given a nonintegral flow
+$v$, take an integral flow $z$ in the minimal face containing $v$
+and choose the largest $\lambda$ such that
+$(v-\lambda z)/(1-\lambda)$ stays feasible. Here $0<\lambda<1$
+and at least one previously slack arc bound becomes tight. Recursing
+on the residual flow gives a finite distribution with mean $v$.
+
+Between any two outputs, let $\Delta_j$ be the prefix count difference
+through row $j$ in a slot. With $p_{N+1}=0$ after the $N$ variable rows,
+the absolute load difference in that slot is at most
+\[
+           \sum_{j=1}^N(p_j-p_{j+1})|\Delta_j|\le p_1\le 2m .
+\]
+One can omit rows absent from the slot. A slot with no increments has
+constant load. The original means are preserved. For a variable of range
+at most $2m$, the probability $u$ of exceeding its mean by more than
+$r<2m$, $r\ge0$, is less than $1-r/(2m)$. Indeed, if $u>0$ the conditional
+excess is at most $(1-u)2m$ and strictly exceeds $r$. For $r\ge2m$ the
+probability is zero. Under \eqref{eq:universal} a union bound leaves a
+successful output.
+
+\paragraph{Obstruction at the smaller scale.}
+Take $a=40$, $U=160$, $E=236$ and $x=(160,19,19,19,19)$.
+This is the average of four rows placing 160 first and 76 in one other
+slot. Any lottery preserving the means must always place 160 first.
+Since $76<2a$, every other position must range from 0 to 76 across the
+lottery. Yet $B_i=236/5$, and even the required increase $76-19$
+exceeds $B_i$. Lowering the first position gives, for instance,
+$(156,40,40,0,0)$. Even at $q=0$, no outcome of a preserving
+lottery meets \eqref{eq:round} here. A random upper envelope with means
+$x$ that dominates a legal row in every outcome would have to equal it
+almost surely. Its nonnegative slacks sum to zero in expectation.
+
+\paragraph{Can one fix smaller pieces in advance?}
+Consider ten identical vehicles with $(E,a,U)=(7,2,5)$ and
+$x=(5,1,1)$, the average of $(5,2,0)$ and $(5,0,2)$.
+Using five rows of each kind meets the aggregate $(50,10,10)$ exactly.
+If each prescribed piece is itself legal and at most $B_i=7/3$, the
+total 7 forces exactly three pieces, all equal. Even if pieces may
+share a slot, at most two per row fit the first slot. For $q_t=1/3$
+the last two slots must then absorb at least $10(7/3)$ although
+\[
+        20+2(1-1/3)(7/3)=208/9 < 210/9=10(7/3).
+\]
+Thus this assignment model can fail even with the stated allowance.
+Nor can every row be repaired by increasing just one coordinate.
+For $(6,2,3)$, average all placements of two 3s among four slots.
+Every mean is $3/2$, and a legal row must increase at least two of
+them. These examples exclude specific reductions. They leave open
+other ways of using biased rounding.

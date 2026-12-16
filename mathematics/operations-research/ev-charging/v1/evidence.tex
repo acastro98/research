@@ -1,0 +1,296 @@
+\section{Finite checks and scheduling comparisons}\label{sec:data}
+
+\subsection{Checks against enumeration}
+
+We checked the construction against exact support enumeration.
+For a fixed active set $R_i$ with $|R_i|a_i\le E_i\le |R_i|U_i$,
+reserve $a_i$ on that set. The residual is ordinary transportation.
+The mass forced into any $S$ by that row is
+\[
+             \max\{a_i |R_i\cap S|,\ E_i-U_i|R_i\setminus S|\}.
+\]
+Summing over rows and checking all slot subsets decides feasibility
+at fixed supports. Minimizing the corresponding peak over support
+tuples gives an exact reference without choosing a time or power grid
+finer than the input.
+
+On three slots enumerate bands $(1,1),(2,2),(2,3),(2,4),(2,7),(3,4)$
+and $(3,8)$ in this order. Within each band take availability masks
+1 through 7 (earliest slot in the low bit), then feasible positive
+integer energies in increasing order. Test each unordered pair of the
+283 types with repetition, in list order, on each background
+$(0,0,0),(0,2,5),(5,1,1)$. In 120,558 instances the bound held.
+The optimum exceeded $H$ in 25,937 instances. The largest observed
+difference divided by $B$ was $2/3$.
+
+\paragraph{Which implementation?}
+To make peak comparisons determinate, we used these conventions.
+\begin{enumerate}
+\item Keep chronological order within each availability set, regardless
+of input order. For each trial peak in \Sec{sec:hull}, clear its
+denominator, start a new flow and take the first successful result.
+Insert slot-to-sink arcs first. In input row order, create the lower
+layer then any remaining layer. Insert each layer's supply arc followed
+by its slot arcs. Use Dinic's algorithm with residual arcs in insertion
+order, breadth-first levels and depth-first blocking paths.
+\item Sort decreasing row entries with earlier slots first on ties.
+Scan the tail graph by breadth first search starting at the earliest
+unvisited incident slot. Visit rows in input order and slots in time
+order. At the first edge to a previously seen neighbor other than the
+parent, trace from the current vertex to its common ancestor with the
+neighbor, down to the neighbor and back along the edge. Each row moves
+mass from its preceding to its following slot. Rescan after each step.
+\item Use the final search roots. Split unit weight equally among the
+slots of each nontrivial tree, with zero elsewhere. Keep legal rows.
+For each repair choose up to $f_i$ eligible caps in decreasing order,
+earlier slots first on ties. Give each $a_i$, then fill in that same
+order. Undo the scaling before measuring the peak.
+\end{enumerate}
+
+\paragraph{Sensitivity.}
+A different allowed fill can change the peak even on the same support.
+Take two fully available rows on three slots with $(E,a,U)=(8,3,8)$
+and $(3,1,1)$. The second is fixed at one and $H=11/3$.
+The first has equal caps $16/3$. Forward filling gives $(5,3,0)$ and
+peak 6. The row $(4,4,0)$ gives peak 5, optimal since at most two
+slots can carry the 8 units.
+
+Table~\ref{tab:fills} fixes the flow, forest and chosen supports. To
+level a row, visit the selected caps from smallest to largest. Take
+the smaller of the cap and the remaining demand divided by the remaining
+count. The minimum is respected since that average starts at least at
+$a_i$ and cannot decrease. The new fills are diagnostic comparisons.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-slot enumeration, 120,558 instances. Changes are relative
+to forward filling. Gains and losses count transitions into and out of
+optimality.}
+\label{tab:fills}
+\begin{tabular}{lrrrr}
+\toprule
+Fill & Optimal & Peak changed & Gains & Losses\\
+\midrule
+Forward & 107,573 & 0 & 0 & 0\\
+Level if all selected caps tie & 108,303 & 1,179 & 787 & 57\\
+Level every repaired row & 102,840 & 10,991 & 801 & 5,534\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Further exact checks used 1,200 synthetic mixtures with 1,858 cycle
+cancellations and 760,250 discrete tests of Lemma~\ref{lem:local}.
+A separate piecewise linear check covered all real reductions on 16,408
+illegal hull rows with one to five positive integer entries, integer
+$1\le a\le4$ and $a\le U\le3a$. Of these rows, 9,284 had $f>|A|$.
+
+\paragraph{Testing all mixtures on a finite family.}
+We also searched directly for a violation of \eqref{eq:round} for
+each of the 40,186 type pairs, without choosing a flow, a background
+or a grid of $q$ values. Write $c_t=\sum_i x_{it}+b_t(1-q_t)$.
+If no implementation fits $c$, every support tuple must have a
+strictly violated subset bound from the start of this section.
+Branch by selecting one such bound per tuple. For a sum of selected
+inequalities let $w$ be the sum of their subset indicators. Order
+the slots so $w_1\ge w_2\ge w_3$ and put $w_4=0$. Necessarily
+\[
+  w^\top c\ge
+    \sum_{j=1}^3(w_j-w_{j+1})D(\{1,\ldots,j\})
+    +\sum_t w_t b_t-\max_t w_t b_t .
+\]
+This follows from \eqref{eq:D} on nested sets and $\sum q_t\le1$.
+If this lower bound reaches the sum of the alleged strict upper bounds,
+the branch is impossible. Single bounds and sums of two or three
+sufficed to rule out every branch. Halving the scale admits a violation
+for one vehicle with $(E,a,U)=(3,2,4)$, uniform mean 1 and uniform
+weights, since the resulting caps are all 2. These checks cover
+bounded families and do not replace the proof.
+
+\subsection{Alternative procedures}\label{sec:rules}
+
+\paragraph{Simple rules.}
+For positive integer inputs, start from zero separately for each of four
+orders. Sort by increasing departure (one plus the latest available
+index), decreasing energy, decreasing energy per available slot or
+increasing $|A_i|-E_i/U_i$. Break ties by input order. Make a forward,
+reverse and forward pass, retaining the best of the twelve schedules,
+with first occurrence breaking ties.
+
+For each replacement remove the old row and write $z_t$ for the current
+load. Take up to $f_i$ available slots of least load, earlier slots first.
+Find by binary search the least integer $p$ for which the caps
+$\min(U_i,p-z_t)$ of at least $a_i$ on this list sum to at least $E_i$.
+Start at those eligible caps and remove excess in reverse list order,
+stopping at $a_i$ in each position. The other positions get zero.
+For an initially empty site and $(7,1,3)$ on three slots this gives $(3,3,1)$.
+A second row needing 2 only in the last slot leaves the peak at 3.
+
+\paragraph{Restricted tree test.}
+Direct rounding constructs one schedule at $H$ and compares its peak
+with the limit. A different test starts at the same forest and works
+from leaves to root for a specified limit. Keep legal rows. Charge
+\emph{all} non-tail powers to the site at their current values and
+reject negative remaining room. A decrease outside the tail earns
+no credit. For each row cap non-tail entries at their old powers, and
+child slots at their remaining room or $U_i$, whichever is smaller.
+Write $M_j$ for the sum of the $j$ largest eligible nonparent caps,
+padding with zeros. The minimum needed at the parent is
+\[
+  \begin{cases}
+    0 & M_{f_i}\ge E_i,\\
+    \max\{a_i,E_i-M_{f_i-1}\} & M_{f_i}<E_i .
+  \end{cases}
+\]
+Indeed using the parent displaces at most one chosen slot and leaves at
+most $f_i-1$ others. Reject if this amount exceeds its remaining room
+or $U_i$. Otherwise use it as the parent cap, apply the forward fill
+and debit that slot. Failure of this restricted test is inconclusive.
+
+For two identical $(6,2,3)$ rows on three slots the flow gives
+$(2,3,1)$ and $(2,1,3)$, with peak 4. Direct rounding gives two
+$(2,2,2)$ rows. The restricted test reserves both 3s, leaving at most
+1 in each of the last two slots for the opposite row. It fails at 4.
+In the enumeration the test succeeded at the optimum in 112,271 cases
+but missed nine optima attained directly. At the direct schedule's
+own peak it failed 16 times. Neither procedure subsumes the other.
+
+\section{A local workplace replay}\label{sec:work}
+
+\paragraph{Question and sample.}
+Would a reserve test settle any decision left open by the twelve simple
+schedules? This retrospective exercise uses selected requests and
+constructed power limits. It is separate from the proof. Only aggregate
+results are reported. The underlying records and the daily certificates
+have been checked locally, without independent external verification.
+
+After a US pilot on 9--13 September 2019, a local protocol fixed the
+main comparison and exclusions before the validation outcomes were
+inspected. The restricted tree test was specified separately at that
+stage. Neither protocol was publicly registered. We used the twenty
+weekdays from 7 October to 1 November 2019 at the US workplace
+\cite{nrel} and the twenty from 3 to 28 June 2024 in the Utrecht office
+data \cite{utrecht}. We processed records in source order, counting one
+exact US duplicate twice, and used the source clock. We rounded each window
+inward to complete 15-minute slots from midnight and treated delivered
+energy rounded to the nearest Wh (ties to even) as an exact hypothetical
+request. Its value in Wh times
+four gives $E_i$ in watts.
+
+Set $a_i=1{,}250$~W. For US sessions assume $U_i=3{,}300$~W if the
+recorded peak was below 4.95~kW and $6{,}600$~W otherwise. In Utrecht
+assume $11{,}000$~W per vehicle as a sharing scenario. Each site-day has
+one flat limit and no background load. We know the windows in advance.
+
+Of 40,979 US source records, 26,391 lacked a classifiable start date
+and cannot be assigned to days. Of 1,038 dated records in the US window
+we excluded, in order, 4 with missing or other-day ends, 11 with missing
+or nonpositive energy or peak, 3 with no full slot, 1 below one minimum
+and 76 above the window maximum. In Utrecht 2 of 1,920 had no full
+slot and 154 exceeded that maximum. Thus 230 of the 251 exclusions
+concern requests that the modeled windows could not deliver.
+Only one of the 2,707 retained requests had $E_i<2a_i$.
+
+\paragraph{Local certificates.}
+At the rational lower bound $H$ we sought binary activity indicators
+$z_{it}$ and continuous powers with $a_i z_{it}\le y_{it}\le U_i z_{it}$,
+exact energies, availability and the station limit. HiGHS 1.12.0 used
+one thread, seed zero, no warm start and a 30-second limit per call.
+Given proposed active sets, exact residual transportation reconstructed
+the powers. For each of the 40 daily models a legal schedule attained
+the value of a cut in \eqref{eq:H}. A separately written local checker
+verified these equalities using rational arithmetic. The conclusion
+is conditional on the selected inputs. In a later check retaining only
+the first US record per station and start time, three daily inputs
+changed and all three still attained their own $H$.
+
+\begin{table}[htbp]
+\centering
+\caption{Local replay, twenty weekdays per source \cite{nrel,utrecht}.
+Gaps are daily best simple peaks minus $\lceil H\rceil$ in W.
+The last column counts daily models with matching schedules and cuts.}
+\label{tab:sites}
+\begin{tabular}{lrrrrr}
+\toprule
+Source & Retained & Excluded & Median gap & Max.\ gap & At $H$\\
+\midrule
+US workplace & 943 & 95 & 61.5 & 353 & 20\\
+Utrecht & 1,764 & 156 & 25.0 & 253 & 20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Decisions.}
+For each day use limits $\lceil H\rceil$ plus
+$-1,0,100,250,500,1250,2475,2500$~W. These 320 queries share days.
+The mixture cut ruled out all 40 lowest limits, the box cut 29.
+Of 280 feasible queries, the first departure pass settled 16 and the
+best of twelve settled 231. The remaining 49 were verified by separate
+mixed-integer calls at those limits with exact schedule checks.
+These 49 exclude the reference calls at $H$.
+
+Using the union of available slots for $T$, the thresholds $H+2m$,
+$H+2m(1-1/T)$ and $H+B(1-1/T)$ settled 40, 80 and 80 feasible
+queries. The exploratory pooled test at $K_B$ settled 81 and direct
+rounding at $H$ settled 119. All these successes were covered by the
+simple rules. The reserve tests saved \emph{zero} of the 49 fallback
+calls. For every day the best simple peak was below $K_B$. Also,
+$T\ge2$ gives a uniform reserve of at least 625~W, whereas the rules
+stayed below $H+354$~W (Table~\ref{tab:sites}). Thus the same rules
+cover every flat limit certified by these reserve tests on these inputs.
+
+The separate restricted tree test settled 160 feasible queries,
+including one where the rules exceeded the limit by 3~W. An exploratory extra
+reverse and forward pass per order removed that difference and reduced
+the outstanding count from 49 to 34. This comparison measures neither
+elapsed time saved nor operating costs. It gives no evidence of an
+advantage in service.
+
+\section{Limits and reproducibility}\label{sec:limits}
+
+The model concerns promises under declared controls. Delivered energy
+need not be requested energy, and recorded peaks do not identify
+hardware bands. A schedule for selected feasible sessions cannot
+establish service for the excluded ones. There is no random sampling
+model for sites, days or diagnostic limits.
+
+Commanded current, actual power and slot averages differ
+\cite{lee,brinkel}. If limits govern averages and switching within every
+slot is unrestricted, duty cycling permits every average in $[0,U_i]$.
+With only the last activation allowed to be partial, the opening example
+has minimum peak 1~kW in slot averages, attained by 1 and 0.9~kW.
+Using at least two slots requires a full activation. With a discrete
+menu $\{0,1,M\}$, $M>2$, and energy $M$ in two unit slots, both legal
+choices require $M$ in one slot. Their mean peaks at $M/2$. No multiple
+of the minimum alone works uniformly over these menus. Tapering,
+restart failures, uncertain departures, instantaneous limits under
+pulsed charging and multiple feeders require separate treatment.
+
+\paragraph{Reproduction.}
+The source directory \texttt{anc/} contains the programs, generators
+and expected results. From the extracted root run
+\mbox{\texttt{shasum -a 256 -c anc/sha256.log}} to check the files.
+Run \texttt{cd anc} followed by \mbox{\texttt{python3 -E -B check.py all}}
+with Python 3.9 or later. See \texttt{index.json} there for the proof
+guide and \texttt{sources.json} for the data sources.
+
+The workplace replay requires separate access to the cited originals
+under their terms. Use \texttt{dataSet\_Oct2021.csv} \cite{nrel}
+and the session file of Utrecht version 2 \cite{utrecht}. The US working
+copy came from a mirror and matched the pilot file's SHA-256 after
+normalizing line endings. Apply the selection
+and model of \Sec{sec:work}, retain source order for ties, and compare
+each legal peak with its exact cut. Individual inputs, transformations
+and certificates are excluded from the archive. The aggregate table
+alone cannot verify their derivation. Credit for the US data goes to
+DOE/NREL/ALLIANCE and for Utrecht to de Bont et al.\ (\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{\mbox{CC BY-NC-SA 4.0}}).
+No endorsement is implied.
+
+\section*{Contributions and use of AI}
+Adrián Castro commissioned the study and directed its scope and review.
+Preliminary work supplied the question, a conjecture, a proposed forest
+approach and a pilot. OpenAI Codex developed the proofs, searched the
+literature, wrote and ran the code, analyzed the results and drafted
+and revised the text. ChatGPT 6.3 Astra Pro reviewed earlier drafts
+and synthetic checks, identified prior work and suggested the final
+contradiction in Lemma~\ref{lem:local}. It received no workplace
+records. No independent human verification or peer review is claimed.
