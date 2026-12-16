@@ -1,0 +1,262 @@
+{
+  "title": "Covering designs with half-size blocks from binary affine spaces",
+  "project_lead": "Adrián Castro",
+  "contributions": [
+    "Adrián Castro initiated and directed the project.",
+    "OpenAI Codex developed the mathematical arguments, generated the constructions and code, ran the calculations and drafted the manuscript.",
+    "An earlier AI review by Astra 6 Pro supplied a counterexample to a preliminary argument and identified an index error.",
+    "ChatGPT 6 Pro reviewed earlier drafts and the earlier code. Its review suggested the first local slope in Section 4, proof clarifications and regression examples. Codex derived the strengthened inequalities and revised the checks. The reviews do not constitute human peer review."
+  ],
+  "reference_platform": "Python 3.9.6, Apple Clang 17.0.0, arm64",
+  "requirements": "Python 3.9+ with standard library. The full run also needs Clang or GCC with C++17, 128-bit integer and bit-count support. Set CXX to the compiler executable if needed. No network, external solver or GPU is used. Use a clean extraction. The full run takes several minutes on the reference platform.",
+  "commands_from_extracted_root": {
+    "short": "python3 -E -B anc/verify.py --quick",
+    "full": "python3 -E -B anc/verify.py",
+    "inspect_only": "python3 -E -B anc/verify.py --unpack calculations"
+  },
+  "reading_guide": [
+    "Use verify.py as the entry point. The quick check omits expensive enumerations. The unpack option requires a new directory. No command changes the supplied material. Keep notes and build files outside anc/.",
+    "inputs.json holds the eleven block lists under blocks, indexed by v.k.t, and the 84 words for (40,20,7). Each integer row lists the k distinct point labels of one block in increasing order, starting at 1.",
+    "cpp_sources.py contains the source text of eleven programs. The driver prepares the files named in the paper in a temporary directory, verifies them by hash and runs reproduce.py.",
+    "The two general coverage checkers independently test the same 2,524,138,618 targets across the eleven designs. A coverage test establishes existence. The mathematical arguments limiting the search need separate review.",
+    "The regression example and the reconstruction of C-149 are additional checks. Their block lists are generated at runtime and are separate from the eleven principal designs.",
+    "The quick run checks smaller cases. A complete run also performs the structural calculations for 24, 40 and 48 points, including the total-cost and equality searches in Appendix D.",
+    "The hashes identify the source and input bytes used by the calculations. The top-level TeX manuscript is independent of the verification programs.",
+    "The calculation manifest covers 49 files. The ancillary manifest covers every file in anc/ except index.json itself. For the identity of the entire archive use a separately supplied SHA-256 digest. These are consistency checks, not signatures.",
+    "comparison.csv transcribes ten dated history rows observed on 14 December 2026. Its links identify the comparison pages. It is not a survey of all constructions or evidence of priority. The manuscript also reports a design without a comparison row. All eleven block lists are included.",
+    "graphs24.csv contains the 975 graph classes in Section 4. Read it directly or run python3 -E -B anc/src/audit24.py anc/graphs24.csv from the archive root. The full verification independently regenerates and checks the ledger.",
+    "The columns h and edges give an edge count and a 28-bit mask, with bit 0 for (0,1), then the other vertex pairs in lexicographic order. mu_bound is the proved lower bound. cut and independent indicate a balanced cut or an independent four-set. covers counts unordered four-set covers of length four. L counts all sets used in these covers. repeated is the mask of graph edges repeated in every such cover. Q1 to Q4 are the indices of a sample cover. The 70 possible four-sets are indexed from 0 in increasing order of their 8-bit vertex masks. For a graph with no such cover the last four fields are -1 and repeated is 0.",
+    "To reconstruct the graph ledger after unpacking, change to the calculations directory. Compile c++ -std=c++17 -O3 src/graphs24.cpp -o ../graphs24, run ../graphs24 --ledger > ../graphs.csv, then run python3 -E -B src/audit24.py ../graphs.csv. Keep the executable and CSV outside calculations/."
+  ],
+  "calculation_guide": [
+    {
+      "files": [
+        "src/binary.py",
+        "src/eight.py",
+        "src/rebuild.py",
+        "inputs/40.words"
+      ],
+      "role": "Generate all eleven principal lists and compare with blocks/."
+    },
+    {
+      "files": [
+        "src/plain24.py",
+        "src/verify.py"
+      ],
+      "role": "Literal tuple counts for 24 points, then a general Python incidence-set verifier."
+    },
+    {
+      "files": [
+        "src/check.cpp",
+        "src/intersection.cpp",
+        "src/controls.py"
+      ],
+      "role": "Subset ranks within blocks, all last-point extensions via incidence bit vectors, parser controls."
+    },
+    {
+      "files": [
+        "src/classify24.py"
+      ],
+      "role": "All 7! permutations and 28,224 labelled normal tables in fixed affine coordinates."
+    },
+    {
+      "files": [
+        "src/graphs24.cpp",
+        "src/audit24.py"
+      ],
+      "role": "Compute a ledger of 975 graph classes. Check completeness by a cycle count, test pairwise nonisomorphism and verify the graph facts with a separate cover index. Also test all 5,040 quartet keys."
+    },
+    {
+      "files": [
+        "src/linear24.py"
+      ],
+      "role": "Check the four local inequalities for all 1,156 ordered branches. Additional finite check of the signed pair inequality."
+    },
+    {
+      "files": [
+        "src/profiles24.py",
+        "src/unpruned24.cpp"
+      ],
+      "role": "Two integer recurrence checks for Theorem 7. The second tests 12,935,670 tuples with no preliminary screen."
+    },
+    {
+      "files": [
+        "src/quartets24.py",
+        "src/structure24.py",
+        "src/orbits24.py"
+      ],
+      "role": "Quartet conditions, two constructions of the 30 systems, and orbit calculations for the 33,220 classes."
+    },
+    {
+      "files": [
+        "src/review48.py",
+        "src/optimal48.py"
+      ],
+      "role": "Review regression case, line constraints, size-13 witnesses and size-14 omission sets."
+    },
+    {
+      "files": [
+        "src/sections48.py",
+        "src/pairs48.cpp",
+        "src/cost48.py"
+      ],
+      "role": "Two searches on short sections and the missing-diagonal cost calculations of Appendix A."
+    },
+    {
+      "files": [
+        "src/minima48.py"
+      ],
+      "role": "Fixed assignments and a second count using representatives of spread triples. Both give 622,166 classes in the line model."
+    },
+    {
+      "files": [
+        "src/optimal40.py",
+        "src/costs.cpp"
+      ],
+      "role": "Face enumeration, 332 first-face orbits and six searches for the lexicographic vector (7,40,37)."
+    },
+    {
+      "files": [
+        "src/faces.cpp",
+        "src/sections40.cpp",
+        "src/costs.cpp",
+        "src/weighted40.py"
+      ],
+      "role": "Short face lists, bounds for longer lists, four-face counts and pair costs for Appendix D."
+    },
+    {
+      "files": [
+        "src/complete40.cpp"
+      ],
+      "role": "No required diagonal subsystem. Includes controls for tied column counts, shared seven-row subsets and the 618-block list."
+    },
+    {
+      "files": [
+        "src/minima40.py",
+        "src/costs.cpp",
+        "src/raw40.cpp"
+      ],
+      "role": "Equality search, orbit comparison and independent count of completions of the three cores. Each of the 50,490 cases is checked using the residual conditions from actual seven-subsets."
+    },
+    {
+      "files": [
+        "src/latin48.cpp",
+        "src/axis48.py"
+      ],
+      "role": "Two searches for the fifteen-letter finite lemma for uniqueness in Appendix C."
+    },
+    {
+      "files": [
+        "prior/c149.py",
+        "prior/membership.py"
+      ],
+      "role": "Reconstruct the earlier public C-149 and find its position in the classification. Use --parent or --link with the second program to print the one-pair change or its link."
+    },
+    {
+      "files": [
+        "src/regression40.py"
+      ],
+      "role": "Check the two alignments, graph templates and strict numerical closure."
+    }
+  ],
+  "attribution": [
+    "The earlier public construction by gabrielmartinezwp is described at https://cairn-commons.com/claims/C-149. The prior directory contains a fresh implementation and a relabelling for comparison, including the one-pair change described in Appendix A.",
+    "Related grouped constructions include https://cairn-commons.com/claims/C-151 by gabrielmartinezwp and https://cairn-commons.com/claims/C-141 by ben. The problem is https://cairn-commons.com/problems/covering-designs.",
+    "The earlier contributions have their own terms at https://creativecommons.org/licenses/by/4.0/. Attribution does not imply endorsement.",
+    "D. M. Gordon, O. Patashnik and G. Kuperberg, New constructions for covering designs, https://doi.org/10.1002/jcd.3180030404."
+  ],
+  "calculation_sha256": {
+    "blocks/24.12.7.txt": "5e3fe6b719b225e81052645c4c5169068e7f67e7de77364bff487b602026c21d",
+    "blocks/40.20.7.txt": "8befeee2a2f384960c803e2d431e3a702d0fd4389cfc911f0f71889a03b36705",
+    "blocks/44.20.5.txt": "62e70b8a6469b8216b21ef9e5329b148e3c7a295c3ada79a32f36cec306ce774",
+    "blocks/45.21.5.txt": "9b4863478d2417a27fb7609a1e14050fd5dd43663a863ba2764d79e20f8cb9b8",
+    "blocks/45.21.6.txt": "b928c4031ae93a0877e28735bc1fb4cf9e79ac6e943ac7df453842d054f2e679",
+    "blocks/46.22.6.txt": "6681d27851894de13bf072e5eecea3afb91e782b8f0aee3b5bd0d9ab3f3d1897",
+    "blocks/46.22.7.txt": "4811b11b0c496290747b6a621070bc7e80903b74f6dd78c1fecd06b08f931caf",
+    "blocks/47.23.7.txt": "0edbc9f2e3981cb196adeefed5fb26872a2907d3390ba77f7e656348415aec8d",
+    "blocks/47.23.8.txt": "883d1c4f1b913429095136b9f931338b07b335ff7f9ff865b13a168b3f3d2212",
+    "blocks/48.24.8.txt": "9325df48b619448176b551aa279b2f2357884be5068534e8a183253879dca1fa",
+    "blocks/48.24.9.txt": "28afb1186a235637466698d9b3c90c1bb4983e21fdaf114038879c108a9e681d",
+    "inputs/40.words": "91277f6a007ffcedfedc9cb09395fd34beb59ca6f458bd465bec9f3b1e8c05d1",
+    "prior/c149.py": "d7b70f97c1ee9157ed5960ea4b40650a0ba810cb52a49b28ff9b53fc52a3a3f1",
+    "prior/membership.py": "4dadbb6e121e65037c481e4ce2ef0759596989b49a563acd5affe6aad9b38816",
+    "reproduce.py": "78ba48ee72824072db8f1ba8f4f9f5c261ecaa5cb9e082c9f5f1b834469b212a",
+    "src/audit24.py": "a0b42805b75c1ac5446d85d42260e22b6afa2bf22a2f4c5b68bdbf350c497937",
+    "src/axis48.py": "8e7ae6aad74051958c21f328999d753a32713fe7edae246e4163bb0ab1b7d277",
+    "src/binary.py": "47dfd0487c53505dd9f7e8f95cef2df39ae94f29ebe5a78b42e97a3666dda3e9",
+    "src/check.cpp": "53e476712941bca8473257391f13a4609733490b87fc311e3e2795eab2054cca",
+    "src/classify24.py": "755242a01d06fe8fc3fb4ebdcb1a680dc0fcff2b288cf25e0325779416b1a569",
+    "src/complete40.cpp": "066f81fee846ee5e4ffa411be96065af12169e1b987c2b112a74f849d89c5b3a",
+    "src/controls.py": "771241830bb21ef9481625fb98cbaaac7eaa706837b15be84ccfaf1dfe87b744",
+    "src/cost48.py": "fefd7eb2fb10eeeb8ae330db8c1d7c786ebdbf860c5258c4e2566cf5660e91a2",
+    "src/costs.cpp": "659a52f6e8e4dc103cd5effce17ae2e2f34906f73318fc4d3c04eaac2ac59371",
+    "src/eight.py": "871df6f74e528f1de68dd86a0e76dbebe1a37846d23737644fb2fae4914463da",
+    "src/faces.cpp": "6d84a73b1464e0ff5e039e2e42933c6a44ab44db3c117a7c1ff004121a1aa4d8",
+    "src/graphs24.cpp": "4061f8b86d0c52e6b99a8cf6aed068fbbebf39102f71ba192e3357c3b5b2e2b6",
+    "src/intersection.cpp": "e65739667ec3ebf676a7e3cfd0cc0caf972136ce7832ed44f6984869bcccfcda",
+    "src/latin48.cpp": "68089010824dde5b5f677ccbfc2ea2bf92151a43a13dee2a113f2b25e5d374a4",
+    "src/linear24.py": "02b82882533a205905dab0c1cff1f3312d76ee3a6a8b7c6248765f9a41548f02",
+    "src/minima40.py": "653956a3003afec7262ea77a3562dc7914c9af45f3ac57e62e7a91c98f28f604",
+    "src/minima48.py": "d8d03dfee17abcd62b45d5a115638c3c0021bfecd32ff500a4b4f44f7018c116",
+    "src/optimal40.py": "339757eeca48c3c9cad7ede1574d1cd33eeeb0c2b94186726e539c8ad0256a87",
+    "src/optimal48.py": "a900c5ce2a1dc68f7804eff7831dbf0ff469407a534c2572098c306b0babf943",
+    "src/orbits24.py": "dbf97916ca09b8ebdf92d6c3c4fa5e8edabdef760f14e7dc3ab2b58a93b3d781",
+    "src/pairs48.cpp": "d43dbef6cf6a869cdc332909e8325f84ae09586004bc212f8967617e9417d656",
+    "src/plain24.py": "30871dfb162c3c11111f406c188223b2530b1bcd379dacbe63f89776fb4170e5",
+    "src/profiles24.py": "6cb88937b7930fb0cce35dffb922b7db5c93babd22067e9fea8869298915671e",
+    "src/quartets24.py": "5692d868ca3ea0b06da9520b8b798e142b640ffc95f16afaf66732473c6f6fde",
+    "src/raw40.cpp": "deda678b65f9c192962df7e996e60b7b50418367b436e32b9c746572ed8f235d",
+    "src/rebuild.py": "1ce17d26d0e1f8f304588ed838488a84fd958a82b0043f0906c357c89823c5ac",
+    "src/regression40.py": "e71c41c4558e12e1c1ad9363ee16a1213f79902b9ef6310080dfd412cdca00ec",
+    "src/review48.py": "0f1499fa7d2101a8719ff30cd6ba894d0e825532d91ac163dab3361da9d2e79c",
+    "src/sections40.cpp": "ef08ceed1b6ec9e014a0af4c25cc48b542c09dae11e665a02728116fb8718dbc",
+    "src/sections48.py": "5fcac162fee33e89a2730dff231df9c3ba9ba37491b2c7acc8f2c6f98762a14c",
+    "src/structure24.py": "5159539c3e3a5f27607c2ee466c7879834df6aea957ced528272a7b103cb8822",
+    "src/unpruned24.cpp": "abe7b18781411184c5f716866ec9e066cf86bdb41d8ca17592de3fecad61bbf1",
+    "src/verify.py": "f38a1ec0e4443b2c352d6ba2919d7e0faf84e329cfad5c927ee7bf7d54a826e4",
+    "src/weighted40.py": "5de6d928704405795aa1ef1b29d1af9edc017f455c8f8d3b416b13712655264e"
+  },
+  "native_progress_on_stderr": [
+    "Size 9, representatives with a once-full column: 1",
+    "Irreducible normalized lists: 8 and 0. Orbits: 1",
+    "Size 10, representatives with a once-full column: 7258",
+    "Irreducible normalized lists: 22865 and 11797. Orbits: 9389",
+    "Five faces, sum 37, visits by pattern 0 0 0 36 36 0 0"
+  ],
+  "reference_log": "verification.log records standard output from a complete local run using the full command. The five native progress lines go to standard error. Timings depend on the machine.",
+  "ancillary_sha256": {
+    "comparison.csv": "d6a4cab0ccff1fb99b0fd5fc18c8f411dcfd9da6222122b3db7e60b06ffae32f",
+    "cpp_sources.py": "7a28d6acca7ca9fa0d56279fda3aeec5ac3ea26df17b0ad9d6285a39b12f6ca2",
+    "graphs24.csv": "4d2fb20e182310510090f2932616119e763268cbc78c01e41cdcb7cd41c5ab5b",
+    "inputs.json": "41b4cb5ebb38dc13fabb1e825aa2f926ac1a5712cbf5e343769e9d00ce7d5368",
+    "prior/c149.py": "d7b70f97c1ee9157ed5960ea4b40650a0ba810cb52a49b28ff9b53fc52a3a3f1",
+    "prior/membership.py": "4dadbb6e121e65037c481e4ce2ef0759596989b49a563acd5affe6aad9b38816",
+    "reproduce.py": "78ba48ee72824072db8f1ba8f4f9f5c261ecaa5cb9e082c9f5f1b834469b212a",
+    "src/audit24.py": "a0b42805b75c1ac5446d85d42260e22b6afa2bf22a2f4c5b68bdbf350c497937",
+    "src/axis48.py": "8e7ae6aad74051958c21f328999d753a32713fe7edae246e4163bb0ab1b7d277",
+    "src/binary.py": "47dfd0487c53505dd9f7e8f95cef2df39ae94f29ebe5a78b42e97a3666dda3e9",
+    "src/classify24.py": "755242a01d06fe8fc3fb4ebdcb1a680dc0fcff2b288cf25e0325779416b1a569",
+    "src/controls.py": "771241830bb21ef9481625fb98cbaaac7eaa706837b15be84ccfaf1dfe87b744",
+    "src/cost48.py": "fefd7eb2fb10eeeb8ae330db8c1d7c786ebdbf860c5258c4e2566cf5660e91a2",
+    "src/eight.py": "871df6f74e528f1de68dd86a0e76dbebe1a37846d23737644fb2fae4914463da",
+    "src/linear24.py": "02b82882533a205905dab0c1cff1f3312d76ee3a6a8b7c6248765f9a41548f02",
+    "src/minima40.py": "653956a3003afec7262ea77a3562dc7914c9af45f3ac57e62e7a91c98f28f604",
+    "src/minima48.py": "d8d03dfee17abcd62b45d5a115638c3c0021bfecd32ff500a4b4f44f7018c116",
+    "src/optimal40.py": "339757eeca48c3c9cad7ede1574d1cd33eeeb0c2b94186726e539c8ad0256a87",
+    "src/optimal48.py": "a900c5ce2a1dc68f7804eff7831dbf0ff469407a534c2572098c306b0babf943",
+    "src/orbits24.py": "dbf97916ca09b8ebdf92d6c3c4fa5e8edabdef760f14e7dc3ab2b58a93b3d781",
+    "src/plain24.py": "30871dfb162c3c11111f406c188223b2530b1bcd379dacbe63f89776fb4170e5",
+    "src/profiles24.py": "6cb88937b7930fb0cce35dffb922b7db5c93babd22067e9fea8869298915671e",
+    "src/quartets24.py": "5692d868ca3ea0b06da9520b8b798e142b640ffc95f16afaf66732473c6f6fde",
+    "src/rebuild.py": "1ce17d26d0e1f8f304588ed838488a84fd958a82b0043f0906c357c89823c5ac",
+    "src/regression40.py": "e71c41c4558e12e1c1ad9363ee16a1213f79902b9ef6310080dfd412cdca00ec",
+    "src/review48.py": "0f1499fa7d2101a8719ff30cd6ba894d0e825532d91ac163dab3361da9d2e79c",
+    "src/sections48.py": "5fcac162fee33e89a2730dff231df9c3ba9ba37491b2c7acc8f2c6f98762a14c",
+    "src/structure24.py": "5159539c3e3a5f27607c2ee466c7879834df6aea957ced528272a7b103cb8822",
+    "src/verify.py": "f38a1ec0e4443b2c352d6ba2919d7e0faf84e329cfad5c927ee7bf7d54a826e4",
+    "src/weighted40.py": "5de6d928704405795aa1ef1b29d1af9edc017f455c8f8d3b416b13712655264e",
+    "verification.log": "45bea544a81b6acdcba2dd50a7f626d015b0b8d575a63f941ba3f65f26756923",
+    "verify.py": "f5cbe851645bade9a8f322a9b3547b523f2da0796eba8d1582a3dba75f398e91"
+  },
+  "revision": "15 December 2026. Combined manuscript and verification files."
+}

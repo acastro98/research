@@ -1,0 +1,302 @@
+49 file checksums passed.
+24.12.7.txt    812 blocks   identical to reconstruction
+40.20.7.txt    618 blocks   identical to reconstruction
+48.24.8.txt   1494 blocks   identical to reconstruction
+47.23.7.txt    740 blocks   identical to reconstruction
+46.22.6.txt    348 blocks   identical to reconstruction
+45.21.5.txt    156 blocks   identical to reconstruction
+48.24.9.txt   3660 blocks   identical to reconstruction
+47.23.8.txt   1830 blocks   identical to reconstruction
+46.22.7.txt    795 blocks   identical to reconstruction
+45.21.6.txt    330 blocks   identical to reconstruction
+44.20.5.txt    154 blocks   identical to reconstruction
+Literal count by layer (A, B, C): 392, 336, 84
+Targets 346104, incidences 643104, unique 260736, private range 224 to 480, first deletion loses 224.
+24.12.7   812 blocks   346,104 targets   0 missed   260,736 covered once   minimum private count 224
+346,104 targets verified
+Defects per permutation [(0, 168), (4, 1176), (6, 2352), (7, 1344)]
+Size of exceptional family [(1, 3696), (5, 1176), (7, 168)]
+11,760 pairs for nonlinear completions all agree somewhere
+28,224 distinct labelled normal tables from the construction
+Independent normalized permutation orbits: [496, 528, 112, 576, 136, 24, 24, 32, 8]
+Direct partner and family counts: [(0, 1), (0, 1), (7, 8), (2, 3), (8, 9), (33, 50), (0, 1)] No zero sums.
+Every nonlinear map has a full four-direction cut among its defects.
+Linear quartets containing identity by common positions: {3: 7}
+Representative 1234567 orbit 168 nonlinear maps 7 nonconstant quartets involving them: 0
+Representative 1234576 orbit 1176 nonlinear maps 5 nonconstant quartets involving them: 0
+Representative 1234675 orbit 2352 nonlinear maps 1 nonconstant quartets involving them: 0
+Representative 1243675 orbit 1344 nonlinear maps 1 nonconstant quartets involving them: 0
+All quartet checks passed.
+Burnside count for complements without isolated vertices: {22: 15, 21: 50, 20: 124, 19: 271, 18: 515}
+Unordered linear quartets: 294, each with three common positions.
+All 5,040 completion keys tested directly. Nonlinear quartets: 0.
+Local inequalities: 625 ordered size pairs and 1,156 branches.
+small 324 minimum margins (0, 1, 3, 10)
+long 427 minimum margins (318, 3, 1, 3)
+one short 324 minimum margins (148, 1, 0, 5)
+two short 81 minimum margins (0, 0, 1, 0)
+Zero margins by (h,k): [[(0, 0), (20, 20)], [(20, 20)], [(17, 22), (22, 17)], [(20, 20)]]
+Negative controls detected without the independence and outside terms.
+Positive s: 170,520 triples, 62,431 after feasibility, minimum margin 1.
+At s=0 the only pair with sum at most 28 is (14,14).
+Projection alignment, price 7 optimal choices 1928
+Projection alignment, price 5 optimal choices 1
+4 faces, budget 21 templates 3 graphs 42
+5 faces, budget 36 templates 6 graphs 848
+5 faces, budget 37 templates 7 graphs 968
+Extra five-group words 1 smallest score tested 45 required 41
+Extra five-group words 2 smallest score tested 48 required 45
+Extra five-group words 3 smallest score tested 54 required 49
+Extra five-group words 4 smallest score tested 54 required 53
+Four active faces: 75 cases, minimum score 38, target 37.
+30 systems from direct exact cover and 30 from the binary model. All 435 pairs passed the intersection tests.
+Same 728-block core, six individually chosen C systems
+24.12.7   812 blocks   346,104 targets   0 missed   258,048 covered once   minimum private count 176
+Fixed assignments summed by order of the group permutation: [(1, 16850878464), (2, 274563072), (3, 19267584)]
+Order of core group 516096 isomorphism classes 33220
+Local and eight-point counts after removing dominated pairs: 78 4109
+r   (n - 196, w) for the dense cases
+34 [(113, 1), (116, 0)]
+35 [(117, 0)]
+36 [(118, 1), (126, 0)]
+37 [(123, 2), (124, 1), (126, 0)]
+38 [(124, 3), (127, 2), (128, 1), (132, 0)]
+39 [(127, 2), (128, 1), (142, 0)]
+40 [(127, 4), (136, 2), (140, 1), (142, 0)]
+41 [(140, 2), (144, 1), (154, 0)]
+42 [(140, 2), (144, 1), (154, 0)]
+43 [(149, 2), (154, 0)]
+44 [(149, 2), (154, 0)]
+45 [(154, 0)]
+46 [(154, 0)]
+47 [(166, 0)]
+48 [(166, 0)]
+Survivor (s,D,d1,d2,d3,m1,m2,m3,C minimum): (0, 0, 0, 0, 0, 28, 28, 28, 84)
+Pairs (s,D), pairs after first bound, triples checked, survivors: 24248 57 1067 1
+Minimum 812. Equality requires 392 A, 112 B per group and 84 C.
+C-149 1 fixed labels, minimum 747 maximum 747
+C-149 2 fixed labels, minimum 348 maximum 419
+C-149 3 fixed labels, minimum 156 maximum 267
+This note 1 fixed labels, minimum 740 maximum 754
+This note 2 fixed labels, minimum 348 maximum 434
+This note 3 fixed labels, minimum 156 maximum 274
+Exchanging the C lists on one pair in C-149 gives a 740-block link at label 1.
+C-149 after the displayed point changes equals the classified recipe in all 1494 rows.
+Shared rows with the paper example under these maps: A 1128, B 0, C 88.
+2 groups: 295 ordered minimal obligations, none missed.
+3 groups: 68490 ordered minimal obligations, none missed.
+Non-line-free example: 1494 blocks. The witness has exactly four B completions.
+Damaged 24.12.7 rows 811 new misses 224 first (1, 2, 3, 5, 9, 10, 11)
+Damaged 24.12.7 rows 812 new misses 168 first (1, 2, 3, 5, 9, 10, 12)
+Damaged 40.20.7 rows 618 new misses 768 first (1, 2, 3, 9, 11, 13, 23)
+15 malformed inputs rejected by verify.py.
+12.6.5   156 blocks   792 targets   0 missed   768 covered once   minimum private count 4
+792 targets verified
+m=4: normalized 39916800, forward 71744, both 1936
+124865379ABCEDF   orbit members in normalization 496   defects 31
+124865379ABFEDC   orbit members in normalization 528   defects 22
+124865379ACFEDB   orbit members in normalization 112   defects 28
+124865379DBFEAC   orbit members in normalization 576   defects 24
+12486537EDBF9AC   orbit members in normalization 136   defects 34
+12489AB3567CDEF   orbit members in normalization 24   defects 12
+12489AB3657FEDC   orbit members in normalization 24   defects 18
+12489AC3567BDEF   orbit members in normalization 32   defects 16
+1248EDB3567CA9F   orbit members in normalization 8   defects 28
+Eight partners of row six first leave the image span at input 8.
+All extensions with defect 123 -> 356: 1672704
+124865379ABCEDF   0 partners, 1 families, none with sum zero
+124865379ABFEDC   0 partners, 1 families, none with sum zero
+124865379ACFEDB   7 partners, 8 families, none with sum zero
+124865379DBFEAC   2 partners, 3 families, none with sum zero
+12486537EDBF9AC   8 partners, 9 families, none with sum zero
+12489AB3567CDEF   33 partners, 50 families, none with sum zero
+12489AB3657FEDC   0 partners, 1 families, none with sum zero
+Both exceptional forms verified.
+Independent pair check: 840 one-anchor exclusions, 82674673 nodes, zero completions.
+Five-set covers of the matching complement: 52
+Edges   graph classes with max degree <= 6   covered by four
+22   15   1
+21   50   4
+20   124   27
+19   271   140
+18   515   442
+Graph checks passed.
+Burnside count for complements without isolated vertices: {22: 15, 21: 50, 20: 124, 19: 271, 18: 515}
+Verified 975 distinct graph classes, 614 short classes and 52 matching covers.
+Independent unscreened arithmetic: 12935670 tuples, one survivor (0,0,0,0), size 812.
+Coverage verifier check
+24.12.7.txt   812 blocks   346104 targets   643104 incidences   0 missed
+40.20.7.txt   618 blocks   18643560 targets   47907360 incidences   0 missed
+44.20.5.txt   154 blocks   1086008 targets   2387616 incidences   0 missed
+45.21.5.txt   156 blocks   1221759 targets   3174444 incidences   0 missed
+45.21.6.txt   330 blocks   8145060 targets   17907120 incidences   0 missed
+46.22.6.txt   348 blocks   9366819 targets   25965324 incidences   0 missed
+46.22.7.txt   795 blocks   53524680 targets   135582480 incidences   0 missed
+47.23.7.txt   740 blocks   62891499 targets   181416180 incidences   0 missed
+47.23.8.txt   1830 blocks   314457495 targets   897274620 incidences   0 missed
+48.24.8.txt   1494 blocks   377348994 targets   1098793674 incidences   0 missed
+48.24.9.txt   3660 blocks   1677106640 targets   4785464640 incidences   0 missed
+2524138618 targets checked
+Separate reconstruction of the earlier C-149
+48.24.8.txt   1494 blocks   377348994 targets   1098793674 incidences   0 missed
+377348994 targets checked
+C-149 with one reversed pair and the resulting link
+47.23.7.txt   740 blocks   62891499 targets   181416180 incidences   0 missed
+48.24.8.txt   1494 blocks   377348994 targets   1098793674 incidences   0 missed
+440240493 targets checked
+Covered counterexample to the old cap premise
+48.24.8.txt   1494 blocks   377348994 targets   1098793674 incidences   0 missed
+377348994 targets checked
+Boundary case
+12.6.5.txt   156 blocks   792 targets   936 incidences   0 missed
+792 targets checked
+15 malformed inputs rejected by check.
+Coverage verifier intersection
+24.12.7.txt   812 blocks   346104 targets   0 missed
+40.20.7.txt   618 blocks   18643560 targets   0 missed
+44.20.5.txt   154 blocks   1086008 targets   0 missed
+45.21.5.txt   156 blocks   1221759 targets   0 missed
+45.21.6.txt   330 blocks   8145060 targets   0 missed
+46.22.6.txt   348 blocks   9366819 targets   0 missed
+46.22.7.txt   795 blocks   53524680 targets   0 missed
+47.23.7.txt   740 blocks   62891499 targets   0 missed
+47.23.8.txt   1830 blocks   314457495 targets   0 missed
+48.24.8.txt   1494 blocks   377348994 targets   0 missed
+48.24.9.txt   3660 blocks   1677106640 targets   0 missed
+2524138618 targets checked
+Separate reconstruction of the earlier C-149
+48.24.8.txt   1494 blocks   377348994 targets   0 missed
+377348994 targets checked
+C-149 with one reversed pair and the resulting link
+47.23.7.txt   740 blocks   62891499 targets   0 missed
+48.24.8.txt   1494 blocks   377348994 targets   0 missed
+440240493 targets checked
+Covered counterexample to the old cap premise
+48.24.8.txt   1494 blocks   377348994 targets   0 missed
+377348994 targets checked
+Boundary case
+12.6.5.txt   156 blocks   792 targets   0 missed
+792 targets checked
+15 malformed inputs rejected by intersection.
+All three checkers rejected the deletion and both single substitutions.
+2625 forbidden collections. Residual profiles [((0, 3, 4), 15), ((1, 3, 3), 120)]
+Minimum union of four stars in O*: 7
+Admissible sets of at least 13 omissions [(13, 52080), (14, 840)]
+All 52,080 size-13 sets have permutation witnesses. The 840 largest form one orbit.
+Anchors 0,1,2,3: 4480 compatible, 56 common, 4736 searches, 0 completions
+Anchors 0,1,2,4: 304 compatible, 56 common, 552 searches, 0 completions
+Minimum contained lines at sizes 9 to 15: [4, 8, 12, 16, 22, 28, 35]
+Minimum outside a spread: [3, 6, 9, 12, 18, 24, 30]
+11 omitted lines. Pair bounds: (21, 49)
+12 omitted lines. Pair bounds: (21, 48)
+Maximum opposite sizes at sizes 0 to 15: [15, 11, 7, 6, 4, 3, 3, 2, 1, 1, 1, 1, 0, 0, 0, 0]
+4 flags: 2835 multisets, minimum extra cost 9
+7 flags: 71955 multisets, minimum extra cost 16
+Extra cost of four flags at the three exceptional sets: [12, 12, 12]
+All compensation bounds passed.
+56 spreads, 30 ordered omission pairs. Counts per ordered spread pair: [(6, 576), (7, 1152), (8, 504), (9, 432), (10, 312), (11, 96), (12, 64)]
+Fixed counts (identity on groups, one cycle), frequencies: [((0, 0), 3), ((0, 72), 8), ((0, 432), 8), ((373248, 72), 1), ((761952, 96), 3), ((86923104, 456), 1)]
+Per O*: 86,923,104 labelled. Across 840 omission sets: 73015407360
+Spread triple orbits: 1499 Direct count of covering classes: 622166
+1012 four-group targets after diagonals. 53760 faces in 28 orbits.
+First-face orbit size and frequency: [(42, 4), (84, 18), (168, 310)]
+32802 three-group masks in 47 orbits. 332 first-face choices.
+Cost 2   0 pairs
+Cost 3   94 pairs
+Cost 4   143788 pairs
+Cost 5   1262263 pairs
+Cost 6   129926 pairs
+Cost 7   5623 pairs
+Four faces, sum 19, visits 72, minimum class 46 count 4, minimum class 39 or 46 count 4
+Four faces, sum 20, visits 608, minimum class 46 count 2, minimum class 39 or 46 count 3
+Four faces, sum 21, visits 33558, minimum class 46 count 0, minimum class 39 or 46 count 1
+Partial assignments remaining after 1, 2, 3, 4, 5 vertices
+Path 5   332 450 1862 6208 0 
+Fork 5   332 450 1950 8822 0 
+Star 5   332 450 1950 8822 0 
+Path 4 + isolated   332 450 1648 332 0 
+Star 4 + isolated   332 450 1710 348 0 
+Triangle + edge   332 450 96 31398 0 
+No sum <= 36. At 7 diagonal and 40 four-group words, at least 37 three-group words are necessary.
+1012 four-group targets after diagonals. 53760 faces in 28 orbits.
+Projection 33, sum of three lower bounds (12+0, 11+1): 12 9
+Projection 39, sum of three lower bounds (12+0, 11+1): 12 11
+Projection 46, sum of three lower bounds (12+0, 11+1): 12 10
+With 11+0, 12 of 47 passed the first filter. 291 pairs tested, none feasible.
+Class 46 with one tail. Initial cases 13, pairs 12472, passed 100, triples 22460, survivors 0
+Price of size-nine replacement on the four projections: [1, 1, 1, 0]
+Irreducible orbits by weak count, size 8 [28, 22, 10, 3, 2]
+Irreducible orbits by weak count, size 9 [1, 0, 0, 0, 0, 0]
+Irreducible orbits by weak count, size 10 [9389, 9626, 3493, 535, 31, 0, 0]
+Weak rows 1 projection keys (8, 10, shared): 2 4 2
+Weak rows 2 projection keys (8, 10, shared): 2 90 2
+Weak rows 3 projection keys (8, 10, shared): 2 314 0
+Weak rows 4 projection keys (8, 10, shared): 2 74 0
+Extra five-group words 1 smallest score tested 45 required 41
+Extra five-group words 2 smallest score tested 48 required 45
+Extra five-group words 3 smallest score tested 54 required 49
+Extra five-group words 4 smallest score tested 54 required 53
+Four active faces: 75 cases, minimum score 38, target 37.
+Size 10 vs size 8. Orbits with 0 through 4 prices of two: [9118, 259, 11, 1, 0]
+No price two against class 46. No zero between exceptional last projections.
+Weighted face checks passed.
+Positive controls passed for 20 ordered face pairs and a two-position example.
+Shared-subset and paired-column symmetry controls passed.
+r=9, f=6. Faces 25, essential 25, after header test 0, projections 0, partner tests 0, survivors 0
+r=9, f=7. Faces 111747, essential 94877, after header test 960, projections 749, partner tests 173768, survivors 0
+r=9 arithmetic survivors before symmetry 382, oriented boundary patterns 54
+r=9 no tails. Anchors 7570, joined 2631056658, filtered 12792862, final arrays 6455197, partner patterns 9007907, survivors 0
+r=10, f=5. Faces 8, essential 8, after header test 8, projections 8, partner tests 60376, survivors 0
+r=10, f=6. Faces 53587, essential 48670, after header test 48670, projections 5914, partner tests 1372048, survivors 0
+r=10 arithmetic survivors before symmetry 19, oriented boundary patterns 4
+r=10 no tails. Anchors 433, joined 3904, filtered 24, final arrays 24, partner patterns 24, survivors 0
+r=11, f=4. Faces 2, essential 2, after header test 2, projections 2, partner tests 55792, survivors 0
+r=11, f=5. Faces 15247, essential 14885, after header test 14885, projections 1318, partner tests 2058716, survivors 0
+r=11 arithmetic survivors before symmetry 12, oriented boundary patterns 0
+r=12, f=4. Faces 1859, essential 1859, after header test 1859, projections 94, partner tests 146828, survivors 0
+r=12 arithmetic survivors before symmetry 0, oriented boundary patterns 0
+All remaining five-group checks passed.
+1012 four-group targets after diagonals. 53760 faces in 28 orbits.
+First-face orbit size and frequency: [(42, 4), (84, 18), (168, 310)]
+32802 three-group masks in 47 orbits. 332 first-face choices.
+Of 60 arrays, 48 occur once and 12 twice.
+Type 10 completions 14850 within at least 165 across at most 150 contains Appendix B example False
+X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+0X326 1X037 2X104 3X015 4X760 5X670 6X540 7X450
+02X36 03X27 20X14 31X05 46X70 57X60 64X50 75X40
+031X7 120X6 203X5 302X4 475X0 564X0 657X0 746X0
+0123X 1032X 2301X 3210X 4560X 5470X 6740X 7650X
+Type 11 completions 16335 within at least 165 across at most 150 contains Appendix B example False
+X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+0X135 1X024 2X307 3X206 4X570 5X460 6X750 7X640
+02X36 03X27 21X05 30X14 47X60 56X70 65X40 74X50
+012X5 103X4 230X7 301X6 456X0 547X0 674X0 765X0
+0231X 1320X 2013X 3102X 4605X 5704X 6407X 7506X
+Type 13 completions 19305 within at least 165 across at most 152 contains Appendix B example True
+X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+0X326 1X037 2X104 3X015 4X760 5X670 6X540 7X450
+02X36 03X27 20X14 31X05 46X70 57X60 64X50 75X40
+031X6 120X7 210X4 302X5 475X0 564X0 657X0 746X0
+0123X 1032X 2301X 3210X 4560X 5470X 6740X 7650X
+Three orbits of four-group lists, 20 search results in each, trivial stabilizers. Total 50490 isomorphism classes.
+Direct type 10, tested 18643560 targets, residual 523008, shared conditions 127, completions 14850, within at least 165, across at most 150
+Direct type 11, tested 18643560 targets, residual 509312, shared conditions 113, completions 16335, within at least 165, across at most 150
+Direct type 13, tested 18643560 targets, residual 527904, shared conditions 128, completions 19305, within at least 165, across at most 152
+Damaged type 10 rejected with all available tails.
+Exhaustive sample check for type 10
+40.20.7.txt   618 blocks   18643560 targets   47907360 incidences   0 missed
+18643560 targets checked
+40.20.7.txt   618 blocks   18643560 targets   0 missed
+18643560 targets checked
+Exhaustive sample check for type 11
+40.20.7.txt   618 blocks   18643560 targets   47907360 incidences   0 missed
+18643560 targets checked
+40.20.7.txt   618 blocks   18643560 targets   0 missed
+18643560 targets checked
+Exhaustive sample check for type 13
+40.20.7.txt   618 blocks   18643560 targets   47907360 incidences   0 missed
+18643560 targets checked
+40.20.7.txt   618 blocks   18643560 targets   0 missed
+18643560 targets checked
+Classification of the 618-block minima passed.
+All checks completed successfully.

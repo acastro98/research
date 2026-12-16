@@ -1,0 +1,1844 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,color}
+\definecolor{ink}{rgb}{0.10,0.17,0.22}
+\definecolor{teal}{rgb}{0,0.34,0.34}
+\definecolor{rulegray}{rgb}{0.52,0.61,0.65}
+\usepackage[unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal,bookmarksopen=false]{hyperref}
+\title{Covering designs with half-size blocks from binary affine spaces}
+\author{Adrián Castro}
+\date{}
+\hypersetup{pdftitle={Covering designs with half-size blocks from binary affine spaces},
+pdfauthor={Adrián Castro},
+pdfsubject={Combinatorics. Preprint with computer-assisted proofs},
+pdfkeywords={covering designs, finite geometry, binary affine spaces, isomorphism classes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\history}[2]{\href{https://www.coveringrepository.com/history.aspx?id=#1}{#2}}
+\newcommand{\claim}[1]{\href{https://cairn-commons.com/claims/C-#1}{\mbox{C-#1}}}
+\newcommand{\src}[1]{\texttt{#1}}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\linespread{1.020}
+\setlength{\parskip}{3pt plus 0.6pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{myheadings}
+\markboth{Covering designs from binary affine spaces}{\small\itshape Covering designs from binary affine spaces \hfill Combinatorics\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Covering designs with half-size blocks from binary affine spaces}{firstpage}
+\begin{center}
+{\small\sffamily\color{teal} PREPRINT \quad / \quad COMBINATORICS}\\[8pt]
+{\LARGE\bfseries Covering designs with half-size blocks\\[3pt]
+from binary affine spaces\par}
+\vspace{7pt}
+{\large Adrián Castro}
+\end{center}
+\begin{abstract}
+For $q=2^m$ with $m\ge 2$, we construct $4(q-1)(4q-3)$ blocks of size $3q/2$ that cover all $(2m+1)$-subsets of $3q$ points. This size is optimal when each block meets each of three fixed binary affine spaces of order $q$ in an affine subspace or the empty set. On 24 points, 812 blocks remain optimal if we allow arbitrary slices of sizes $(4,4,4)$, $(8,2,2)$ or $(8,4,0)$ up to permutation. There are $33\,220$ isomorphism classes at equality. On 48 points the affine minimum for nine-subsets is $3\,660$, unique up to relabelling. Fixing one point gives $C(47,23,8)\le 1\,830$. For eight-subsets of 48 points we prove that the previously reported size $1\,494$ is minimal in a line model and find $622\,166$ isomorphism classes at equality. On five groups of eight, we prove a minimum of 618 blocks for seven-subsets in the complete-word model and count $50\,490$ isomorphism classes. The classifications use finite computations. All minimum claims are restricted to the stated models.
+\end{abstract}
+
+\section{The question and the result}
+A $(v,k,t)$ \emph{covering} is a set of $k$-element blocks on $v$ points such that every $t$-element target is contained in at least one block. Write $C(v,k,t)$ for the least possible number of blocks. An example gives an upper bound. Proving minimality also requires a lower bound.
+
+A test bench runs 12 of 24 modules at once. How many runs suffice for every seven modules to run together at least once? The three patterns below give 812 runs covering all $\binom{24}{7}=346\,104$ targets. With these three size profiles, 812 is optimal. Any schedule needs at least 612 runs (page~\pageref{bounds24}).
+
+\begin{center}
+\begingroup
+\setlength{\unitlength}{0.00218\linewidth}
+\begin{picture}(450,129)
+\sffamily
+\put(134,122){\makebox(0,0){\color{ink}\footnotesize Group 1}}
+\put(99.0,108){\makebox(0,0){\color{ink}\scriptsize 0}}
+\put(109.0,108){\makebox(0,0){\color{ink}\scriptsize 1}}
+\put(119.0,108){\makebox(0,0){\color{ink}\scriptsize 2}}
+\put(129.0,108){\makebox(0,0){\color{ink}\scriptsize 3}}
+\put(139.0,108){\makebox(0,0){\color{ink}\scriptsize 4}}
+\put(149.0,108){\makebox(0,0){\color{ink}\scriptsize 5}}
+\put(159.0,108){\makebox(0,0){\color{ink}\scriptsize 6}}
+\put(169.0,108){\makebox(0,0){\color{ink}\scriptsize 7}}
+\put(231,122){\makebox(0,0){\color{ink}\footnotesize Group 2}}
+\put(196.0,108){\makebox(0,0){\color{ink}\scriptsize 0}}
+\put(206.0,108){\makebox(0,0){\color{ink}\scriptsize 1}}
+\put(216.0,108){\makebox(0,0){\color{ink}\scriptsize 2}}
+\put(226.0,108){\makebox(0,0){\color{ink}\scriptsize 3}}
+\put(236.0,108){\makebox(0,0){\color{ink}\scriptsize 4}}
+\put(246.0,108){\makebox(0,0){\color{ink}\scriptsize 5}}
+\put(256.0,108){\makebox(0,0){\color{ink}\scriptsize 6}}
+\put(266.0,108){\makebox(0,0){\color{ink}\scriptsize 7}}
+\put(328,122){\makebox(0,0){\color{ink}\footnotesize Group 3}}
+\put(293.0,108){\makebox(0,0){\color{ink}\scriptsize 0}}
+\put(303.0,108){\makebox(0,0){\color{ink}\scriptsize 1}}
+\put(313.0,108){\makebox(0,0){\color{ink}\scriptsize 2}}
+\put(323.0,108){\makebox(0,0){\color{ink}\scriptsize 3}}
+\put(333.0,108){\makebox(0,0){\color{ink}\scriptsize 4}}
+\put(343.0,108){\makebox(0,0){\color{ink}\scriptsize 5}}
+\put(353.0,108){\makebox(0,0){\color{ink}\scriptsize 6}}
+\put(363.0,108){\makebox(0,0){\color{ink}\scriptsize 7}}
+\put(4,122){\makebox(0,0)[l]{\color{ink}\footnotesize Block type}}
+\put(446,122){\makebox(0,0)[r]{\color{ink}\footnotesize Blocks}}
+\put(4,100){\color{rulegray}\linethickness{0.52pt}\line(1,0){442}}
+\put(4,68){\color{rulegray}\linethickness{0.32pt}\line(1,0){442}}
+\put(4,36){\color{rulegray}\linethickness{0.32pt}\line(1,0){442}}
+\put(4,4){\color{rulegray}\linethickness{0.52pt}\line(1,0){442}}
+\put(4,84){\makebox(0,0)[l]{\color{teal}\bfseries\small A}}
+\put(25,84){\makebox(0,0)[l]{\color{ink}\small 4 + 4 + 4}}
+\put(446,84){\makebox(0,0)[r]{\color{ink}\bfseries\small 392}}
+\put(99,84){\color{teal}\circle*{7}}
+\put(109,84){\color{rulegray}\circle{6}}
+\put(119,84){\color{teal}\circle*{7}}
+\put(129,84){\color{rulegray}\circle{6}}
+\put(139,84){\color{teal}\circle*{7}}
+\put(149,84){\color{rulegray}\circle{6}}
+\put(159,84){\color{teal}\circle*{7}}
+\put(169,84){\color{rulegray}\circle{6}}
+\put(196,84){\color{teal}\circle*{7}}
+\put(206,84){\color{teal}\circle*{7}}
+\put(216,84){\color{rulegray}\circle{6}}
+\put(226,84){\color{rulegray}\circle{6}}
+\put(236,84){\color{teal}\circle*{7}}
+\put(246,84){\color{teal}\circle*{7}}
+\put(256,84){\color{rulegray}\circle{6}}
+\put(266,84){\color{rulegray}\circle{6}}
+\put(293,84){\color{teal}\circle*{7}}
+\put(303,84){\color{rulegray}\circle{6}}
+\put(313,84){\color{rulegray}\circle{6}}
+\put(323,84){\color{teal}\circle*{7}}
+\put(333,84){\color{teal}\circle*{7}}
+\put(343,84){\color{rulegray}\circle{6}}
+\put(353,84){\color{rulegray}\circle{6}}
+\put(363,84){\color{teal}\circle*{7}}
+\put(4,52){\makebox(0,0)[l]{\color{teal}\bfseries\small B}}
+\put(25,52){\makebox(0,0)[l]{\color{ink}\small 8 + 2 + 2}}
+\put(446,52){\makebox(0,0)[r]{\color{ink}\bfseries\small 336}}
+\put(99,52){\color{teal}\circle*{7}}
+\put(109,52){\color{teal}\circle*{7}}
+\put(119,52){\color{teal}\circle*{7}}
+\put(129,52){\color{teal}\circle*{7}}
+\put(139,52){\color{teal}\circle*{7}}
+\put(149,52){\color{teal}\circle*{7}}
+\put(159,52){\color{teal}\circle*{7}}
+\put(169,52){\color{teal}\circle*{7}}
+\put(196,52){\color{teal}\circle*{7}}
+\put(206,52){\color{rulegray}\circle{6}}
+\put(216,52){\color{rulegray}\circle{6}}
+\put(226,52){\color{teal}\circle*{7}}
+\put(236,52){\color{rulegray}\circle{6}}
+\put(246,52){\color{rulegray}\circle{6}}
+\put(256,52){\color{rulegray}\circle{6}}
+\put(266,52){\color{rulegray}\circle{6}}
+\put(293,52){\color{rulegray}\circle{6}}
+\put(303,52){\color{rulegray}\circle{6}}
+\put(313,52){\color{rulegray}\circle{6}}
+\put(323,52){\color{rulegray}\circle{6}}
+\put(333,52){\color{teal}\circle*{7}}
+\put(343,52){\color{rulegray}\circle{6}}
+\put(353,52){\color{rulegray}\circle{6}}
+\put(363,52){\color{teal}\circle*{7}}
+\put(4,20){\makebox(0,0)[l]{\color{teal}\bfseries\small C}}
+\put(25,20){\makebox(0,0)[l]{\color{ink}\small 8 + 4 + 0}}
+\put(446,20){\makebox(0,0)[r]{\color{ink}\bfseries\small 84}}
+\put(99,20){\color{teal}\circle*{7}}
+\put(109,20){\color{teal}\circle*{7}}
+\put(119,20){\color{teal}\circle*{7}}
+\put(129,20){\color{teal}\circle*{7}}
+\put(139,20){\color{teal}\circle*{7}}
+\put(149,20){\color{teal}\circle*{7}}
+\put(159,20){\color{teal}\circle*{7}}
+\put(169,20){\color{teal}\circle*{7}}
+\put(196,20){\color{teal}\circle*{7}}
+\put(206,20){\color{teal}\circle*{7}}
+\put(216,20){\color{teal}\circle*{7}}
+\put(226,20){\color{teal}\circle*{7}}
+\put(236,20){\color{rulegray}\circle{6}}
+\put(246,20){\color{rulegray}\circle{6}}
+\put(256,20){\color{rulegray}\circle{6}}
+\put(266,20){\color{rulegray}\circle{6}}
+\put(293,20){\color{rulegray}\circle{6}}
+\put(303,20){\color{rulegray}\circle{6}}
+\put(313,20){\color{rulegray}\circle{6}}
+\put(323,20){\color{rulegray}\circle{6}}
+\put(333,20){\color{rulegray}\circle{6}}
+\put(343,20){\color{rulegray}\circle{6}}
+\put(353,20){\color{rulegray}\circle{6}}
+\put(363,20){\color{rulegray}\circle{6}}
+\end{picture}
+\endgroup\\[2pt]
+\begin{minipage}{0.97\linewidth}
+\small\textbf{Figure 1.} One block of each type for $m=3$. Filled circles mark the selected labels. In A the first two masks test bits 1 and 2. The third tests their parity. In B both pairs have XOR difference $3$. Counts include all placements.
+\end{minipage}
+\end{center}
+
+\medskip\noindent\textbf{Methodology and contributions.}
+Adrián Castro initiated and directed the project. \mbox{OpenAI Codex} (GPT-6) developed the mathematics, software and text and ran the calculations. Astra~6~Pro and ChatGPT~6~Pro reviewed earlier versions. Human review is pending. See pages~\pageref{guide}--\pageref{paperrefs} for proof dependencies and contributions.
+
+\newpage
+\section{A construction in every dimension}\label{sec:construction}
+Let $V=\F^m$, $q=2^m$ and $\N=V\setminus\{0\}$. We use three disjoint copies of $V$ and identify each dual space with $V$ by the binary dot product. Addition of labels is bitwise XOR. A \emph{half} is an affine hyperplane
+\[
+ H(a,e)=\{x\in V:a\cdot x=e\},\qquad a\in\N,\quad e\in\F.
+\]
+A \emph{line of normals} means the three nonzero elements of a two-dimensional linear subspace $L$. A \emph{quarter} with this line is any coset of $L^\perp$. There are four such cosets. We sometimes identify the line with its underlying subspace.
+
+\begin{theorem}\label{th:main}
+For every $m\ge2$,
+\[
+ C(3q,3q/2,2m+1)\ \le\ 4(q-1)(4q-3).
+\]
+Equality holds for the minimum over coverings in which each block intersects each of the three fixed groups in an affine subspace, possibly the whole group, or the empty set.
+\end{theorem}
+
+\noindent\textbf{Construction.} For $a,b\in\N$ put
+\[
+ \tau_a(b)=\begin{cases}a+b&\text{if }a\ne b,\\a&\text{if }a=b.\end{cases}
+\]
+The triples $(a,b,\tau_a(b))$ are precisely the diagonal triples and the six orderings of each line of normals. Take the following blocks.
+\begin{itemize}
+\item[\textbf{A.}] Take one half in each group with normals $(a,b,\tau_a(b))$, for all ordered pairs $a,b$. Choose the three right-hand sides independently.
+\item[\textbf{B.}] Take one group in full and a quarter in each other group. Use the same line of normals in both groups. Include all choices of full group, line and pair of cosets.
+\item[\textbf{C.}] Take one full group, any half in a second group and nothing in the remaining group. Include all six orders.
+\end{itemize}
+There are $D_m=(q-1)(q-2)/6$ lines, since every pair of distinct nonzero vectors spans one and there are six ordered bases per line. The three types give
+\begin{equation}\label{eq:count}
+ 8(q-1)^2+48D_m+12(q-1)=4(q-1)(4q-3).
+\end{equation}
+The three profiles differ. Within each profile the chosen subsets determine the defining parameters, counting a line once regardless of basis.
+
+\noindent\textbf{Example.} With $m=3$, group $g\in\{0,1,2\}$ uses global labels $8g+1+x$ for local labels $0\le x<8$. Taking $a=1$, $b=2$ and all right-hand sides zero gives the block
+$\{1,3,5,7,9,10,13,14,17,20,21,24\}$ in Figure~1.
+
+\subsection{Why every target is covered}
+For a nonempty local target $S$, define
+\[
+ U(S)=\{a\in V:a\cdot x\text{ is constant on } S\}.
+\]
+It is the annihilator of the span of $x+x_0$ for $x\in S$, with any $x_0\in S$. Thus $\dim U(S)\ge m+1-|S|$. A nonzero vector in $U(S)$ specifies a half containing $S$. A two-dimensional subspace of $U(S)$ specifies a quarter containing $S$.
+
+\begin{lemma}\label{lem:kernel}
+Let $U_1,U_2,U_3\le V$ with $\sum_i\dim U_i\ge m+2$. Either two of the spaces intersect in dimension at least two, or there exist nonzero $a_i\in U_i$ which are all equal or satisfy $a_1+a_2+a_3=0$.
+\end{lemma}
+\begin{proof}
+The addition map $U_1\oplus U_2\oplus U_3\to V$ has a kernel of dimension at least two. Choose two independent vectors in it. A kernel vector with three nonzero entries suffices. Otherwise each chosen vector has exactly one zero entry and its two other entries are equal. If their zeros occupy the same position, the other two spaces share two independent vectors. If the zeros differ, permute the coordinates to write the vectors as $(x,x,0)$ and $(y,0,y)$. For $x=y$ the three spaces have a common nonzero vector. For $x\ne y$ the sum has three nonzero entries.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bound]
+A target meeting at most two groups has at most $m$ points in its smaller part. This part fits in a half, so C suffices. If the target meets all three groups, its parts $S_i$ give
+\[
+ \sum_i\dim U(S_i)\ge 3(m+1)-(2m+1)=m+2.
+\]
+The common line in the first case of Lemma~\ref{lem:kernel} gives B. The nonzero normals in the other case give A. The independent coset choices give the required block.
+\end{proof}
+
+\subsection{Why geometry forces this count}
+\begin{proof}[Proof of Theorem~\ref{th:main}, lower bound]
+Each nonempty affine slice has size a power of two. The only possible profiles, up to order, are $(q/2,q/2,q/2)$, $(q,q/4,q/4)$ and $(q,q/2,0)$. Indeed, without a full group each slice must reach $q/2$. With a full group the other sizes must sum to $q/2$. Call the profiles A, B and C without imposing any relation on their directions.
+
+\emph{Profile A.} Fix arbitrary halves in groups 1 and 2. Choose an affine basis of $m$ points in each half and a singleton in group 3. No quarter can hold either basis. Only A is possible and both fixed halves are forced. Varying the singleton requires at least two blocks, giving $2[2(q-1)]^2$ in total.
+
+\emph{Profile B.} Choose an affine basis of $m+1$ points of a whole group, an affine basis of $m-1$ points of a prescribed quarter in the next group, and a singleton in the last group. All parts are nonempty. The whole group and the quarter are forced. Varying the singleton needs four blocks. For each of three choices of full group use one fixed order for the remaining groups. There are $4D_m$ possible prescribed quarters, giving at least $48D_m$ blocks.
+
+\emph{Profile C.} An affine basis of a whole group and one of a half in a second group force an individual C block. There are six ordered placements and $2(q-1)$ halves per placement. The bounds add to~\eqref{eq:count}.
+\end{proof}
+
+\subsection{Fixing points gives smaller coverings}
+For a fixed $j$-set $F$, retain the blocks containing $F$, then erase $F$. This is a $(v-j,k-j,t-j)$ covering. To see it, extend a target by $F$ before invoking coverage. This \emph{link} is the classical induced covering construction of Sch\"onheim~\cite[Section 6.1]{gkp}.
+
+Every point is in at least $C(v-1,k-1,t-1)$ blocks. Summing these degrees gives the classical Sch\"onheim bound~\cite{sch}
+\[
+ C(v,k,t)\ge\left\lceil\frac vk C(v-1,k-1,t-1)\right\rceil .
+\]
+
+\newpage
+\begin{corollary}\label{cor:links}
+Put $n=q-1$ and $D=D_m$. Take the first $j$ points of a list consisting of one point in each group followed by a different point in the first group. For $1\le j\le4$ the links of Theorem~\ref{th:main} have the sizes below, where $D_{m-1}=(q/2-1)(q/2-2)/6$.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Fixed points & A & B & C & Total for $m=4$\\
+\midrule
+1 & $4n^2$ & $24D$ & $6n$ & 1,830\\
+2 & $2n^2$ & $9D$ & $2n$ & 795\\
+3 & $n^2$ & $3D$ & 0 & 330\\
+4 & $(q/2-1)n$ & $D+2D_{m-1}$ & 0 & 154\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+A point in a group fixes its half or quarter once the direction is chosen. For two fixed groups, type B leaves four choices of coset if a fixed group is full and one if the unfixed group is full. For three fixed groups it leaves one per line and full group. A second point in the first group requires its difference from the first point to be annihilated. The allowable normals then lie in a space of dimension $m-1$ whenever that group is not full. Type C is counted directly.
+\end{proof}
+For instance, on 48 points the 3,660 blocks are regular of degree 1,830. Fixing label 1 gives the bound on $C(47,23,8)$ without a second optimization. This consequence and the other links are correlated results.
+
+\paragraph{How close is 812 to optimal?}\label{bounds24}
+Without profile restrictions the bounds here are $612\le C(24,12,7)\le812$. For clarity we give a short derivation of the previously tabulated lower bound~\cite{repo}. Starting from $C(19,7,2)=11$~\cite[Theorem 1.31(9) and Table 1.33 in the linked version]{gs}, successive applications of Sch\"onheim's bound give $28,66,146,306,612$.
+
+For a direct proof of the required lower bound, suppose ten seven-sets cover all pairs on 19 points, allowing repetitions. Each point has degree at least three. As the degrees sum to 70, at least six have degree exactly three. Choose six. Each shares a block with each of the other 18 points exactly once, since its three blocks each provide six neighbours.
+
+No block contains four or five chosen points, since a chosen point outside it would need at least four different blocks to meet them. If all six occurred together, their remaining two blocks each would give another 12 distinct blocks. Thus each chosen point meets the other five in groups of sizes $2,2,1$. There are four blocks containing three chosen points each and three containing two each. Every two of the four triples intersect, since the six chosen points give distinct pairs of triples. Each outside point must meet all six chosen points exactly once. It cannot use two intersecting triples and hence must lie in all three pair blocks. These cannot hold 13 outside points.
+
+% classification
+\section{The equality case on three groups of eight}\label{sec:unique}
+For $m=3$ a quarter is an unordered pair. Its two elements have a nonzero difference $d$, and its line of normals is $L_d=\{a\in\N:a\cdot d=0\}$. These seven triples form the Fano plane. Each pair of points lies on just one line and any two lines meet.
+
+\begin{theorem}\label{th:unique}
+In the fixed three-space affine model for $m=3$ there are exactly $168^2=28\,224$ labelled coverings of size 812. Independent invertible linear changes of coordinates within the three groups take any one of them to the construction of Theorem~\ref{th:main}.
+\end{theorem}
+
+\subsection{From equality to permutations}
+At equality any two halves in distinct groups occur in two A blocks, complementary in the remaining group. Thus all three right-hand sides flip independently. Any two normals determine the third, giving a Latin square $T$ of order seven with triples $(a,b,T(a,b))$. Fixing the full group in B, each pair in one other group occurs with four pairs partitioning the last group, in both directions. All C blocks are forced.
+
+Fix one coordinate of these triples. The seven slices are permutations $\sigma$ of $\N$, disagreeing at every input. A \emph{defect} is a pair $(d,e)$ with $\sigma(L_d)\cap L_e=\varnothing$. A line meets every line. A noncollinear triple is a basis, so exactly one line misses it, found by prescribing dot product 1 with all three basis vectors.
+
+Take a triple spanning a half with the fixed normal and arbitrary pairs with differences $d,e$ in the other groups. A defect rules out A, forcing B with the triple's group full. This forces all 16 B blocks for $d,e$. By the partition property the defects of all seven slices together give a partial bijection between differences. Extend it to a permutation $\pi$.
+
+\subsection{A check on seven letters}
+A permutation preserving Fano lines is linear after fixing zero, since the third point on $x,y$ is $x+y$. Write $G=\GL(3,2)$, of order $7\cdot6\cdot4=168$. Let $E(\pi)$ consist of the nonlinear permutations whose defects lie in the graph of $\pi$.
+
+\begin{lemma}\label{lem:perm}
+For nonlinear $\pi$, any two members of $E(\pi)$ agree at some input. For $\pi$ the identity, $E(\pi)=\{\tau_a:a\in\N\}$.
+\end{lemma}
+\begin{proof}[Finite verification]
+For each of the $7!$ permutations find its defects by testing line images. If any occur, add the permutation to $E(\pi)$ for every completion $\pi$. The counts are
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Number of defects & 0 & 4 & 6 & 7\\
+Permutations & 168 & 1,176 & 2,352 & 1,344\\
+\midrule
+Size of $E(\pi)$ & 1 & 5 & 7 & \\
+Completions $\pi$ & 3,696 & 1,176 & 168 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly the linear completions have lists of length seven. Comparing the $1\,176\binom52=11\,760$ pairs from nonlinear completions gives an agreement in every case. Comparing the identity list with the seven explicit maps gives equality. The complete loop is in \src{classify24.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:slices}
+For any of the three choices of fixed coordinate, either all slices are linear or there is one $M\in G$ such that the slices, in some order, are $M\tau_a$ for $a\in\N$.
+\end{lemma}
+\begin{proof}
+Across the seven images of $L_d$ each vector occurs three times, giving total sum zero. A triple sums to zero precisely when it is a line. Hence exactly one nonlinear slice is impossible. By Lemma~\ref{lem:perm} and disjointness of slices, any completion $\pi$ must be linear if a defect occurs.
+
+The map $R\in G$ on normals induces $R^{-T}$ on line indices. A linear change of output can thus make $\pi$ the identity. In these coordinates the nonlinear slices are some distinct $\tau_a$. For $a\cdot d=0$, $\tau_a$ preserves $L_d$. For $a\cdot d=1$ the image comprises the other three vectors of the four-element affine half containing $a$ outside $L_d$, and their sum is $a$. Consequently the indices of present nonlinear slices in that half sum to zero. A subset of these four vectors sums to zero only when empty or full. For any distinct $a,b$ there exists $d$ with $a\cdot d=b\cdot d=1$. One nonlinear slice therefore forces all seven. Undo the output change.
+\end{proof}
+
+\newpage
+\subsection{Reconstructing the square}
+\begin{proof}[Proof of Theorem~\ref{th:unique}]
+Suppose all three choices of fixed coordinate yield only linear slices. Write $A,B$ for the invertible maps in two distinct rows $r,s$. Linearity of the columns makes the row at $r+s$ equal to $A+B$. Fixing any output $y$, linearity of the slice taking rows to columns gives
+\[
+ (A+B)(A^{-1}+B^{-1})y=y.
+\]
+Thus $U=AB^{-1}$ satisfies $U+U^{-1}=I$, so $U^2+U+I=0$. It has no nonzero fixed vector and $U^3=I$. Its cycles on seven nonzero vectors would all have size three, a contradiction.
+
+After temporarily permuting the roles of the groups and making a linear change of output, Lemma~\ref{lem:slices} gives
+\[
+ T(a,b)=\tau_{f(a)}(b)
+\]
+for a permutation $f$. Its columns are $\tau_b f$. They cannot all be linear. Otherwise $\tau_b\tau_c$ would be linear for every distinct $b,c$, since each $\tau_c$ is an involution. This product cycles $b,c,b+c$ and acts by translation by $b+c$ on the other four vectors. For $x$ outside the span of $b,c$, the images of $x$ and $x+b$ add to $b$, although $b$ itself moves.
+
+Applying Lemma~\ref{lem:slices} to the columns gives a fixed $M\in G$ and a permutation $h$ with $\tau_b f=M\tau_{h(b)}=\tau_{Mh(b)}M$. Hence
+\[
+ fM^{-1}=\tau_b\tau_{Mh(b)}
+\]
+for every $b$. If the product were nonidentity, it would have a unique three-cycle containing $b$ for every $b$, which is impossible. Thus $f=M$ is linear.
+
+The relation described by $\tau$ is symmetric in all three coordinates and unchanged by a simultaneous linear relabelling. Returning to the original order and moving any output transformation to the two inputs, we obtain precisely
+\[
+                  T(a,b)=\tau_{Pa}(Qb),\qquad P,Q\in G .
+\]
+For each fixed axis all differences occur in defects in the normalized construction, since for each $d$ some $a$ has $a\cdot d=1$. Therefore the defects force every B block, and this property survives relabelling. The C blocks were already forced. Conversely every pair $P,Q$ is realized by linear relabelling of the groups, using the inverse transpose action on normals.
+
+Finally, the column defects recover the map $d\mapsto P^{-T}d$ from first-group to third-group differences. The row defects recover $Q^{-T}$ in the same way. Thus distinct pairs give distinct labelled coverings. The script also compares all $168^2$ resulting normal tables directly.
+\end{proof}
+
+% profiles
+\section{Arbitrary slices on three eight-sets}\label{sec:profiles}
+Fix three groups of eight. In this section A means profile $(4,4,4)$, B means a permutation of $(8,2,2)$, and C means a permutation of $(8,4,0)$. Every subset of the indicated size is allowed. No coordinates or symmetries are prescribed.
+
+\begin{theorem}\label{th:profiles}
+In these three profiles the minimum number of blocks covering all seven-sets is 812. Equality requires 392 A blocks, 112 B blocks full in each group and 14 C blocks in each of the six orientations. For seven-sets meeting every group the minimum using A and B is 728.
+\end{theorem}
+
+The upper bounds are immediate from Theorem~\ref{th:main}. The lower bound for all seven-sets is computer-assisted. We check a lemma on eight-vertex graphs and four local inequalities. The final step sums the inequalities over pairs of groups. It uses no global search.
+
+\subsection{Local demands}
+Write $a=392+s$ for the number of A blocks. Only A covers targets of type $(3,3,1)$, so $a\ge56^2\cdot8/4^3=392$. Let $b_i=112-d_i$ count B blocks full in group $i$. We have $d_i\le96$ since targets of type $(5,1,1)$ require at least 16 such blocks. A deficit $d_i$ may be negative. Put $D=\sum_i d_i$.
+
+Name the groups $X,Y,Z$ and fix $z\in Z$. Let $H$ be the graph on $X$ whose edges are pairs $P$ for which no B block full in $Y$ contains $P\cup\{z\}$. Define $K$ on $Y$ by exchanging $X,Y$. Each vertex has a non-neighbour other than itself by the same $(5,1,1)$ argument, so the edge counts $h,k$ are at most 24. Across $z$ we have
+\begin{equation}\label{eq:deficits}
+ \sum_z h\ge224-2b_Y=2d_Y,\qquad
+ \sum_z k\ge2d_X.
+\end{equation}
+
+Project the $n$ blocks of A through $z$ to an array of multiplicities indexed by the 70 four-sets in $X$ and the 70 in $Y$. For any fixed four-set in $Y$, the list of four-sets in $X$ must cover every edge of $H$, by the $(2,4,1)$ targets. The transpose holds for $K$. At any fixed \emph{triple} in $Y$, the combined five lists cover every triple in $X$ at least once and every edge of $H$ at least five times.
+
+Let $\mu_H$ be the minimum length of any list covering the triples of $X$ and covering each edge of $H$ five times or more. Every pair occurs at least three times, since it is in six triples and a four-set containing it supplies two. Edge pairs require five occurrences. Thus we may take
+\begin{equation}\label{eq:mu}
+ \mu_H\ \ge\ 14+\lceil h/3\rceil,\qquad
+ \mu_H\ \ge\ 14+\left\lceil \tfrac14\sum_x
+                  \lceil 2\deg_H(x)/3\rceil\right\rceil .
+\end{equation}
+We may substitute any proved lower bound for $\mu$ in the estimates below. The second estimate follows by counting pairs at a vertex. Each four-set through it supplies three pairs.
+
+If $H$ contains all edges across a balanced cut, we also have $\mu_H\ge22$. There are 16 crossing pairs with five demands each and eight triples entirely on one side with one each. Every four-set contains exactly four objects of these two kinds combined.
+
+For a fixed pair in $X$ we need 70 array entries through it if it is an edge of $H$. For any pair we need at least $3\mu_K$, by summing over its six extending triples and dividing by two. Thus
+\begin{equation}\label{eq:pairs}
+ 6n\ge 70h+3(28-h)\mu_K,\qquad
+ 6n\ge 70k+3(28-k)\mu_H.
+\end{equation}
+
+\subsection{Short covers of a graph on eight points}
+When $H$ has a cover of length four, let $L_H$ be the number of different four-sets occurring in at least one such cover. Call these four-sets eligible. Let $e_H=1$ if an independent four-set is guaranteed, and use $e_H=0$ when we make no such assertion.
+
+\begin{lemma}\label{lem:graphs}
+Three four-sets cover at most 17 pairs and four cover at most 22. For a graph of maximum degree at most six with $18\le h\le22$ covered by four four-sets, at least one entry on the appropriate line below applies. A triple $(u,m,e)$ gives $\mu_H\ge u$, $L_H\le m$ and $e_H=e$. At 21 or 22 edges there is an edge repeated in every cover of length four.
+\begin{center}
+\begin{tabular}{crrl}
+\toprule
+$h$ & Graphs up to labels & Covered by four & Available triples\\
+\midrule
+18 & 515 & 442 & $(20,16,0)$ or $(21,40,0)$\\
+19 & 271 & 140 & $(21,20,0)$ or $(21,24,1)$\\
+20 & 124 & 27 & $(21,8,0)$ or $(22,20,0)$ or $(22,24,1)$\\
+21 & 50 & 4 & $(22,8,0)$\\
+22 & 15 & 1 & $(22,8,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}[Finite verification]
+The program \src{graphs24.cpp} enumerates all triples and quadruples of distinct four-sets and records the pairs covered, including the repeated pairs in each quadruple. Repetition cannot improve a maximum, and any cover of 18 edges by four sets has distinct members.
+
+Generate complements by starting from the empty graph and adjoining each possible new edge in turn. After each step keep one graph per isomorphism class. Canonicalization orders the vertices by degree, then tries every permutation within the tied classes and takes the least edge mask. Every graph arises because one may remove its final edge and relabel its predecessor. Use complements with six through ten edges and no isolated vertex. For each resulting $H$ collect the quadruples covering it. Take the union of their lists of four-sets and intersect their sets of repeated edges inside $H$. Test all four-sets for independence and all balanced cuts for the crossing-pair bound. These tests and~\eqref{eq:mu} give the table.
+
+The \verb|--ledger| option reproduces \src{anc/graphs24.csv} with all 975 graphs, their bounds and a sample for each of the 614 admitting a short cover. A second check in \src{audit24.py} verifies nonisomorphism and indexes covers by their unions. It counts all classes of complements independently by averaging over vertex permutations. A fixed edge set is a union of cycles on pairs. Subtract the count on seven vertices to remove exactly the classes with an isolated vertex.
+\end{proof}
+\subsection{How short lists on opposite sides constrain each other}
+Interchange $X,Y$ if necessary to have $h\le k$. A graph needing at least five four-sets implies $n\ge350$. Suppose first that $18\le h\le k\le22$ and both graphs have four-set covers of length four. Put $l=350-n$. For each four-set $Q$ of $X$ let $n_Q$ be its array sum, put $E_X=\sum_Q(n_Q-5)_+$ and define $E_Y$ similarly. All sums $n_Q$ are at least four. Exactly $l+E_X$ equal four.
+
+The $l+E_Y$ lists of length four covering $H$ contribute $4(l+E_Y)$ occurrences of eligible four-sets in $X$. There are at most $5L_H+E_X$ such occurrences altogether. When $e_H=1$, remove every occurrence of one independent four-set in $X$. This leaves the edges of $H$ covered. At least four occurrences disappear, so at least $l+4$ lists now have length four. Their entries are still eligible. Consequently
+\[
+ 4(l+\max(E_Y,4e_H))\le5L_H+E_X,\qquad
+ 4(l+\max(E_X,4e_K))\le5L_K+E_Y .
+\]
+Substitute $4E_X\le5L_K+E_Y-4l$ in the first inequality and use $16\max(E_Y,4e_H)-E_Y\ge60e_H$. This gives
+\begin{equation}\label{eq:short}
+ 4l\le4L_H+L_K-12e_H,\qquad
+ 4l\le4L_K+L_H-12e_K.
+\end{equation}
+For $h,k\ge21$ a repeated edge in $H$ occurs at least $70+l+E_Y$ times. Its 15 containing four-sets allow at most $75+E_X$ occurrences. Using the transpose as well gives $l\le5$, so $n\ge345$.
+
+For $13\le h\le17$ and $18\le k\le22$, suppose $K$ has a cover of length four and $L_K\le j$. At least $350-n$ lists indexed by $X$ have length four. They contribute only eligible four-sets of $Y$. Every other four-set of $Y$ occurs at least three times, since two four-sets cannot cover $h$ edges. At least $(56-4j)_+$ triples in $Y$ avoid all eligible four-sets. For each such triple, combine the five lists of $X$ four-sets indexed by its four-set supersets in $Y$. The combined list covers all $X$ triples and covers each edge of $H$ at least five times. Its length is therefore at least $\mu_H$. Each occurrence above the baseline of three helps at most four triples. The short lists contribute at least $4(350-n)$ eligible occurrences. Adding these disjoint counts gives
+\begin{equation}\label{eq:outside}
+ 5n\ge1400+3(70-j)+(56-4j)_+(\mu_H-15)/4 .
+\end{equation}
+
+Finally take $h\ge23$, $k=24$. Both graphs need at least five four-sets. The nonedges of $K$ form a perfect matching. The 70 four-sets of $Y$ contain zero, one or two matched pairs in counts 16, 48 and 6. Among the 52 covers of $K$ of length five the number of one-pair sets never exceeds four times the number of two-pair sets. To check this, append a fifth set to the enumeration in Lemma~\ref{lem:graphs}, keeping each five-set collection once. Its first four sets must cover at least $24-6=18$ pairs.
+
+Write $N_i$ for the total occurrences of sets containing $i$ matched pairs. In a list of length $r\ge6$ the number of one-pair sets is at most $r\le6(r-5)$. Since each four-set appears at least five times,
+\[
+ 240\le N_1\le4N_2+6(n-350)
+ \le4(30+n-350)+6(n-350).
+\]
+Thus $n\ge362$ in this case.
+
+\subsection{Charging for targets meeting two groups}
+Write $m_Y$ for the minimum multiplicity of a triple of $Y$ in A. The $(3,3,1)$ targets give $m_Y\ge28$. At a fixed $z$ each triple, paired with $z$, requires at least $\mu_H$ blocks. Summing over the eight $z$ gives $4m_Y\ge\sum_z\mu_H$.
+
+Let $c$ count C blocks full in $X$ with a four-set in $Y$, and $c'$ the reverse. At least $(56-4c)_+$ triples in $Y$ are missed by the $c$ four-sets. For each such triple, every four-set in $X$ except possibly the $c'$ used in the other orientation must occur in an A block through it, by the $(4,3,0)$ targets. Sum over the triples of $Y$ and divide by four. With $c_0=\min(c,14)$ this gives
+\begin{equation}\label{eq:stars}
+ 392+s\ge(14-c_0)(70-c')+c_0m_Y
+\end{equation}
+and the analogous inequality for $m_X$ with the orientations exchanged.
+
+\subsection{Four local inequalities}
+For a fixed $z$ put $R=h+k$, $N=n-196$ and $W=\mu_H+\mu_K-28$. The previous bounds imply
+\begin{equation}\label{eq:local}
+\begin{aligned}
+40N&\ge127R,        & N+2W+1&\ge4R,\\
+2N+6W+11&\ge9R,     & N+33&\ge4R.
+\end{aligned}
+\end{equation}
+Here is a short way to verify all four at once. For each graph retain its size and a lower bound for $\mu$. At sizes 0 through 17 use just the first bound of~\eqref{eq:mu}. At sizes 18 through 24 include a \emph{long} case with the same bound, in which at least five four-sets are needed. Add the nine \emph{short} entries of Lemma~\ref{lem:graphs}, keeping their bounds for $L$ and $e$. This gives $18+7+9=34$ choices per side.
+
+For each ordered pair take the smallest integer $n\ge196$ consistent with~\eqref{eq:pairs} and the following rules. A long side gives 350, raised to 362 at sizes $(23,24)$ or $(24,24)$ and their reversals. For two short sides use both bounds in~\eqref{eq:short} and also 345 if both sizes are at least 21. For one short side against a size from 13 to 17 use~\eqref{eq:outside}, taking $\mu$ from the smaller graph. Use the same lower bounds for $\mu$ in $W$. Increasing $n$ or $W$ preserves all four inequalities.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Ordered cases & \multicolumn{4}{c}{Minimum left minus right in~\eqref{eq:local}}\\
+\cmidrule(l){3-6}
+& & $40N$ & $N+2W+1$ & $2N+6W+11$ & $N+33$\\
+\midrule
+Both sizes at most 17 & 324 & 0 & 1 & 3 & 10\\
+At least one long side & 427 & 318 & 3 & 1 & 3\\
+One short, one at most 17 & 324 & 148 & 1 & 0 & 5\\
+Both short & 81 & 0 & 0 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \src{linear24.py} checks all $34^2$ cases. For example, two copies of $(22,24,1)$ at size 20 give $4(350-n)\le96+24-12=108$, so $n\ge323$. At $n=323$ we have $(N,R,W)=(127,40,16)$ using the stated bounds. The first, second and fourth inequalities are tight. The third is tight at sizes 17 and 22 in either order.
+
+\subsection{Summing over a pair of groups}
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{th:profiles}]
+For the pair $X,Y$ put $t=d_Y+d_X$, $v=m_Y-28$, $w=m_X-28$ and $M=v+w$. Each A block contains four triples of $Y$, so $0\le v\le s/14$, and likewise for $w$. By~\eqref{eq:deficits} and~\eqref{eq:mu},
+\[
+ 4v\ge\sum_z(\mu_H-14)\ge\tfrac13\sum_z h\ge\tfrac23 d_Y .
+\]
+The same bound holds for $4w$ with $d_X$. Thus $t\le6M$, even with signed deficits. Over the eight points of $Z$ we have $\sum R\ge2t$, $\sum N=4s$ and $\sum W\le4M$. Summing~\eqref{eq:local} gives
+\[
+ 127t\le80s,\qquad t\le s/2+M+1,\qquad
+ 9t\le4s+12M+44,\qquad t\le s/2+33.
+\]
+The three values of $t$ sum to $2D$ because each deficit occurs twice. Hence $D\le120s/127$ and A and B alone cost $728+s-D\ge728$. This part used only targets meeting all groups.
+
+For the remaining targets put $p=14-c$, $q=14-c'$ and $u=p+q$. For $s>0$ we claim
+\begin{equation}\label{eq:paircost}
+                         3t+6u<2s.
+\end{equation}
+Suppose instead that $t\ge2s/3-2u$. The first and last bounds on $t$ give $7s\le381u$ and $s\le198+12u$. Thus $u$ is a positive integer and $s<196+14u$, using the first bound at $u=1$ and the second for $u\ge2$.
+
+Subtract 392 in~\eqref{eq:stars}. With $p_+=\max(p,0)$ and $q_+=\max(q,0)$ this gives
+\[
+ s\ge p_+(28+q)+(14-p_+)v,\qquad
+ s\ge q_+(28+p)+(14-q_+)w .
+\]
+Indeed, $(70-c')-28=28+q$. If $p=14$ the first inequality gives $s\ge196+14u$, a contradiction. Similarly $q<14$. We may replace $p_+$ by $p$ in this lower bound, since for $p<0$ we have $v\le s/14<14+u<28+q$. The same reasoning applies to $q_+$.
+
+Put $\Delta=196+14u-s>0$. Rearranging gives
+\[
+ (14-p)(14+q-v)\ge\Delta,\qquad
+ (14-q)(14+p-w)\ge\Delta .
+\]
+Divide by the positive first factors and add. For $a,b>0$ we have $1/a+1/b\ge4/(a+b)$, with equality only if $a=b$. Thus
+\[
+ M\le 28+u-\Delta\left(\frac1{14-p}+\frac1{14-q}\right)
+   \le 28+u-\frac{4\Delta}{28-u}
+   =\frac{4s-56u-u^2}{28-u}.
+\]
+The second inequality is strict if $p\ne q$.
+
+Use this upper bound for $M$ in $2s/3-2u\le t\le6M$ and in $2s/3-2u\le t\le s/2+M+1$. Clearing the positive denominator gives, respectively,
+\[
+ (8+u)s\ge420u+12u^2,\qquad
+ (4-u)s+18u^2+6u-168\le0 .
+\]
+At $u=1$ both are strict because the integers $p,q$ differ, giving $s>48$ and $s<48$. At $u=2$ they give $10s\ge888$ and $s\le42$. At $u=3$ the second gives $s+12\le0$.
+
+\newpage
+For $u\ge4$ use $9t\le4s+12M+44$ in the same way. Since $s\le198+12u$ and $4-u\le0$, this yields
+\[
+ 0\ge (4-u)s+15u^2+106u-616
+   \ge 3u^2-44u+176>0,
+\]
+where the quadratic has negative discriminant. This proves~\eqref{eq:paircost}.
+
+Summing~\eqref{eq:paircost} over the three pairs gives $D+84-\#\mathrm C<s$. The total $728+s-D+\#\mathrm C$ therefore exceeds 812 when $s>0$. At $s=0$ each $t\le0$ by the first slope. If $c+c'\le28$ then $p,q\ge-14$, and the two bounds from~\eqref{eq:stars} force $p,q\le0$. Thus $c=c'=14$. Each pair costs at least 28 C blocks. Equality requires every $t=0$, so all three deficits vanish.
+\end{proof}
+
+Appendix~\ref{sec:cross} gives two further checks of the arithmetic using the same graph lemma.
+
+\section{The structure of every three-profile minimum}\label{sec:rigid}
+A Steiner quadruple system on eight points, abbreviated SQS, is a set of four-sets in which every triple occurs exactly once. A \emph{balanced partition} of an eight-set splits it into two unordered four-sets. Two such partitions are orthogonal if all four intersections of their halves have size two.
+
+\begin{theorem}\label{th:rigid}
+With the three profiles of Theorem~\ref{th:profiles}, every minimum covering has the A and B blocks of Theorem~\ref{th:main} after independent permutations of the points in the three groups. In each of the six C orientations the four-sets form an arbitrary SQS, independently. Conversely all these choices work. With a fixed partition into three labelled eight-sets there are $30^9\cdot168^2$ distinct minimum coverings.
+\end{theorem}
+
+\subsection{The local partitions}
+In an SQS each point occurs seven times, each pair three times and there are 14 blocks. A given block meets 12 others in two points, accounting for all incidences with its points outside itself. The remaining block is its complement. The seven balanced partitions are mutually orthogonal.
+
+Every SQS on eight points is the system of affine halves for some labelling by $\F^3$. Indeed, remove one point, labelled zero, from the seven blocks through it. The resulting triples contain each pair of the other points exactly once. Label three points off a common line $1,2,4$, then the third points of their joining lines $3,5,6$ by XOR, and the last point $7$. The pairs still to be used force the lines $167,257,347,356$. This is precisely the Fano plane. Complementation determines the other seven blocks. A relabelling preserving the affine halves is affine, since after a translation to fix zero it preserves the Fano lines. Thus there are $8!/(8\cdot168)=30$ systems. Call the seven partitions of one system a \emph{basis of partitions}.
+
+At equality in Theorem~\ref{th:profiles}, every $(3,3,1)$ target occurs exactly once in A. In particular two prescribed triples in different groups occur together in exactly two A blocks, complementary in the remaining group. Every C orientation must cover every triple in the partial group, since a missed triple would demand at least $70-14=56$ A blocks through it, and there are only 28. Thus C has the stated form. In B, for each fixed full group, every pair in a second group must occur with four pairs partitioning the third. Indeed a failure to cover a pair and singleton would require 70 A blocks through them. At a fixed singleton, the array count is $196$ by tightness of $(3,3,1)$, so~\eqref{eq:pairs} forces both graphs to have zero edges. The counts in Theorem~\ref{th:profiles} then force the partitions.
+
+\subsection{Why two groups already have coordinates}
+Fix a triple $T$ in $Y$ and one A block through it with four-sets $P$ in $X$ and $R$ in $Z$. Each of the four triples in $P$ occurs together with $T$ in a second block, necessarily using $R^c$. At most two blocks through $T$ use $R^c$, by fixing a triple of $R^c$. A four-set other than $P$ contains at most one triple of $P$. Hence some second block uses both $P$ and $R^c$.
+
+Now vary $T$ over the four triples in the original $Y$ slice. At most two blocks contain $P$ and $R^c$ together, by fixing triples in both. The same argument forces a block with the original $Y$ slice and just $R$ complemented. Thus each slice flips independently.
+
+Compress A to 49 words of three balanced partitions. Say that a partition contains a triple if one of its halves does. Two distinct words must be orthogonal in at least two coordinates. Otherwise they would share triples in two groups and both could cover the same $(3,3,1)$ target. For every triple $S$ in $X$, exactly seven words contain it. Their partitions in $Y$ and in $Z$ separately form bases. Indeed each triple in either group occurs with $S$ in exactly one of the seven words.
+
+Compare the lists of seven pairs in $Y,Z$ for two triples $S,S'$ in $X$. A partition outside a given basis is nonorthogonal to exactly four basis members. Its eight triples occur two at a time in the nonorthogonal members, since distinct nonorthogonal partitions share two triples. Thus a pair in the second list cannot be new in both coordinates. The two sets of four positions in the first list would overlap. The new word and one old word would then be nonorthogonal in both $Y$ and $Z$, which is impossible.
+
+Two different bases share at most three members, since a new partition must be orthogonal to all shared members. If both bases changed between the lists, at least four positions would be new in each coordinate, which we have just excluded. Hence any two lists share a basis in at least one coordinate. A family of ordered pairs agreeing pairwise in a coordinate has one constant coordinate. To see this, take two pairs differing in the first coordinate. Any pair agreeing with both must share their second coordinate.
+
+All 49 words occur in the lists. Thus at least one of $Y,Z$ uses a single basis throughout. Apply the same reasoning to every pair of groups. At least two of the three groups use a single basis throughout. Name them $Y,Z$ and choose binary coordinates in each. Label their partitions by their seven normals. Each pair $(y,z)$ of normals occurs in exactly one word. We may therefore write the remaining $X$ partitions as a $7$ by $7$ array indexed by $(y,z)$. Each row and column is a basis of partitions in $X$.
+
+\subsection{Nonlinear rows force the third basis}
+For a row $y$ choose coordinates on $X$ for its basis. The row is a permutation from its seven $X$ normals to the seven $Z$ normals. Whether it is linear is independent of the chosen coordinates. For a triple $S$ in $X$ denote by $\sigma_S(y)$ the column of its cell in row $y$. This is a permutation of the columns.
+
+As in Section~\ref{sec:unique}, a defect of a row forces all 16 B blocks full in $Y$ with the corresponding two pair differences. In coordinates a difference gives a perfect matching of the eight points. For a nonlinear row the defect directions on $X$ contain the four vectors outside some Fano line. This finite fact is checked for all $7!$ permutations in \src{quartets24.py}. Those four matchings together are the 16 edges across a balanced cut of $X$.
+
+All nonlinear rows have the same basis on $X$. Indeed, if any two forced $X$ matchings have an edge in common, the forced $Z$ matchings must be identical by the B partition property. Those matchings on $Z$ are from one fixed basis. Conversely a common $Z$ matching forces the same $X$ matching. The edges across two balanced cuts have at least eight edges in common. If corresponding sides meet in $i$ points the intersection has $i^2+(4-i)^2$ edges. Thus two nonlinear rows share at least two difference matchings.
+
+The two corresponding translations generate a group of order four with two orbits of size four. This determines all translations. Any remaining translation exchanges the orbits and commutes with the two given ones. The image of one point has four choices in the other orbit, and commutation and the involution condition then determine the map everywhere. The four remaining translations exhaust the choices. Fixing an origin, the translation group determines the affine structure.
+
+Choose common coordinates for all nonlinear rows, if any. Their permutations are disjoint at every input and their defects extend jointly to a permutation as in Section~\ref{sec:unique}. To apply the proof of Lemma~\ref{lem:slices} we need a zero-sum identity. Fix any four-set $P$ of $X$. In a linear row the four column labels for its four triples sum to zero. If $P$ is a plane they are equal. Otherwise translate one point to zero and take the other three as a basis. Before the linear relabelling, the normals are the three dual basis vectors and their sum.
+
+Across all rows the sum is zero since every $\sigma_S$ is a permutation. For a nonplanar $P$ in the common coordinates of the nonlinear rows, the four inputs there form the complement of a Fano line. All such complements arise by a change of basis. The sum over these rows of the four images is therefore zero. Equivalently, summing over the same rows the three images of any one line gives zero.
+
+Exactly one nonlinear row is now impossible. Two or more force a linear completion by Lemma~\ref{lem:perm}. Normalizing that completion to the identity, the zero-sum argument of Lemma~\ref{lem:slices} forces all seven nonlinear rows. Thus the whole array uses one $X$ basis. By transposition the same holds if any column is nonlinear.
+
+\subsection{Excluding linear rows and columns together}
+Suppose every row and column is linear in its own coordinates. The permutations $\sigma_S$ all have defects contained in one partial bijection between differences in $Y,Z$, by the B blocks full in $X$. Indeed, specifying $S$ and a pair in each other group gives exactly the defect test of Section~\ref{sec:unique}. Extend the partial bijection to a permutation $\pi$.
+
+For a four-set $P$ on $X$, take the four permutations $\sigma_S$ for its triples. In each row their values are either all equal or all distinct. Their pointwise sum is zero by row linearity. Their four inverse permutations likewise sum to zero by column linearity. Each permutation belongs to $G\cup E(\pi)$.
+
+\begin{lemma}\label{lem:quartets}
+A nonconstant quartet with these properties contains only linear permutations and has exactly three positions where the four values coincide.
+\end{lemma}
+\begin{proof}[Finite verification]
+A nonconstant quartet has four distinct permutations. Fix a first permutation, choose two more, and recover the last one by pointwise XOR. Test membership, the coincidence condition and the inverse sum. With all permutations linear, compose to make the first one the identity. Exactly seven unordered choices of the other three work, each with three coincidence positions. Thus there are $168\cdot7/4=294$ unordered linear quartets. The check in \src{audit24.py} recovers these and tests all $5\,040$ completion keys without orbit reduction.
+
+\newpage
+To check quartets involving a nonlinear member, take it first. Independent linear relabellings on input and output normals preserve all tests and act on line labels by inverse transposes. For $\pi$ it suffices to try the following representatives under pre- and post-composition by $G$. Enumerating these orbits and the quartets in \src{quartets24.py} gives
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Representative & 1234567 & 1234576 & 1234675 & 1243675\\
+\midrule
+Orbit size & 168 & 1,176 & 2,352 & 1,344\\
+Nonlinear first choices & 7 & 5 & 1 & 1\\
+Qualifying quartets & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+If one $\sigma_S$ is nonlinear, all triples differing in one point have the same permutation by the lemma. Such exchanges connect all triples, an impossibility since a single cell of a row contains just eight triples. Thus all are linear. For each of the 35 balanced partitions of $X$, choose a four-set on one side. Its quartet has either three or seven common positions. Each such row contains the partition. This would require at least $35\cdot3>49$ cells.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:rigid}]
+There is a single basis in each group. Replace the C blocks temporarily by the affine ones. Every pair in an eight-set is affine, so the resulting covering satisfies Theorem~\ref{th:unique}. Its A and B blocks are forced up to linear relabelling. The original C blocks may use any SQS independently. They suffice because a seven-set meeting at most two groups has at most three points in its smaller part.
+
+All three bases are recoverable from A. Each has 30 choices, and for fixed bases Theorem~\ref{th:unique} gives $168^2$ choices for A and B. Each of six orientations contributes another factor of 30, giving $30^9\cdot168^2$ labelled coverings.
+\end{proof}
+
+\begin{corollary}\label{cor:orbits}
+There are exactly $33\,220$ isomorphism classes of three-profile minima, allowing arbitrary relabellings of all 24 points.
+\end{corollary}
+\begin{proof}
+A same-group pair occurs in $84+120+34=238$ blocks of types A, B and C combined. A pair in distinct groups occurs in $98+63+14=175$. These counts follow by choosing the allowed halves and pairs, with each SQS contributing seven blocks at a point and three at a pair. Thus pair multiplicities recover the partition. Any isomorphism permutes the groups and preserves the three types.
+
+Normalize A and B using Theorem~\ref{th:rigid}. A permutation preserving these layers acts by an affine map on each group since the bases are recoverable from A. The linear parts must coincide. Indeed, after normalizing the last linear part, uniqueness of $P,Q$ in Section~\ref{sec:unique} forces the other two maps to be identities. All common linear changes, separate translations and group permutations preserve the two layers. The stabilizer has order $168\cdot8^3\cdot6=516\,096$.
+
+It acts on six choices of SQS, indexed by ordered pairs $(i,j)$ with group $j$ partial. For each stabilizer element, follow each cycle of ordered pairs, composing the affine maps on the partial groups. Count the systems fixed by the resulting permutation of eight points and multiply over cycles. The sums of these products for group permutations of orders 1, 2 and 3 are respectively
+$16\,850\,878\,464$, $274\,563\,072$ and $19\,267\,584$.
+The program \src{orbits24.py} computes the sums twice, by direct iteration and by grouping translations. Dividing their total by $516\,096$ gives $33\,220$ by the orbit-counting lemma.
+\end{proof}
+
+% comparisons
+\newpage
+\section{Bounds, checks and scope}\label{sec:comparisons}
+Table~\ref{tab:bounds} compares the block lists with a snapshot of the Covering Repository on 14 December 2026~\cite{repo}. The ten dated rows in \src{anc/comparison.csv} link to the histories. Tables can lag other public work. These comparisons establish neither priority nor unrestricted optimality.
+
+\begin{center}
+\refstepcounter{table}\label{tab:bounds}
+\small\textbf{Table \thetable.} Block counts and exhaustive coverage checks.\\[6pt]
+\begin{tabular}{rrrrrl}
+\toprule
+$(v,k,t)$ & Blocks & Repository & Other bound & Targets checked & Source here\\
+\midrule
+$(24,12,7)$ & 812 & \history{116985}{852} & & 346,104 & Theorem~\ref{th:main}\\
+$(48,24,9)$ & 3,660 & --- & & 1,677,106,640 & Theorem~\ref{th:main}\\
+$(47,23,8)$ & 1,830 & \history{118139}{3,364} & & 314,457,495 & Link\\
+$(46,22,7)$ & 795 & \history{117454}{1,184} & & 53,524,680 & Link\\
+$(45,21,6)$ & 330 & \history{116516}{432} & & 8,145,060 & Link\\
+$(44,20,5)$ & 154 & \history{115310}{157} & & 1,086,008 & Link\\
+\midrule
+$(48,24,8)$ & 1,494 & \history{118185}{2,808} & 1,494 (\claim{149}) & 377,348,994 & Appendix~\ref{sec:eight}\\
+$(47,23,7)$ & 740 & \history{117514}{1,037} & 747 & 62,891,499 & Link\\
+$(46,22,6)$ & 348 & \history{116594}{351} & 348 & 9,366,819 & Link\\
+$(45,21,5)$ & 156 & \history{115389}{130} & 156 & 1,221,759 & Link\\
+\midrule
+$(40,20,7)$ & 618 & \history{117337}{628} & & 18,643,560 & App.~\ref{sec:five},~\ref{sec:total}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The repository lists $t\le8$, so $(48,24,9)$ is outside its range. The three entries below \claim{149} in column four are the minimum link sizes of that recipe. The links from Theorem~\ref{th:main} use prefixes of $(1,17,33,3)$ in the one-based labelling. The three from Appendix~\ref{sec:eight} fix $(33)$, $(1,17)$ and $(1,17,33)$ respectively. The 47-point strength-eight example saves 1,534 blocks against the listed bound by Corollary~\ref{cor:links}.
+
+\paragraph{Verification.}
+The verification programs reconstruct the eleven lists byte for byte. Two separate algorithms each checked all $2\,524\,138\,618$ targets across these lists with no omissions. One ranks subsets within every block and marks them in a bit vector. The other intersects point incidence lists for each $(t-1)$-prefix and verifies that the surviving blocks include every possible last point. Neither algorithm uses any geometric assumption. An additional literal tuple count on 24 points found $643\,104$ incidences. Exactly $260\,736$ targets occur only once, with 224 to 480 such targets per block. Thus deleting any row of this particular list breaks coverage.
+
+\paragraph{Negative controls.}
+A count of rows cannot detect every damaged example. In the first row of each indicated list we either deleted the row or substituted one label and sorted the result. The rows remain distinct and have the correct sizes. Each of the three general checkers rejected every case.
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Points & Change & Rows & Misses & First missed target\\
+\midrule
+24 & Delete row & 811 & 224 & $\{1,2,3,5,9,10,11\}$\\
+24 & $12\to13$   & 812 & 168 & $\{1,2,3,5,9,10,12\}$\\
+40 & $23\to18$   & 618 & 768 & $\{1,2,3,9,11,13,23\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the last two columns, start with the seven-subsets of the old row and remove those contained in any row of the altered design. Every newly missed target must come from the old row.
+
+% guide
+\newpage
+\pdfbookmark[1]{Proof guide and scope}{proofguide}
+\section*{Proof guide and scope}\label{guide}
+A \emph{slice} is the set of points a block takes from one group. A profile specifies just the three slice sizes. A model imposes rules on individual blocks or on which blocks must occur together. The table separates restrictions on a minimum from claims of existence. All the upper bounds in Table~\ref{tab:bounds} hold without restrictions on competing coverings.
+
+\medskip
+\begingroup\fontsize{9.5}{11.4}\selectfont\noindent\begin{tabular}{@{}p{0.20\linewidth}p{0.365\linewidth}p{0.365\linewidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Permitted blocks} & \textbf{Proof dependencies}\\
+\midrule
+\raggedright Theorem~\ref{th:main} and Corollary~\ref{cor:links} &
+\raggedright Three fixed binary spaces. Slices are affine or empty. Optimality concerns only the parent design. &
+\raggedright The two kernel vectors of Lemma~\ref{lem:kernel}, affine bases and counting. No computation is needed.\tabularnewline[5pt]
+\raggedright Theorem~\ref{th:unique}\newline $28\,224$ labelled &
+\raggedright The same model at $m=3$ with coordinates fixed. &
+\raggedright Theorem~\ref{th:main} and the seven-letter check of Lemma~\ref{lem:perm} in \src{classify24.py}.\tabularnewline[5pt]
+\raggedright Theorem~\ref{th:nine} and Corollary~\ref{cor:pencil}\newline $406\,425\,600$ labelled for $m=4$ &
+\raggedright Affine slices for $m\ge3$ with one alignment as specified. At $m=4$ it follows automatically. &
+\raggedright The criterion has a proof by hand. At $m=4$ see \src{latin48.cpp} and the second check in \src{axis48.py}.\tabularnewline[5pt]
+\raggedright Theorem~\ref{th:profiles}\newline $728$ and $812$ &
+\raggedright Any slices of the three sizes in Figure~1. The value 728 concerns targets meeting all groups. &
+\raggedright Graph lemma in \src{graphs24.cpp} and \src{audit24.py}. Four local inequalities in \src{linear24.py}. Additional checks in Appendix~\ref{sec:cross}.\tabularnewline[5pt]
+\raggedright Theorem~\ref{th:rigid} and Corollary~\ref{cor:orbits}\newline $33\,220$ classes &
+\raggedright The same three profiles. All point permutations are allowed for isomorphism. &
+\raggedright Theorems~\ref{th:unique} and~\ref{th:profiles}, \src{quartets24.py}, \src{structure24.py} and the counts in \src{orbits24.py}.\tabularnewline[5pt]
+\raggedright Proposition~\ref{prop:eight}, Theorem~\ref{th:even} and Corollary~\ref{cor:48iso}\newline $1\,494$ blocks\newline $622\,166$ classes &
+\raggedright Three groups of 16 at strength eight. The line model requires complete distinct-normal A lines and matched B directions. Individual C halves are allowed. &
+\raggedright The explicit example and line tests in \src{optimal48.py}. The lower bound uses \src{sections48.py} and \src{cost48.py}. See also \src{pairs48.cpp}. The count uses \src{minima48.py}.\tabularnewline[5pt]
+\raggedright Theorem~\ref{th:five}\newline $618$ blocks &
+\raggedright Five groups of eight. Include every half choice for a word. Minimize the numbers of words in priority order. &
+\raggedright The 84 words suffice for existence. The lexicographic lower bound uses \src{optimal40.py} and \src{costs.cpp}.\tabularnewline[5pt]
+\raggedright Theorems~\ref{th:weighted} and~\ref{th:classes}\newline $618$ blocks\newline $50\,490$ classes &
+\raggedright Same complete words. Minimize the total number of blocks and classify all ties. &
+\raggedright Appendix~\ref{sec:total} uses \src{weighted40.py}, \src{complete40.cpp} and \src{minima40.py}. Direct check of completions in \src{raw40.cpp}.\tabularnewline
+\bottomrule
+\end{tabular}\endgroup
+
+\paragraph{Scope.}
+Theorem~\ref{th:profiles} excludes every improvement on 812 within the three profiles, even after repartitioning the points. One way to seek 811 would be to allow a fourth profile, for instance $(5,4,3)$. The restriction can matter. For $m=2$, Theorem~\ref{th:main} gives 156, whereas the small Witt design has 132 blocks and covers each five-set exactly once~\cite{witt}.
+
+\paragraph{Reproduction.}
+Run \src{python3 -E -B anc/verify.py} from the extracted source directory. The command checks file hashes, reconstructs the eleven lists, repeats the finite calculations and verifies coverage by both algorithms. See page~\pageref{paperrefs} for the software requirements.
+
+\paragraph{Limits of verification.}
+The calculations test finite statements. The arguments reducing a class of designs to those statements need separate scrutiny. No proof assistant was used.
+
+% references
+\newpage
+\pdfbookmark[1]{Context and references}{paperrefs}
+\section*{Context and reproducibility}\label{paperrefs}
+The use of smaller coverings, induced coverings and geometric constructions has a long history~\cite{gkp}. A recent computational survey also considers local search and systematic constructions for tables~\cite{vst}. The online claims in~\cite{cc} describe related constructions on 48 and 40 points. The extremal and classification results here refer only to their specified models.
+
+\paragraph{Relationship to the earlier claims.}
+The published description of \claim{149} already gives 1,494 for $(48,24,8)$. Its link at any point gives 747 for $(47,23,7)$. Our example has a link of size 740, which is also obtained by a simple modification of \claim{149} as shown in Appendix~\ref{sec:eight}. The comparison at $(40,20,7)$ uses a different target size from \claim{151}. The work of \claim{141} and \claim{151} motivated grouped constructions. 
+
+\paragraph{Revision history.}
+Astra~6 Pro found the earlier error in the graph index in~\eqref{eq:outside} and the false premise refuted by the line \texttt{79E} in Appendix~\ref{sec:eight}. ChatGPT~6 Pro suggested the first inequality of~\eqref{eq:local} and several regression tests. Codex derived the additional bounds and the signed-pair argument, clarified the symmetry reductions and strengthened the checks. The eleven block lists are unchanged. This combined version was prepared on 15 December 2026.
+
+\paragraph{Reproducing the calculations.}
+All eleven lists and the 84 words are in \src{anc/inputs.json}. The C++ sources are in \src{anc/cpp\_sources.py}. Use Python 3.9 or later and a C++17 compiler supporting 128-bit integers and bit counts. No external dataset, solver or network is needed.
+
+\begin{verbatim}
+python3 -E -B anc/verify.py --unpack calculations
+python3 -E -B anc/verify.py --quick
+python3 -E -B anc/verify.py
+\end{verbatim}
+\noindent The commands extract to a new directory, run short checks, or run all checks, respectively. See \src{anc/index.json} for hashes and the program guide, and \src{anc/verification.log} for a full run.
+
+\begingroup\small\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{gkp}
+D.~M.~Gordon, O.~Patashnik and G.~Kuperberg.
+\href{https://arxiv.org/abs/math/9502238}{New constructions for covering designs}.
+\href{https://doi.org/10.1002/jcd.3180030404}{\emph{Journal of Combinatorial Designs} \textbf{3} (1995), 269--284}.
+
+\bibitem{gs}
+D.~M.~Gordon and D.~R.~Stinson.
+\href{https://dmgordon.org/papers/hcd.pdf}{Coverings}.
+In C.~J.~Colbourn and J.~H.~Dinitz (eds.), \emph{Handbook of Combinatorial Designs}, 2nd ed., Chapman \& Hall/CRC, 2007, 365--372.
+
+\bibitem{witt}
+H.~Havlicek and H.~Lenz.
+\href{https://ems.press/journals/em/articles/585}{Another simple proof for the existence of the small Witt design}.
+\href{https://doi.org/10.1007/PL00000546}{\emph{Elemente der Mathematik} \textbf{56} (2001), 89--94}.
+
+\bibitem{vst}
+W.~van Staden.
+\href{https://www.preprints.org/manuscript/202610.2905}{Local Search and a Construction Scan for Covering-Design and Lottery-Covering Tables}.
+\href{https://doi.org/10.20944/preprints202610.2905.v1}{Preprints.org, version 1, 29 October 2026}.
+
+\bibitem{repo}
+\href{https://www.coveringrepository.com/}{Covering Repository}.
+Public tables and individual histories, consulted 14 December 2026.
+The older \href{https://dmgordon.org/ljcr/}{La Jolla Covering Repository} is archived.
+
+\bibitem{cc}
+\href{https://cairn-commons.com/problems/covering-designs}{Cairn Commons, Smaller covering designs}.
+See ben, \claim{141}, and gabrielmartinezwp, \claim{149} and \claim{151}.
+Consulted 14 December 2026. The recipes retain their \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} terms.
+
+\bibitem{sch}
+J.~Sch\"onheim.
+\href{https://msp.org/pjm/1964/14-4/pjm-v14-n4-p29-s.pdf}{On coverings}.
+\href{https://doi.org/10.2140/pjm.1964.14.1405}{\emph{Pacific Journal of Mathematics} \textbf{14} (1964), 1405--1411}.
+
+\end{thebibliography}\endgroup
+
+\appendix
+% eight
+\newpage
+\section{Eight-subsets of 48 points}\label{sec:eight}
+The bound $C(48,24,8)\le1\,494$ was already announced by gabrielmartinezwp in \claim{149} on 12 December 2026~\cite{cc}. The site reports a size limit for its automatic check. We reconstructed the earlier construction from its description and verified coverage separately. We give a different example and classify the minima in a restricted model. The earlier construction, identified within our classification below, is regular of point degree 747. Our degrees are 740, 747 and 754, each on 16 points, so these coverings cannot be isomorphic.
+
+\subsection{The construction}
+Use the three groups of Theorem~\ref{th:main} with $m=4$. Write nonzero normals with the hexadecimal digits \texttt{1} through \texttt{F}. For example \texttt{1AB} denotes the line $\{1,10,11\}$. In the 35 lines of normals omit the following 14 in type A, denoting their set by $O_*$.
+\begin{center}
+\ttfamily
+189\quad 1AB\quad 1EF\quad 246\quad 257\quad 2CE\quad 347\\
+39A\quad 4BF\quad 58D\quad 59C\quad 6AC\quad 6BD\quad 78F
+\end{center}
+Use all diagonals and all six orders of every remaining line, with all eight choices of right-hand sides. In B use only the five lines
+\[
+ \texttt{123}\quad\texttt{48C}\quad\texttt{5AF}\quad
+ \texttt{6BD}\quad\texttt{79E}.
+\]
+These partition the 15 nonzero vectors, a \emph{spread}. In C with group $i$ full and group $j$ half-full, take both halves for each normal in
+\[
+ \begin{cases}
+  \texttt{123456789ABCDF}&i<j,\\
+  \texttt{123CDEF}&i>j .
+ \end{cases}
+\]
+The three counts are $8(15+6\cdot21)=1\,128$, $3\cdot16\cdot5=240$ and $2\cdot3(14+7)=126$.
+
+\begin{proposition}\label{prop:eight}
+The 1,494 blocks above cover every eight-subset of the 48 points.
+\end{proposition}
+\begin{proof}
+Every displayed C list meets every line. Thus a target meeting at most two groups and having at most three points in the smaller part is covered. For a $(4,4,0)$ target choose a containing half in each occupied group. If their normals agree or span a retained line, use A. If the line is omitted, at least one of the normals is available in the corresponding C list. The routine \texttt{example} in \src{optimal48.py} checks both orders on the 14 listed lines.
+
+If all groups are occupied, the three spaces of allowable normals have dimensions summing to at least seven. It suffices to check subspaces of them whose dimensions sum to seven. The unordered dimension patterns are
+\[
+ (0,3,4),\quad (1,2,4),\quad (1,3,3),\quad (2,2,3).
+\]
+There are $1,15,35,15,1$ subspaces in dimensions $0$ through $4$. For each pattern, loop over the Cartesian product of the three subspace lists. A common nonzero vector or a retained line with one element assigned to each subspace gives A. The check in \src{optimal48.py} leaves exactly 15 triples of subspaces in the first pattern and 120 in the third, counting tied dimensions in their given positions. In every remaining triple two subspaces share a three-dimensional space. Every such space contains a line of the spread. Indeed each spread line meets it in at least one nonzero vector, and the five contributions must sum to seven, forcing one contribution of three. Hence B suffices.
+\end{proof}
+
+\subsection{The line model and the result}
+Keep the three labelled copies of $\F^4$ and the three affine profiles of Section~\ref{sec:construction}. In A, triples of distinct normals must be lines and must occur with all six orders and all eight half choices, or be absent altogether. The only other A triples allowed are diagonals, with arbitrary half choices. B must use the same line in the two partial groups, with any subset of the coset pairs. C can use arbitrary individual affine halves. Write $O$ for the omitted A lines and $\ell=35-|O|$.
+
+\begin{theorem}\label{th:even}
+The minimum in the line model is 1,494. After a common linear change of normal labels all minima have $O=O_*$ and every diagonal with all eight half choices. For each full group $i$, type B uses a spread $S_i$ with all coset pairs. In C both halves of a given normal occur together or are both absent. Write $P_{ij}$ for the omitted normals with $i$ full and $j$ partial. For each unordered pair the exact conditions are
+\begin{enumerate}
+\item $|P_{ij}|+|P_{ji}|=9$,
+\item no distinct $a\in P_{ij}, b\in P_{ji}$ span a line of $O_*$,
+\item every line contained in $P_{ij}$ belongs to $S_i$, and likewise with $i,j$ exchanged.
+\end{enumerate}
+Every choice satisfying these rules works.
+\end{theorem}
+
+\paragraph{Why the third rule matters.}
+For a target of type $(5,3,0)$ the three points in the second group fit in a quarter. Type B can therefore replace a missing half in C. For example, take the spread of Proposition~\ref{prop:eight} throughout and, for $i<j$, put
+\[
+ P_{ij}=\{7,9,14\},\qquad P_{ji}=\{6,7,9,11,13,14\}.
+\]
+The entire line \texttt{79E} is omitted in both orientations. The eight-set $\{1,2,3,5,9,17,23,28\}$ is covered exclusively by four B blocks. This example, identified in an AI-assisted review of an earlier draft, disproves the assumption that an omitted set must be line-free. We include it as a regression test. The next argument counts the cost of the available B blocks across the whole third group.
+
+\subsection{Restrictions on the omitted lines}
+\begin{lemma}\label{lem:obs}
+Consider triples of normal subspaces $U,V,W$ with dimensions summing to seven. Discard triples with a common nonzero vector or with two spaces sharing a line. Each remaining triple forbids omitting all lines admitting three distinct representatives $a\in U,b\in V,c\in W$ with $a+b+c=0$. In the line model the following statements hold.
+\begin{enumerate}
+\item $O$ avoids every forbidden collection. Among sets avoiding them there are $52\,080$ of size 13, 840 of size 14, and none larger. The latter 840 are precisely the images of $O_*$ under $\GL(4,2)$.
+\item At size 14 each nonzero normal is on at least two omitted lines, and the lines incident with any four normals number at least seven. At size 13 at most one normal has degree below two. There is then a permutation $\pi$ of all 15 normals such that $a\ne\pi(a)$ and their line is in $O$ for every $a$.
+\item Any seven lines of $O$ use at least nine nonzero normals.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose affine bases of cosets of the respective perpendicular spaces, of sizes $5-\dim U$, $5-\dim V$ and $5-\dim W$. Their union is an eight-set meeting every group. Neither a diagonal nor a B block is possible, proving the prohibition.
+
+For the finite checks in \src{optimal48.py}, generate subspaces by adjoining independent vectors, retaining each span once. The test gives 105 distinct forbidden four-sets and 2,520 forbidden five-sets of lines. Order the 35 lines lexicographically by increasing triples of labels. Build $O$ in increasing order. When adding the penultimate member of a forbidden collection, exclude its last member if the earlier members are all present. Prune only when selected and available lines together number less than 13. Count incidences at every node of size at least 13. Applying every ordered basis change to $O_*$ gives exactly the 840 size-14 outputs. Check the $\binom{15}{4}$ four-normal choices on $O_*$.
+
+For each size-13 output, join two copies of the normals by the allowed pairs in assertion 2. A matching search returns a permutation. The code checks bijectivity and all 15 images directly. Finally, among the $\binom{15}{8}$ sets of eight normals, any set containing at least seven lines contains exactly seven and these include a forbidden collection.
+\end{proof}
+
+\subsection{Counting at points and across a group}
+Choose one point $x_i$ uniformly and independently in each group $i$. Use the following variables.
+\begin{itemize}
+\item $\delta$ counts diagonal A blocks through all three points. Put $d=15-\delta$.
+\item $g_i$ counts B blocks full in $i$ through the three points. Put $r_i=g_i-5$ and $g=\min_i g_i$. At given points at most one B block per line is possible for each $i$.
+\item For $i\ne j$ put $y=x_j$. Let $P=P_{ij}(y)$ consist of normals for which the C half through $y$ with $i$ full and $j$ partial is missing. Write $p=|P|$ and, for the reverse orientation, $Q=P_{ji}(x_i)$ and $q=|Q|$. Put $c_{ij}=30-p-q$.
+\end{itemize}
+The total number of blocks is exactly
+\begin{equation}\label{eq:local48}
+ 48\ell+8\,\mathbb E\delta+16\sum_i\mathbb E g_i+
+ 2\sum_{i<j}\mathbb E c_{ij}.
+\end{equation}
+The three weights are the reciprocals of the probabilities that a diagonal or B block contains the three points, or a C block the two relevant points.
+
+Use a basis of a whole group $i$, a pair through $y$ with nonzero difference $u$ in group $j$, and the point $z=x_k$ in the remaining group. Only B full in $i$ can work. All 15 differences must be covered, three per quarter through $y$. Thus $g_i\ge5$. At equality the five quarter directions partition the nonzero differences. Their perpendicular spaces likewise form a spread since disjoint two-spaces in four dimensions are complementary.
+
+If a diagonal $a$ is absent at the three points, every omitted line $L$ through $a$ must be available as a B direction for \emph{each} full group. Prescribe normal spaces $\langle a\rangle,L,\F^4$ by bases through the three points. The only possible A choices would use the missing diagonal or $L$. The first group must be full in B, with direction determined by $L$. Permute the groups. In particular $\delta$ is at least the number of normals on the $|O|-g$ or more omitted lines absent from a smallest B list, when $|O|>g$.
+
+Two bases of size four force the \emph{opposite-set condition}: distinct $a\in P,b\in Q$ cannot span a line of $O$. Indeed, neither part fits in a quarter. For \emph{one} orientation, take a whole-group basis in $i$ and a triple through $y$ having line of normals $L\subseteq P$. Some B block full in $i$ must have this line through $y$, with no requirement on its quarter in the unused group $k$.
+
+\paragraph{Sections.}
+Hold $i,j,y$ fixed. The B blocks full in $i$ through $y$ are specified by a line $L$ and a coset of $L^\perp$ in group $k$. Call this list a section and its length $20+e_{ij}(y)$. It covers all $15\cdot16$ pairs $(u,z)$ with $u\ne0$, a column covering those with $u\in L^\perp$ and $z$ in the chosen coset. Each column covers 12 pairs, so $e=e_{ij}(y)\ge0$. Every line inside $P$ must occur among these columns. Counting each column at four values of $z$ gives
+\begin{equation}\label{eq:sections}
+ \mathbb E(r_i\mid x_j=y)=e_{ij}(y)/4,\qquad
+ 16\sum_i\mathbb E r_i=2\sum_{i\ne j}\mathbb E e_{ij}.
+\end{equation}
+\begin{lemma}\label{lem:gap}
+Every section of length at most 23 contains all four cosets of each line of a single spread. For the omitted set of size $p$ its excess satisfies the bounds in the last row.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$p$ & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+Minimum lines inside $P$ & 4 & 8 & 12 & 16 & 22 & 28 & 35\\
+Minimum inside $P$ outside a spread & 3 & 6 & 9 & 12 & 18 & 24 & 30\\
+Lower bound $b(p)$ for $e$ & 3 & 4 & 4 & 4 & 5 & 8 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p\le8$ take $b(p)=0$.
+\end{lemma}
+\begin{proof}
+At most $4\cdot23=92$ column incidences are distributed over 16 values of $z$, with at least five at each. At least four values therefore have exactly five. Call four such points anchors. An affine change carries the anchors to $0,1,2,3$ or $0,1,2,4$ according as they span a plane or a three-space. Apply the same linear change to $u$. This preserves the column problem since all two-dimensional directions are allowed.
+
+At every anchor the five lines form one of the 56 spreads, enumerated by choosing a line through the first unused normal recursively. This prescribes exactly which of the 35 columns through that anchor are selected and which are forbidden. Retain every quadruple of choices with consistent prescriptions. If the four spreads coincide, a counterexample must omit at least one as yet unprescribed coset of that spread. Test the exclusion of each such coset in turn. If they differ, test completion directly. A complete spread in the section would already determine the same five lines at all anchors.
+
+Delete covered rows and prescribed columns. With budget $b$ remaining, reject a node if the sum of the $b$ largest remaining column gains, ignoring overlaps, falls short of the number of uncovered rows. Otherwise choose a row with fewest available columns. Branch on its first selected column in a fixed order, excluding earlier alternatives. Every completion belongs to one branch. The results of \src{sections48.py} are
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Anchors & Consistent & Common spread & Searches & Completions\\
+\midrule
+$0,1,2,3$ & 4,480 & 56 & 4,736 & 0\\
+$0,1,2,4$ & 304 & 56 & 552 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two minima in the table of the lemma follow by iterating the subsets of 15 normals and the 56 spreads in \src{cost48.py}. Each line inside $P$ needs a column. If $e\le3$, every such line outside the complete spread costs an extra column. This proves all entries except the improvement from four to five at $p=13$.
+
+In that case let $a,b$ be the two excluded normals and $M$ their line. Each of the three normal three-spaces containing $M$ contains exactly two lines inside $P$, both through $a+b$. At least four columns with lines in each three-space are needed, by taking $u$ perpendicular to that space and varying $z$. With only 24 columns, 22 are already required on distinct lines inside $P$. Both extra columns must lie in all three spaces, hence use $M$. In each space the four cosets would have to partition the 16 points. Yet the three different lines used all pass through $a+b$. Two of their cosets must have the same parity on $a+b$ and hence intersect, since their defining linear equations agree on the common normal. This is impossible.
+\end{proof}
+
+\subsection{Excluding fewer than 14 omitted lines}
+For $|O|=13$, Lemma~\ref{lem:obs} gives $\pi(P)\cap Q=\varnothing$, so $c_{ij}\ge15$. If $g=5$, a spread cannot contain two lines through one normal, giving $\delta\ge14$. At $g=6$ we have $\delta\ge9$ by the seven-line bound. At $g=7$ we have $\delta\ge7$ since six lines require 18 distinct pairs. For $g\ge8$ even $\delta\ge0$ suffices. Substituting in~\eqref{eq:local48} gives at least 1,498 blocks in each case.
+
+For general $O$ put $h=|P\cap Q|$ and $w=15-p-q+h$. Among the three pairs on each omitted line, pairs avoiding the intersection can use at most $\binom{15-h}{2}-(p-h)(q-h)$ distinct pairs. A line through the intersection must use two points outside the union, with each such pair used at most once. Thus
+\[
+ 3|O|\le \binom{15-h}{2}-(p-h)(q-h)+2\binom w2.
+\]
+Loop over $0\le p,q\le15$ and $\max(0,p+q-15)\le h\le\min(p,q)$. For $|O|=12$ this gives
+\[
+ 3(p+q)-2\bigl(b(p)+b(q)\bigr)\le48,
+\]
+and for $|O|=11$ it gives $p+q\le21$ (\src{cost48.py}).
+
+For $|O|=12$, the union of at least $12-g$ omitted lines gives $\delta\ge9-2(g-5)$. Use the seven-line bound when $g=5$ and count pairs for smaller unions. As $3(g-5)\le\sum_i r_i$, at most a third of the B excess in~\eqref{eq:local48} is needed to compensate for $\delta$ falling below nine. By~\eqref{eq:sections}, the other two thirds, combined with C, give at least $2(30-16)=28$ per unordered pair. Thus the total is at least $48\cdot28+8\cdot9+3\cdot28=1\,500$.
+
+For $|O|=11$, $c_{ij}\ge9$. At $g=5$ we have $\delta\ge7$, giving $48\cdot29+56+54=1\,502$. For $g\ge6$ the bound is at least $48\cdot30+54$ before counting diagonals. At $g=6$ five remaining lines force positive $\delta$, so the inequality is strict. For $1\le|O|\le10$ even a single omitted line gives $c_{ij}\ge3$ by cycling its three points. When $\ell+g=30$ five remaining lines force $\delta\ge6$, and for $\ell+g\ge31$ we have $48\cdot31+18>1\,494$. With $O$ empty, A alone suffices for the lower bound.
+
+\subsection{The cost of compensation for fourteen omitted lines}
+By Lemma~\ref{lem:obs} normalize $O$ to $O_*$. For each $i$ we have
+\[
+ d\le3r_i.
+\]
+At $g_i=5$ this is the spread property and the minimum degree two. At $g_i=6$, four absent diagonals would force at least seven B lines. At $g_i=7,8,9$ the remaining $7,6,5$ lines force $\delta\ge9,7,6$, respectively. For larger $g_i$ the bound is automatic.
+
+For a fixed $P$ let $Q_{\max}(P)$ contain every normal not joined to an element of $P$ by an omitted line with distinct endpoints. This is the largest possible opposite set under the opposite-set condition alone. Direct enumeration gives
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+$p$&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\midrule
+Max.\ $|Q_{\max}|$&15&11&7&6&4&3&3&2&1&1&1&1&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $f(P)=0$ for $p\le8$ and $f(P)=(p+|Q_{\max}(P)|-9)_+$ otherwise. The table implies
+\begin{equation}\label{eq:opp}
+ p+q\le 9+f(P)+f(Q).
+\end{equation}
+Indeed, if both sizes are at most eight, apply the table to the larger one. If one size is at least nine the opposite size is at most one.
+
+\begin{lemma}\label{lem:pay}
+With $D(y)=\mathbb E(d\mid x_j=y)$ and the section at $i,j,y$, we have
+\[
+ e\ge f(P)+\tfrac23 D(y).
+\]
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:sections}, $D(y)\le3e/4$. Thus $e\ge2f(P)$ suffices. For the other cases we must account for the cosets forced by missing diagonals.
+
+Call $(a,\epsilon)$ a flag if a diagonal $a$ is missing for some $x_i$ and some $z$ with $a\cdot z=\epsilon$, at the fixed point $y$. For that $x_i$ it is missing throughout this half of the $z$ group. Each flag therefore forces both cosets with that parity on every $L\in O_*$ through $a$. With $s$ flags we have $D(y)\le s/2$, by averaging each indicator over $z$.
+
+In addition to the one column per line inside $P$, four flags force at least nine more columns and seven flags force at least sixteen more. Here is the full finite check. Choose four or seven labels from the 15 normals, each at most twice. For each $L\in O_*$ let $k_L$ be zero with no flags on it, two with one, three with at least two distinct flagged labels, and four if any label occurs twice, taking the last rule first. These are lower bounds because two different normals impose independent parities. Sum $(k_L-1)_+$ over the 14 lines. The minima over the $2\,835$ and $71\,955$ multisets are nine and sixteen. For $p=11$ there are just three sets with nonempty $Q_{\max}$, each containing 13 lines. For each of these, subtract one from $k_L$ only for lines in $P$. The sum of the positive parts gives a minimum of twelve at four flags. These calculations and the opposite-set table are in \src{cost48.py}.
+
+For $e<2f(P)$ the only possible cases by Lemma~\ref{lem:gap} are as follows.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$p$ & $f(P)$ & $e$ & Bound on $s$\\
+\midrule
+11 with $Q_{\max}\ne\varnothing$ & 3 & 4 or 5 & 3 or 6, respectively\\
+12 & 3 & 4 or 5 & 3 or 6, respectively\\
+13 & 4 & 5 to 7 & 3\\
+14 & 5 & 8 or 9 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first row at $e=4$ disallows four flags since $13+12>24$. At $e=5$ it disallows seven since $13+16>25$. In the second row use $16+9>24$ and $16+16>25$. The last two rows follow from $22+9>27$ and $28+9>29$. In every row $s\le3(e-f(P))$, proving the lemma.
+\end{proof}
+
+\paragraph{Independent check of Lemma~\ref{lem:gap}.}
+A column covers $(u,z)$ precisely when its plane contains $\{z,z+u\}$. In \src{pairs48.cpp} we cover the 120 unordered pairs directly by four-sets summing to zero. Translate one point of degree five to zero. Each of 56 choices of planes there leaves 90 pairs uncovered. Of the 105 planes avoiding zero, the 15 remaining spread cosets partition those pairs, six each. All others cover five each.
+
+Forbid one of the 15 and search with budget 18. With $n$ pairs and $k$ choices left, at least $n-5k$ choices must cover six new pairs. Uncovered pairs on a forbidden coset need separate planes of gain at most five, so there can be at most $6k-n$ such pairs on it. Use both bounds and branch on an uncovered pair. All $56\cdot15=840$ searches fail.
+
+\newpage
+\begin{proof}[Conclusion of Theorem~\ref{th:even}]
+Using~\eqref{eq:sections}, the total~\eqref{eq:local48} at $\ell=21$ becomes
+\[
+ 1\,548-8\,\mathbb E d-2\sum_{i\ne j}\mathbb E\bigl(|P_{ij}(x_j)|-e_{ij}(x_j)\bigr).
+\]
+By Lemma~\ref{lem:pay} and~\eqref{eq:opp}, the sum is at most $27-4\,\mathbb E d$. The resulting bound is $1\,494$.
+
+Suppose equality holds. In every opposite pair at least one orientation has $f=0$ at every point. Indeed, if one set ever has size at least nine, all sets opposite it have size at most one. For an orientation with $f=0$ the stronger bound $e\ge4D(y)/3$ would give strictness on average if $\mathbb E d>0$. Hence every diagonal is present. For $p\ge9$ the bound $b(p)$ strictly exceeds $f(P)$. Equality therefore needs $p\le8$ and $e=0$ in every section, with $p+q=9$ at every pair of points.
+
+By Lemma~\ref{lem:gap}, each section is a complete spread. For a fixed full group $i$, the B lines visible at $y,z$ are that same spread for every $z$. Reversing the roles of the partial groups makes it independent of $y$ as well. This gives one spread $S_i$ with all coset choices. Also $p+q=9$ for all independent $x_i,y$ makes $p$ constant in $y$. Sum $p$ over the two halves of any particular normal. All other normals contribute equally to both sums. Thus either both halves of this normal are omitted or neither is. The necessary conditions are exactly those in the theorem.
+
+Conversely, the three-group argument of Proposition~\ref{prop:eight} works with any spread for each full group. When the smaller of two parts has size at most three, it has a line of allowable normals. If C cannot cover it, the entire line is omitted in that orientation, so the corresponding spread provides a B block. The $(4,4,0)$ case follows from the opposite-set condition. The three layers again contribute 1,128, 240 and 126.
+\end{proof}
+
+\paragraph{Consequences for links.}
+Put $p_{ij}=|P_{ij}|$. Each point in group $i$ has degree
+\[
+  564+120+\sum_{j\ne i}\bigl(2(15-p_{ij})+15-p_{ji}\bigr)
+   =756-\sum_{j\ne i}p_{ij}.
+\]
+The A contribution is half its size. B contributes 80 blocks full in $i$ and 20 for each other full group. In C use $p_{ij}+p_{ji}=9$. Each $p_{ij}$ is at most eight, so 740 is the smallest possible one-point link among these minimum parents. Proposition~\ref{prop:eight} attains it. This result imposes no lower bound on arbitrary $(47,23,7)$ coverings.
+
+\paragraph{Locating the earlier example.}
+The reconstruction of \claim{149} is itself a member of this family after relabelling. In the earlier point coordinates used in \src{prior/c149.py}, send the basis $1,2,4,8$ in the three groups to the hexadecimal strings \texttt{234C}, \texttt{A59B} and \texttt{86D7}, respectively. Extend by XOR. The transformed A layer equals the 1,128 blocks of Proposition~\ref{prop:eight}. The common B spread is
+\[
+ \texttt{145}\quad\texttt{29B}\quad\texttt{3DE}\quad\texttt{6AC}\quad\texttt{78F}.
+\]
+For the directed pairs $12,23,31$ the C omissions are respectively \texttt{3}, \texttt{D}, \texttt{E}. For $21,32,13$ they are \texttt{12568BCF}, \texttt{12479ACF}, \texttt{456789AB}. The program \src{prior/membership.py} compares all 1,494 transformed blocks with this description. The cyclic orientation makes every degree 747, whereas Proposition~\ref{prop:eight} has three distinct degrees. Reversing the two omission lists on just one edge preserves the rules, since all three spreads agree. Exchanging the lists for $12,21$ gives a 740-block link at label~1. We also verified this modified parent and its link exhaustively.
+
+\newpage
+\subsection{Counting the line-model minima}
+\begin{corollary}\label{cor:48iso}
+With fixed groups and coordinates, Theorem~\ref{th:even} gives $73\,015\,407\,360$ labelled minima. These form $622\,166$ classes under arbitrary permutations of the 48 points.
+\end{corollary}
+\begin{proof}
+A pair in distinct groups occurs in $282+45+21=348$ blocks. Within a group a pair occurs in at least $252+88+28=368$. Indeed, there are seven possible A normals for the pair, each in at least nine normal triples since the maximum degree in $O_*$ is three. Each contributes four blocks. In B there are 80 blocks full in this group and four from each other full group. In C both orientations full in this group contribute at least 14 each. Thus the group partition is recoverable. A exposes all the affine halves in each group, so an isomorphism acts affinely after permuting groups. For instance, each output coordinate has as its zero set an input affine half, hence is an affine function.
+
+Normalize both omission sets to $O_*$. Write $R,S,T$ for the three induced linear maps on normals. The images of all diagonals imply that the kernel of $R+S+T$ and the subspace where $Ra=Sa=Ta$ together cover $\F^4$. One subspace must be the whole space, since two proper subspaces cannot cover it. If $R+S+T=0$, a retained triple $(a,b,a+b)$ would imply $Sa=Rb$ for a zero-sum image or $Ra=Sb$ for a diagonal image. For fixed $a$ this allows at most two values of $b$, whereas at least eight occur. Hence $R=S=T$. All translations within the groups act trivially on these choices.
+
+The remaining action is the order-24 stabilizer of $O_*$ in $\GL(4,2)$, together with the six permutations of the groups. There are 56 spreads. For an ordered pair of spreads $s,t$ list the allowed pairs of opposite omission sets by the three rules of Theorem~\ref{th:even}. Over all spreads there are 30 distinct pairs. For $s,t$ fixed the number lies between 6 and 12. The spread in Proposition~\ref{prop:eight} paired with itself allows ten.
+
+For a stabilizer element $h$ restrict to spreads fixed by $h$, and let $M_{st}$ count allowed pairs fixed by $h$. Fixing the groups, the number of fixed assignments is $I=\sum_{s,t,u}M_{st}M_{tu}M_{us}$. A group transposition fixes none, since opposite omission sizes sum to nine and cannot coincide. For a three-cycle, choose $s$ fixed by $h^3$ and an allowed pair at $(s,hs)$ also fixed by $h^3$. All remaining choices are then determined. Write $J$ for this count. Enumerating all ordered bases that preserve $O_*$ gives the following table.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$I$&86,923,104&761,952&373,248&0&0&0\\
+$J$&456&96&72&432&72&0\\
+Frequency&1&3&1&8&8&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplying the first entry by 840 gives the labelled count. The orbit count is
+\[
+ \frac{\sum_h(I+2J)}{144}
+ =\frac{89\,582\,208+9\,696}{144}=622\,166.
+\]
+The program \src{minima48.py} also enumerates the 1,499 orbits of spread triples directly. For one representative of each it counts allowed assignments under the stabilizer of that triple, obtaining the same total.
+\end{proof}
+
+% five
+\newpage
+\section{A separate covering on five groups of eight}\label{sec:five}
+Here we use the affine halves in five copies of $\F^3$. The model is motivated by the grouped construction in \claim{151} for a different strength~\cite{cc}. A word has five symbols. The symbol \texttt{X} means empty, \texttt{0} means full, and $1,\ldots,7$ specify the normal of a half. Each word includes every independent choice of its halves. The global label of $x$ in group $g$, starting with $g=0$, is $8g+1+x$.
+
+\begin{theorem}\label{th:five}
+There is a $(40,20,7)$ covering with 618 blocks. Among coverings formed from complete words as above, the lexicographically least vector of word counts, in order of decreasing number of occupied groups, is $(7,40,37)$.
+\end{theorem}
+
+Each word has as many full as empty groups, so only three shapes are possible. They generate 32, 8 and 2 blocks for five, four and three occupied groups, respectively. Lexicographic minimization first minimizes the number of five-group words, then the four-group count, then the three-group count. Appendix~\ref{sec:total} separately minimizes the total number of blocks and classifies equality.
+
+\subsection{The certificate}
+\noindent The following 84 words give $7\cdot32+40\cdot8+37\cdot2=618$ blocks.
+\begin{center}
+\begin{minipage}{0.85\linewidth}
+\small
+\begin{verbatim}
+11111 22222 33333 44444 55555 66666 77777
+
+X0125 X1034 X2307 X4560 X3206 X6740 X7650 X5470
+0X236 1X307 2X014 4X670 3X105 6X450 7X540 5X760
+02X14 13X05 20X36 46X50 30X27 64X70 75X60 57X40
+031X5 120X4 210X7 475X0 302X6 657X0 746X0 564X0
+0213X 0475X 0657X 0746X 0564X 1302X 2031X 3120X
+
+XX100 XX200 XX020 XX003 X1X00 X0X10 X0X01 2XX00
+0XX20 0XX01 X30X0 X03X0 X00X1 3X0X0 0X3X0 0X0X2
+10XX0 01XX0 00XX3 X100X X040X X070X X004X X003X
+X007X 2X00X 3X00X 0X20X 0X03X 10X0X 20X0X 02X0X
+00X1X 100XX 300XX 030XX 001XX
+\end{verbatim}
+\end{minipage}
+\end{center}
+To verify existence directly, expand the words and form for each point the bit vector of blocks containing it. For each of the $18\,643\,560$ seven-sets the bitwise AND of its seven vectors is nonzero. The independent enumeration of targets within blocks gives the same answer. The remaining proof concerns the word counts only.
+
+\subsection{Why the first two counts are necessary}
+The profile $(3,1,1,1,1)$ needs each of the seven possible normals in each column of the five-group words. At equality each column lists each normal once. For two columns, the permutation $\sigma$ between them must satisfy $\sigma(L_d)\cap L_e\ne\varnothing$ for all $d,e$ by the profile $(2,2,1,1,1)$. As in Section~\ref{sec:unique}, $\sigma$ is linear. Independent changes of coordinates therefore make the seven words diagonal.
+
+Fix one omitted group. Call the four-group words on the remaining support a \emph{face}, suppressing the empty column. Each of the four positions must be full somewhere in this face, by taking a nonplanar four-set there plus three singletons. Suppose there are at most seven words. Some column $i$ is full only once. Write $p$ for the normal in another column $j$ in this word. For every $c\ne0$, choose a pair difference $d$ with $c\cdot d=p\cdot d=1$. Take a triple of normal $c$ in $i$, a pair of difference $d$ in $j$, and two singletons. Neither the diagonals nor the unique word full in $i$ suffice. A remaining word must have normal $c$ in $i$. All seven are needed, a contradiction. Thus each face has at least eight words.
+
+\subsection{Enumerating the faces of size eight}
+The following reductions generate every face, up to permutations of the columns and simultaneous invertible linear maps on the normals.
+
+\noindent\textbf{A column full once.} Put that column first. Its full word has remaining normals $(p_1,p_2,p_3)$. Index the other words by their first entry $c$. For $c=p_j$ the corresponding word must be full at the position of $p_j$, since no nonzero normal vanishes on the whole half $p_j\cdot d=1$. In particular the $p_j$ are distinct. If $c\ne p_j$ and that position is not full, its normal has to annihilate both vectors $d$ satisfying $c\cdot d=p_j\cdot d=1$. It is therefore $c+p_j$. Test the two normal forms $(1,2,3)$ and $(1,2,4)$, with $3^4$ allocations of the remaining full positions each.
+
+\noindent\textbf{Every column full twice.} For $i\ne j$ let $p,q$ be the two entries at $j$ of the words full at $i$. They must be distinct, since equality would require seven other words. Every $c\ne0,p+q$ admits $c\cdot d=p\cdot d=q\cdot d=1$. Applying the preceding target argument forces each such $c$ once at $i$ in the six remaining words. Thus the missing normal $m_i=p+q$ is independent of $j$.
+
+In column $j$ the six normals form three pairs with sums $m_i$ for $i\ne j$. Their total is $m_j$, so $\sum m_i=0$. Up to equivalence the missing tuples are
+\[
+ (1,1,1,1),\qquad (1,1,2,2),\qquad(1,2,4,7).
+\]
+For each column list the partitions of its six normals into pairs with the required sums. The two words full in a given column have four possible relative orientations of the other three pairs, after fixing one pair's order.
+
+For every candidate test all positive four-part profiles of total seven. A singleton permits any nonempty choice. A pair of difference $d$ permits a full group or a normal in $L_d$. A triple permits a full group or its unique plane normal. For four points it suffices to test a nonplanar four-set, which requires a full group. This leaves 1,012 target types after removing those covered by the diagonals. The two cases give 242 distinct candidates after filtering and before orbit expansion. Expanding yields $53\,760$ faces in 28 orbits.
+
+\subsection{The last count}
+Index the five faces by their omitted groups. Each triple of groups is the intersection of two face supports. Only those two faces, the seven diagonals and three-group words on exactly that triple can cover a target with that support. Project a face onto a triple by dropping the extra column.
+
+Apply the same target rules as above. The additional profile $(5,1,1)$ follows from $(4,2,1)$ since any nonplanar four-set requires a full group. There are 1,008 types left after the diagonals. Record the types missed by each projected face in a binary mask. The $4\cdot53\,760$ projections yield $32\,802$ distinct masks, with 47 orbits under the group $S_3$ of permutations of three columns and simultaneous linear relabelling.
+
+For two masks the required targets form their intersection. A word on this support has a choice of seven normals in one of three positions. Thus 21 words are available. Define the cost of the pair as the fewest such words covering the intersection. For each of the 47 representative masks compare all $32\,802$ possible partners. The following table gives the distribution.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cost & $\le2$ & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Pairs & 0 & 94 & 143,788 & 1,262,263 & 129,926 & 5,623\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each cost $r$ in increasing order, list all $r$-subsets of the 21 words. For each target store the bit vector of choices covering it. Intersect these vectors over the required targets. The first nonempty intersection gives the cost. Testing two words also rules out cheaper costs because extra words can always be added.
+
+\subsection{Closing the finite search}
+For five selected faces, put a graph on their indices, joining a pair if its cost is three. Sum the ten costs, one per three-group support. This is a lower bound even if further words are needed for targets meeting fewer groups. A total at most 36 requires at least four edges, since every nonedge costs at least four.
+
+If the graph is connected, it contains one of the three trees on five vertices. If disconnected, it either has a four-vertex component with an isolated vertex or consists of a triangle and an edge. A connected component of order four has a spanning path or star. This gives six searches after permuting the five group names.
+
+Once a tree has named the positions, permuting them inside a single face could move its edges. Reduce only the first face by the common linear group. Its 332 orbits have sizes 168, 84 and 42 with frequencies 310, 18 and 4. Visit vertices in tree order. For a vertex with a parent, try every face having cost three to its parent. At the start of another component try all faces. Check every exposed edge cost, forbid cost three across components and require the closing triangle edge in the last case. For the unexposed pairs use the lower bound three, raised to four for future pairs crossing components. Discard partial assignments whose lower bound exceeds 36.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Required subgraph & One & Two & Three & Four & Five\\
+\midrule
+Path on five vertices & 332 & 450 & 1,862 & 6,208 & 0\\
+Tree of degrees $3,2,1,1,1$ & 332 & 450 & 1,950 & 8,822 & 0\\
+Star on five vertices & 332 & 450 & 1,950 & 8,822 & 0\\
+Path on four and isolate & 332 & 450 & 1,648 & 332 & 0\\
+Star on four and isolate & 332 & 450 & 1,710 & 348 & 0\\
+Triangle and edge & 332 & 450 & 96 & 31,398 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns count partial assignments after the indicated number of vertices. The intermediate counts depend on the chosen vertex order and pruning. The empty last column excludes all totals of at most 36. The certificate on page~\pageref{sec:five} uses exactly 37 three-group words and covers every target, proving Theorem~\ref{th:five}.
+
+\medskip\noindent\textbf{Implementation.} In \src{optimal40.py} a projected mask is indexed by a representative and a group element carrying it to that mask. For masks $gR,hS$ the search in \src{costs.cpp} looks up the cost of $(R,g^{-1}hS)$. This retains the relative map. Identical masks are interchangeable for one cost, but every edge incident to a vertex must use the same underlying face. Costs are checked in both orders.
+
+% nine
+\newpage
+\section{Uniqueness for nine-subsets and a general criterion}\label{sec:nine}
+We return to the strength $2m+1$ and the three fixed affine spaces of Theorem~\ref{th:main}. Fix one of the three possible full groups in B. Call that orientation \emph{aligned} if one invertible linear map $R$ carries the line of normals of the first partial group to the line of the second, for every B block in this orientation. We impose no conditions on the other orientations.
+
+\begin{theorem}\label{th:nine}
+For $m\ge3$, any minimum in the affine model with one aligned orientation is obtained from Theorem~\ref{th:main} by linear changes within the groups. There are exactly $|\GL(m,2)|^2$ such labelled coverings, allowing the alignment map to vary.
+
+For $m=4$, every minimum is of this form without assuming alignment. Thus the $3\,660$-block minima for nine-subsets on 48 points are unique up to relabelling, with $20\,160^2=406\,425\,600$ labelled examples in the fixed affine model.
+\end{theorem}
+The first assertion has a proof by hand. The second uses a finite lemma. For $m=3$ Theorem~\ref{th:unique} already gives the unconditional conclusion in the affine model. At strength eight the problem on 48 points is different, as seen in Appendix~\ref{sec:eight}.
+
+\subsection{How a nonlinear image forces a pairing of quarters}
+As in Section~\ref{sec:unique}, equality gives a Latin square of normal triples. Indeed any two halves in distinct groups occur in two A blocks whose last halves partition the third group. They are complementary, so all three half choices can be flipped independently. A quarter in B, with one full group specified, occurs with four quarters partitioning the last group. This holds in both directions. All C blocks are forced.
+
+Fix a normal in the first group and let $\sigma$ be the resulting permutation between the other two sets of $q-1$ normals. If a line $L$ has image $\{a,b,c\}$ with $a+b+c\ne0$, call this a defect and write
+\[
+  L\longmapsto M=\{a+b,b+c,c+a\}.
+\]
+\begin{lemma}\label{lem:forced4}
+A defect forces all 16 B blocks with group one full and quarter normals $L,M$ in the other two groups. Over all choices of the fixed normal, the defects, including those of inverse permutations with the arrows reversed, form a partial bijection of lines.
+\end{lemma}
+\begin{proof}
+Choose $m$ points spanning a half with the fixed normal, $m-1$ spanning a quarter with line $L$, and an arbitrary pair in the last group with difference $d$ satisfying
+\[
+ a\cdot d=b\cdot d=c\cdot d=1 .
+\]
+This excludes A. Only B with the first group full and the prescribed quarter in the second group is possible. In the corresponding partition of the last group, every pair differing by such a $d$ must lie in one part. The three normals are independent, so the solutions are an affine hyperplane of $M^\perp$ avoiding zero. They span $M^\perp$. Each part is closed under these translations and consequently is a coset of $M^\perp$. Vary the prescribed quarter to obtain all 16 blocks. The partition property in both directions prevents a line being assigned two different partners. Exchanging the last two groups proves the assertion for inverses.
+\end{proof}
+
+\newpage
+\subsection{The form of a permutation with aligned defects}
+Extend permutations to fix zero. Precisely the invertible linear maps have no defects. For $0\ne u\in W\le V$, put
+\[
+ \rho_{u,W}(x)=\begin{cases} x& x\in W,\\ x+u&x\notin W.\end{cases}
+\]
+For $W=\langle u\rangle$ this is $\tau_u$ on nonzero vectors.
+
+\begin{lemma}\label{lem:rho}
+If every defect of a nonlinear permutation sends $L$ to $L$, the permutation is $\rho_{u,W}$ with $1\le\dim W\le m-2$.
+\end{lemma}
+\begin{proof}
+For a defective line $L$ the three images lie in a coset of $L$ disjoint from $L$. They span a three-space $S$ containing $L$. We first show that $\sigma(S)=S$. If a point outside $L$ in $S$ had image outside $S$, join it to any other point of $S\setminus L$. Their sum lies in $L$, so has image in $S$. The joining line cannot be defective, since then all three images would differ by vectors of $S$. Hence the second point also maps outside $S$. This holds for all four points outside $L$ in $S$, so all their joining lines are good. The three pairwise sums of any three of them give the three points of $L$. Their images would sum to zero, a contradiction.
+
+On $S$ index the seven lines by nonzero linear forms $d$, taking the kernel of each. The sums of the three images on these lines are given by the linear map
+\[
+       d\longmapsto \sum_{x\in S}d(x)\sigma(x),
+\]
+since the sum of all images in $S$ is zero. Its kernel indexes the good lines, omitting the zero form. Each point $x\ne0$ lies on a good line through $x$ and $\sigma(x)$, since a defective line misses its image. If $\sigma(x)=x$, any line through $x$ works. Hence there are at least three good lines. The map is nonzero, so there are exactly three, and all defective lines have the same nonzero sum $u$.
+
+For every defective line $K$ in $S$, the sum $u$ is the missing fourth point of its image coset. Thus $u$ lies outside all four defective lines. The other three lines pass through $u$. For $x\ne0,u$, the two defective lines through $x$ have just $u$ and $x+u$ outside their union in $S\setminus\{0\}$. Their images omit $u$, forcing $\sigma(x)=x+u$. Bijectivity gives $\sigma(u)=u$.
+
+Consequently $h(x)=\sigma(x)+x$ is constant on each defective line and additive on each good line. Fix a defective line with value $u$, and two distinct points $x,y$ on it. If $h(z)=v\notin\{0,u\}$, the lines joining $z$ to $x$ and $x+y$ are good, so $h(z+x)=h(z+x+y)=u+v$. Yet $z+x$ and $y$ have distinct values, requiring $h(z+x+y)=v$. This contradiction leaves only $0,u$ as values. The fixed points form a subspace $W$, since no defective line contains one. It contains $u$ and is disjoint from the chosen line away from zero.
+\end{proof}
+
+\subsection{Why an axis cannot be entirely linear}
+If every row $A_r$ were linear, consider rows indexed by $r,s,r+s$ for distinct nonzero $r,s$. The linear map $A_r+A_s$ is invertible by disjointness. If $A_r+A_s+A_{r+s}$ were nonzero, at least $q/2$ inputs would give a column defect on this line. By Lemma~\ref{lem:forced4} all the distinct pair sums $(A_r+A_s)x$ for these inputs must belong to one line, impossible since $q/2>3$. Thus all columns are linear. Applying the same argument to the inverse rows makes the third axis linear as well.
+
+\newpage
+For distinct nonzero $r,s$ we now have $A_{r+s}=A_r+A_s$ and $A_{r+s}^{-1}=A_r^{-1}+A_s^{-1}$. Multiplying gives $(A_r+A_s)(A_r^{-1}+A_s^{-1})=I$. As in Section~\ref{sec:unique}, every ratio $A_r A_s^{-1}$ then satisfies $X^2+X+I=0$. For $m=3$ this is impossible by the cycle lengths. For $m\ge4$ take independent $e,r,s,t$ and put $U=A_rA_e^{-1}$, $V'=A_sA_e^{-1}$, $W'=A_tA_e^{-1}$. Every nonempty sum of these three matrices satisfies the same equation. Expanding it for $U+V'$ gives $UV'+V'U=I$, and similarly $UW'+W'U=I$. Adding contradicts $U(V'+W')+(V'+W')U=I$.
+
+\subsection{From one alignment to the whole covering}
+\begin{proof}[Proof of Theorem~\ref{th:nine}, first assertion]
+Take the aligned orientation as the first axis and change the output coordinates so that every row defect sends $L$ to itself. For each line $L$ the Latin property gives
+\begin{equation}\label{eq:zerosum4}
+ \sum_\sigma\sum_{x\in L}\sigma(x)=0
+\end{equation}
+over the rows $\sigma$, since every nonzero vector occurs three times. Only rows defective at $L$ contribute.
+
+By Lemma~\ref{lem:rho} each nonlinear row is $\rho_{u,W}$. The spaces $W$ of different nonlinear rows intersect only at zero, since two rows cannot agree at a nonzero input. There is at least one nonlinear row by the preceding argument. Put $s=\sum u$ over these rows. The function
+\[
+ g(x)=\sum_{(u,W)}\bigl(\rho_{u,W}(x)+x\bigr)
+\]
+is linear. Indeed, the sum of all rows is zero pointwise and the other rows are linear. For $x\ne0$, its value is $s$ outside all the spaces and $s+u$ inside a particular $W$.
+
+If $\dim W\ge2$, linearity forces its constant value $s+u$ off zero to be zero. Thus $u=s$, and there is at most one such space. On every other coset of this $W$ the function is constant. A one-dimensional space with nonzero generator $x$ on that coset would give the value $s+x$ there, different from every other value on the coset. Thus $W$ would give the only nonlinear row, contrary to~\eqref{eq:zerosum4}.
+
+All $W$ are therefore one-dimensional. Summing $g$ on a line shows that $s$ is the sum of the selected generators on the line. It lies in every line, so $s=0$. On each line either all three generators occur or none do. One nonlinear row therefore forces all $q-1$ maps $\tau_u$.
+
+We have $T(a,b)=\tau_{f(a)}(b)$ for a permutation $f$. Its columns are $\tau_b f$. If $f$ sends a line to an independent triple $\{x,y,z\}$, the columns $b=x$ and $b=y$ send the line to defective triples with respective directions $\langle y,z\rangle$ and $\langle x,z\rangle$. These differ, violating Lemma~\ref{lem:forced4}. Thus $f$ is linear.
+
+Returning to the original coordinates and using the symmetry of the normal triples gives $T(a,b)=\tau_{Pa}(Qb)$ for invertible $P,Q$. Every line occurs in a defect, since one can choose a translation index outside it. Thus all B blocks are forced. The two axes recover the induced line maps of $P,Q$, which determine both maps by intersections. Conversely every pair is realized by linear changes within the groups. These changes act by inverse transpose on normals. This gives $|\GL(m,2)|^2$ choices. For any one prescribed alignment on the first axis the map $Q$ is fixed, leaving $|\GL(m,2)|$ choices.
+\end{proof}
+
+\newpage
+\subsection{A finite lemma on fifteen letters}
+\begin{lemma}\label{lem:latin4}
+For $m=4$, among disjoint slices satisfying Lemma~\ref{lem:forced4} and~\eqref{eq:zerosum4}, each nonlinear slice is $R\rho_{u,W}$ for some $R\in\GL(4,2)$ and $\dim W=1$ or $2$.
+\end{lemma}
+\begin{proof}[Finite verification]
+In hexadecimal, normalize a defect by linear changes of input and output to
+$\sigma(1,2,3,4)=(1,2,4,8)$ pointwise. Choose a basis of the defective line, an input whose image lies outside the span of its three images, then complete the input basis. Now $\texttt{123}\mapsto\texttt{356}$. Of $11!=39\,916\,800$ permutations, $71\,744$ pass the forward test and $1\,936$ pass both. Using all such bases to renormalize gives these orbits in \src{latin48.cpp}. Strings give images in increasing order.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Representative & Normalized members & Defects & Partners & Families\\
+\midrule
+\texttt{124865379ABCEDF}&496&31&0&1\\
+\texttt{124865379ABFEDC}&528&22&0&1\\
+\texttt{124865379ACFEDB}&112&28&7&8\\
+\texttt{124865379DBFEAC}&576&24&2&3\\
+\texttt{12486537EDBF9AC}&136&34&8&9\\
+\texttt{12489AB3567CDEF}&24&12&33&50\\
+\texttt{12489AB3657FEDC}&24&18&0&1\\
+\texttt{12489AC3567BDEF}&32&16&---&---\\
+\texttt{1248EDB3567CA9F}&8&28&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only rows defective on \texttt{123} enter the family search. Good rows contribute zero to its XOR sum. For each of the first seven representatives, partners must share the output line \texttt{356}, disagree everywhere and preserve the joint partial bijection. Choose independent images $a,b,c$ of $1,2,3$ with pairwise sums \texttt{356}. The least input $x$ with image $d$ outside their span satisfies $4\le x\le8$, since only four unused nonzero images lie inside. Complete $1,2,x$ by 8 if $x<8$, otherwise by 4. With output basis $a,b,c,d$, undo the normalization of all $1\,936$ permutations and test minimality of $x$. This gives $1\,672\,704$ candidates. Eight partners of row six require $x=8$, including \texttt{CF96A3548BD2E71}.
+
+Enumerate every pairwise compatible subfamily of partners, adjoining the representative itself. The 73 families include the singletons. None sums to zero on $\texttt{123}$. Thus~\eqref{eq:zerosum4} excludes the first seven rows. The last two are $R\rho_{u,W}$ with $u=\texttt{B}$, $W$ spanned by $\{\texttt{B},4\}$ or $\{\texttt{B}\}$, and $R$ taking the standard basis to \texttt{6584} or \texttt{65F4}, respectively. The form is preserved by linear changes on either side.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:nine}, second assertion]
+By Lemma~\ref{lem:latin4} every nonlinear row is $R\rho_{u,W}$. Its defects are exactly on lines avoiding $W$ away from zero, mapping $L$ to $R(L)$. Indeed a line has zero, one or three nonzero elements in $W$. Translation applies to three, two or none of its points, respectively.
+
+Any two nonlinear rows have the same $R$. For $x$ outside $W\cup W'$, the seven lines through $x$ correspond to nonzero points of the three-dimensional quotient by $\langle x\rangle$. The images of $W,W'$ there have dimension at most two and forbid at most five points, since two planes intersect nontrivially. Choose two allowed lines. The maps agree setwise on each by Lemma~\ref{lem:forced4}, hence at their intersection $x$. At least nine such $x$ exist, enough to span $\F^4$.
+
+Removing the common $R$ makes every defect send $L$ to itself. This is the only use of alignment in the first proof. The count follows from $|\GL(4,2)|=15\cdot14\cdot12\cdot8$.
+\end{proof}
+
+\newpage
+\paragraph{Cross-check of Lemma~\ref{lem:latin4}.}
+The second program \src{axis48.py} fixes $\sigma(8)=8$ in place of $\sigma(4)=8$. It builds permutations one image at a time, checking every newly completed line in both directions. A conflict cannot be removed by completing the permutation. For a representative and any of the $20\,160$ input changes, the four prescribed images determine at most one linear output change. This gives the same nine orbit sizes. For each of the first seven representatives, start again with just its line constraints and the required defect, excluding agreement at every point. The resulting partner and family counts agree entry by entry with the table.
+
+\subsection{How much of one orientation is needed?}
+The criterion in Theorem~\ref{th:nine} can be weakened. A single row of A can already determine the entire structure up to linear relabelling.
+
+\begin{corollary}\label{cor:pencil}
+Let $m\ge3$ and take a minimum in the affine model. In one orientation of B fix an invertible linear map $R$ and a nonzero vector $u$. For every input line $L$ avoiding $u$, suppose \emph{every} B block with input line $L$ has output line $R(L)$. Then the covering is equivalent to Theorem~\ref{th:main} by linear changes within the groups.
+
+In particular it suffices that, for a single normal in the full group's position, the A triples give the permutation $x\mapsto R\tau_u(x)$ between the other two sets of normals.
+\end{corollary}
+\begin{proof}
+Normalize $R$ to the identity and write $a=u$. For a line avoiding $a$, the partition property forces all 16 coset pairs in the matching. They exhaust the partners of each output quarter there as well. Thus row defects on lines avoiding $a$ send these lines to themselves. A defect on a line containing $a$ must send it to a line also containing $a$.
+
+Suppose a row $\sigma$ has a defect $L\mapsto M\ne L$. Write $L=\{a,x,x+a\}$ and $b=\sigma(a)$, $c=\sigma^{-1}(a)$. Since $\sigma(L)$ avoids $M$, $c$ lies outside $L$. The line on $a,c$ has to be good since its image contains $a$. Hence $\sigma(c+a)=a+b$. Of the three pairwise sums in $\sigma(L)$ one is $a$, and neither pair involving $b$ can give it. Put $s=\sigma(x)$. We obtain $\sigma(x+a)=s+a$.
+
+Set $z=x+c$. The lines on $x,c$ and on $x+a,c$ both avoid $a$ and are defective. For instance, $\sigma(x)+\sigma(c)=\sigma(x+a)\ne\sigma(z)$, and the other case interchanges $x,x+a$. Their directions are unchanged. In particular
+\[
+ s+a\in\{x,c,z\},\qquad s\in\{x+a,c,z+a\}.
+\]
+Thus $s=x+a$ or $s=z+a$.
+
+In the second case the two image triples are in the cosets through $a$ of those two lines. Removing the two known images from each coset gives
+\[
+ \sigma(z)\in\{x+a,c+a\},\qquad
+ \sigma(z+a)\in\{x,c+a\}.
+\]
+By injectivity either $\sigma(z)=x+a$ or $\sigma(z+a)=x$. In the first event the line on $x+a,c+a$ contains the image of its third point $z$, so it is good. This gives $\sigma(c+a)=\sigma(x+a)+\sigma(z)=c+a$. In the second event the line on $x,c+a$ gives the same conclusion. Thus $b=c$ and $M$ contains $a$ and $b+s=x+a$, contradicting $M\ne L$.
+
+It follows that any such row swaps $x$ and $x+a$. The joint partial bijection forces the same $M$ for every row defective at $L$. Two such rows would agree at $x$, while exactly one is impossible by~\eqref{eq:zerosum4}. Hence every defect is aligned. The proof of Theorem~\ref{th:nine} now applies. Finally, one row $\tau_u$ forces all the required matchings on lines avoiding $u$ by Lemma~\ref{lem:forced4}.
+\end{proof}
+
+% weighted40
+\newpage
+\markboth{Covering designs from binary affine spaces}{\small\itshape Covering designs from binary affine spaces \hfill Five groups of eight\qquad}
+\section{Minimum size and classification on five groups of eight}\label{sec:total}
+Appendix~\ref{sec:five} covers every seven-subset of 40 points with 618 twenty-sets. There the three word counts are minimized in sequence. Here we minimize the total number of blocks, allowing trades between all three types of complete words. Finite enumeration gives $50\,490$ isomorphism classes at equality. All have word counts $(7,40,37)$ and fall into three families.
+
+\subsection{What can be changed?}\label{sec:d1}
+Use five groups with eight points each, identified separately with $\F^3$. A word puts a full group (\texttt{0}), an empty group (\texttt{X}) or a half with nonzero normal $a$ (\texttt{1} through \texttt{7}) in each position. The half consists of the points $x$ with $a\cdot x=b$. A word must include all independent choices of the bits $b$, and each resulting block must have size 20. The support comprises the nonempty positions. For instance \texttt{X0125} omits the first group, takes all of the second, and chooses a half in each of the last three. The $2^3$ combinations give eight tests.
+
+A word with support size five has five halves. At support size four it has one full group and three halves. At size three it has two full groups and one half. They contribute 32, 8 and 2 distinct blocks respectively. We count in units of two blocks and call the last kind a \emph{tail}. A \emph{face} is the set of four-group words on one support, indexed by its omitted position. Let $r$ count the five-group words, $f_i$ the words of face $i$, and $h_{ij}$ the tails on the support omitting $i,j$. The cost is
+\[
+                       16r+4\sum_i f_i+\sum_{i<j}h_{ij}.
+\]
+
+\begin{theorem}\label{th:weighted}
+In the complete-word model the least cost is 309, or 618 blocks. Every minimum has exactly seven five-group words. Independent linear changes of coordinates put these in the form $(a,a,a,a,a)$ for $1\le a\le7$.
+\end{theorem}
+Appendix~\ref{sec:five} gives $7\cdot32+40\cdot8+37\cdot2=618$ blocks. Call the seven constant five-group words the \emph{diagonals}. Sections~\ref{sec:d2}--\ref{sec:d6} handle coverings containing them. Sections~\ref{sec:d7}--\ref{sec:d12} exclude a minimum without them and treat equality. Sections~\ref{sec:d13}--\ref{sec:d15} classify the minima. The argument gives no unrestricted minimum for $C(40,20,7)$.
+
+\paragraph{How to read the cost.}
+A five-group word costs as much as four four-group words or sixteen tails. A smaller five-group count therefore need not minimize the total. The proof below allows these substitutions and must also exclude a tie with a different mix of words.
+
+\newpage
+\subsection{Reductions}\label{sec:d2}
+A pair of difference $d$ fits in a half exactly when the normal is in the Fano line $L_d=\{a\ne0:a\cdot d=0\}$. A triple determines a unique plane normal. Four points can be chosen to require a full group. Every two Fano lines meet. A set of nonzero labels meets all lines precisely when it contains a line. The last equivalence also follows by checking the 128 subsets.
+
+\paragraph{The diagonals at seven and eight.}
+By the targets of type $(3,1,1,1,1)$, each column of the $r$ words contains all seven normals. When $r=7$, every pair of columns gives a permutation carrying lines to lines, by $(2,2,1,1,1)$. Indeed a noncollinear triple misses a line. Such a permutation is linear after fixing zero since it preserves the third point $u+v$ of each line.
+
+For $r=8$ let $a$ be the repeated label in the first column. In another column read the entries $g(x)$ at the six unique first-column labels. The four lines avoiding $a$ must have images that are lines, by the same target test. These equations make $g$ the restriction of a linear map. To see this, complete $a$ to a basis $a,u,v$ and use the four sums
+\[
+ g(u+\epsilon a)+g(v+\eta a)=g(u+v+(\epsilon+\eta)a),
+ \qquad \epsilon,\eta\in\F.
+\]
+The three differences on the pairs with step $a$ coincide and give the image of $a$. The six entries use at least five labels, so the extension has full rank.
+
+Normalize every column to agree on these six rows. Any linear change of normals is realized by the inverse transpose on points. Among the two other rows every column contains $a$. If no row is constant $a$, two columns have last pairs $(a,b)$ and $(c,a)$ with $b,c\ne a$. Choose two distinct lines through $a$, the first avoiding $b$ and the second avoiding $c$. They miss every row as a paired test, a contradiction.
+
+\paragraph{Essential words.}
+Through Section~\ref{sec:d6} assume the seven diagonals are present. Among minimum-cost coverings retaining them minimize $r$, then $\sum f_i$. A four-group word unnecessary for its four-group targets could be replaced by at most four tails, one per three-subset of its support. Each tail can enlarge the projection by keeping one half and making the other two groups full. This also covers any smaller support previously served by the word.
+
+Similarly every extra five-group word must be necessary on \emph{each} four-group support. If it is needed on only $b\le4$ of them, enlarge its projections there to four-group words by making one group full. For three-group supports contained in none of those faces use one tail each. The cost is at most $4b+\binom{5-b}{2}\le16$. The diagonals already suffice for all five-group targets, since a triple has a normal and any two lines meet. The replacement again covers smaller supports.
+
+Write $r=7+s$. On face $i$ we must therefore have an inclusion-minimal list of $q_i=f_i+s$ words extending the diagonals for all positive four-part profiles of total seven. Its $s$ projections with four halves will be called weak words and its $f_i$ words with one full group strong words. This terminology is local to the list. The four positions must each be full somewhere. Replacing weak words by strong enlargements and using Appendix~\ref{sec:five} gives $q_i\ge8$.
+
+\newpage
+\subsection{Enumerating short lists}\label{sec:d3}
+The following are orbit counts of inclusion-minimal lists. Relabel the four positions freely and apply one common change in $\GL(3,2)$ to the labels. A dash means that fewer than four strong words would remain.
+\begin{center}
+\begin{tabular}{crrrrrrr}
+\toprule
+$q$ & $s=0$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+8 & 28 & 22 & 10 & 3 & 2 & --- & ---\\
+9 & 1 & 0 & 0 & 0 & 0 & 0 & ---\\
+10 & 9,389 & 9,626 & 3,493 & 535 & 31 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code \src{faces.cpp} treats strong lists of sizes nine and ten. As in Appendix~\ref{sec:five} the targets left by the diagonals are four full-group requirements, $12\cdot28$ triple--pair tests and $4\cdot168$ tests of three independent pair differences, for a total of 1,012. In each branch check coverage, test every single deletion and identify orbits. The size-eight strong lists come from Appendix~\ref{sec:five}.
+
+\paragraph{Some column full once.}
+Take that column first, with full word $(0,p_1,p_2,p_3)$. Every nonzero first entry $c$ is necessary. For each other position $j$, the differences with $p_j\cdot d=c\cdot d=1$ exclude both the full word and the diagonals. There are one or two excess entries beyond the seven. Try every multiset of these and every $p$, up to symmetry.
+
+If $c$ occurs once, the corresponding word must be full at some other position and have label $c+p_j$ at each remaining position, by the same difference test. For a repeated $c$ there are $3\cdot7^2=147$ possible rows. When two labels are doubled first try every pair at one of them meeting the triple--pair tests at that label. For a tripled label first try each possible least row there. In all cases two rows of one label remain. Choose one on the first uncovered target and intersect the available row sets over the targets still missing. A completion with a redundant row is unnecessary. The two sizes give 1 and 7,258 orbits in this branch.
+
+\paragraph{Every column full at least twice.}
+The full counts in decreasing order are $(3,2,2,2)$, $(4,2,2,2)$ or $(3,3,2,2)$. Group the rows by full position. Generate the first column up to linear change, row order within these groups and permutations of the other groups having equal counts. Generate the other columns by filling nonzero slots. Order rows full in the first column by the second entry.
+
+If a column full twice misses label $c$, the two full rows must have entries summing to $c$ in each other column. Indeed these two entries and $c$ must contain a line. Thus at most one label may be missing. Filter on the two-column tests above and on every triple test when all three relevant columns are assigned. This gives no additional orbit for nine rows and $983+1\,148$ for ten.
+
+\newpage
+\paragraph{Weak words.}
+Proceed by increasing $q$ and then by increasing $s$ within a given size. More precisely, start from any inclusion-minimal list of length $p\le q$ with fewer weak words. Replace the full symbol in one strong word by any nonzero label. Adjoin $q-p$ words with the correct numbers of each type to reach $s$ weak words. Check coverage and minimality as before. At most two additions are possible. Index rows by the targets they cover, choosing one addition on an uncovered target and the other, if needed, on all remaining targets.
+
+To verify completeness, take the desired list and promote a weak word by filling one position. Pass to any minimal subcover. The weak word had a private target. After promotion it alone still covers that target, so the promoted word survives every deletion. The subcover has fewer weak words and length at least eight. Reversing the promotion and restoring at most $q-8\le2$ deleted words recovers the original list. This proves the recursion implemented in \src{weighted40.py}.
+
+\subsection{Pair costs and a bound against a long list}\label{sec:d4}
+Each pair of omitted positions corresponds to one three-group support. Project both faces onto that support. Its \emph{price} is the fewest tails needed there after these projections and the five-group words. We always have $h_{ij}$ at least the price. Test the 1,008 types left by the diagonals as in Appendix~\ref{sec:five}. For each of the 21 possible tails record the types it covers. The profiles are $(4,2,1),(3,3,1),(3,2,2)$ in all orders. The full-group requirement at four points also handles $(5,1,1)$ by extending a singleton to a pair.
+
+\begin{lemma}\label{lem:large}
+Let the first projected list be the projection of an eight-word strong face. A second list of eleven strong words extending the diagonals for its four-group targets cannot yield price zero. Among the 47 projection classes in Appendix~\ref{sec:five}, use the following three, numbered from zero in program order.
+\begin{center}
+\upshape\begin{tabular}{cl}
+\toprule
+Class & Projected words\\
+\midrule
+33 & \texttt{012 047 103 230 321 456 674 765}\\
+39 & \texttt{012 103 230 321 456 547 674 765}\\
+46 & \texttt{012 021 103 230 456 547 674 765}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these classes a second list of twelve strong words cannot give price zero either. With eleven strong words, classes 39 and 46 require at least two tails. For class 33, price one requires at most two words full at the discarded position.
+\end{lemma}
+
+\begin{proof}[Finite verification]
+The program \src{sections40.cpp} works in the three common positions. Call the given eight projections, with any one allowed tail if applicable, the fixed list. For the other face let $n$ be 11 or 12 and $c_i$ the number of its words full at common position $i$. Each $c_i\ge1$ and $\sum c_i\le n-1$, since at least one word must be full at the discarded position. We retain only necessary conditions on the new face. The fixed projections enter only through the three-group targets missed after the diagonals. Thus one representative per missing-target class suffices.
+\newpage
+For one $i$, try the $\dbinom{49}{c_i}$ choices of the other two labels of its full words. Distinct choices suffice in this relaxation. A duplicate projection can be changed to any unused one while preserving coverage on the three positions. Require all $(4,2,1)$ targets with the four-set in $i$, using also the fixed list.
+
+Next prescribe a triple of normal $x$ in $i$. There are 63 tests on the other positions, seven triple choices on either side and $7^2$ pairs of differences. Use the fixed list, the diagonal $x$ and the selected full words. Add fourteen tests, one pair difference in either position with a singleton in the other, and a singleton in the discarded position. The latter tests belong to the new face, so use only its words and the diagonal.
+
+Each remaining test needs a row with label $x$ in position $i$. Permit one of the other positions to be full, which can only help. Check the 14 such rows and all pairs of them. Charge zero for no misses, one or two for the first successful size and three if neither size works. The sum over $x$ must be at most $n-c_i$. This gives a filter for a proposed $c_i$.
+
+With $n=12$ try counts up to three in each position and put four as a lower bound if none passes. With $n=11$ try up to four and put five if needed. The sums of the resulting lower bounds are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Fixed class & 33 & 39 & 46\\
+\midrule
+$n=12$, no tail & 12 & 12 & 12\\
+$n=11$, minimum over one tail & 9 & 11 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row excludes price zero for twelve words. The second row proves the claims for 33 and 39 and leaves just one discarded full occurrence for 46 if price one is possible.
+
+With $n=11$ and no tail, only 12 of the 47 classes have lower bounds summing to at most ten. Loop over all count triples allowed by these bounds and this sum. No count above five needs testing. Choose the two positions with the fewest passing lists for those counts, resolving ties by index. For each pair of lists, repeat the triple test at both positions, including all rows in the two lists. Now allow every remaining row to be full at the third position. Charge up to four by trying sets of at most three of the seven possible labels in the other partial position. For each tested position the sum cannot exceed the number of unassigned rows. None of the 291 list pairs passes both tests.
+
+For class 46 with eleven words and one tail, 13 of the 21 possible tails survive the first filter. The three lower bounds sum to ten, so all are exact. In order of increasing full count, breaking ties by position, choose lists for the first two positions. Apply the same two-list test. Of $12\,472$ pairs, 100 pass. Try every passing list of the prescribed size for the third position, including size five when needed. For each of the $22\,460$ resulting triples of lists, repeat the test at all three positions. Only one unassigned row remains, full at the discarded position. For ordered positions $i,j,k$, allow that row to be full at $k,k,j$ in the respective tests at $i,j,k$. Even with these enlargements no triple passes. This proves the remaining claim.
+\end{proof}
+
+\paragraph{Projection comparison.}
+In the checks below a missing-target mask is a set of type indices. For partner matching, store for each target the bit vector of masks that cover it. After adding proposed tails to the first mask, intersect the vectors for its remaining misses. A surviving bit identifies a partner. This is equivalent to asking if the intersection of two missing-target sets is contained in the union of the proposed tail coverages.
+
+\newpage
+\subsection{Seven five-group words}\label{sec:d5}
+Here $s=0$. The ordinary faces have eight words. Up to the symmetries of Section~\ref{sec:d3}, the only minimal nine-word list is
+\begin{center}
+\ttfamily 0123 1032 2304 2306 3210 4560 5470 6740 7650.
+\end{center}
+Replace \texttt{2304} and \texttt{2306} by \texttt{2301}. This is a valid eight-word face. The four projected losses need at most $1,1,1,0$ tails respectively, as checked by the masks. One can also check coverage on supports of size at most three directly. In the first three projections the two old rows agree in two positions, at least one a half. A tail with that half covers both projections. In the fourth projection nothing was lost. This saves at least one unit, ruling out size nine.
+
+A minimal ten-word face opposite any ordinary one has price at least two. To verify this compare each of the four projections for each of the 9,389 representatives with all 32,802 ordinary masks, testing single tails and pairs. The counts by number of projections admitting some partner of price two are
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Number of such projections & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Orbits & 9,118 & 259 & 11 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+No projection in the 9,389 classes has price two against any image of class 46. For the sole class with three possible prices of two a representative is
+\begin{center}
+\ttfamily 0124 1034 1110 2306 2307 3210 4560 5470 6740 7650.
+\end{center}
+The projection deleting the last column cannot attain two. Two copies of that projection cannot give price zero together. Fix one copy and test all $6\cdot168$ images of the other for a remaining missed target. These checks are in \src{weighted40.py}.
+
+\paragraph{At least two longer faces.}
+Put $d_i=f_i-8\in\{0,2,3,\ldots\}$. In $4\sum d_i+\sum h_{ij}$ charge three per ordinary pair, by Appendix~\ref{sec:five}, and $(4-d_j)_+$ for an ordinary face against a longer one $j$, by the last calculation and Lemma~\ref{lem:large}. Charge zero between longer faces. Among the 21 sorted vectors with at least two positive entries and $\sum d_i\le9$ the only one with bound at most 37 is $(0,0,0,2,2)$, with bound 37. Larger sums already suffice. Equality would require both ten-word faces to have price two at three projections, and their remaining projections to have price zero together. This was just excluded.
+
+\paragraph{One longer face.}
+Let $u$ be the sum of the six prices among the four ordinary faces. For $u\le21$ at least three prices are three. Their graph contains a spanning path, a spanning star or a triangle with an isolated vertex. Search these three patterns as in Appendix~\ref{sec:five} and inspect the projections towards the fifth face. The visits in \src{costs.cpp} may repeat a solution. We find $u\ge19$.
+\begin{center}
+\small\begin{tabular}{rrrr}
+\toprule
+$u$ & Visits & Minimum in class 46 & Minimum in classes 39 or 46\\
+\midrule
+19 & 72 & 4 & 4\\
+20 & 608 & 2 & 3\\
+21 & 33,558 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\noindent For a fifth face of size ten add eight for the excess length and at least nine for its four prices. At $u=19,20$ raise this last bound to twelve and ten respectively using class 46. At size eleven add twelve for length and at least four for prices, plus one per projection in classes 39 or 46. At size twelve add sixteen for length and at least one per such projection. Size thirteen or more already adds twenty. In every case the total exceeds 37. Thus only five ordinary faces can minimize cost after the reductions of Section~\ref{sec:d2}. For these faces the bound 37 follows from Appendix~\ref{sec:five}.
+
+\subsection{Additional five-group words}\label{sec:d6}
+Put $d_i=q_i-8\ge0$. Since $f_i=q_i-s$, the total cost is
+\[
+ 272-4s+4\sum_i d_i+\sum_{i<j}h_{ij}.
+\]
+Suppose $1\le s\le4$. Size nine is excluded. On the three common positions the projected weak rows must agree as multisets, with repetitions. Take the least image under the six position permutations and 168 linear changes. Choose one minimizing image for one projection and keep all ties for its partner. Any two normalizations differ by a map fixing this multiset. Applying that map to both sides preserves price and carries the second image to a retained tie.
+
+\begin{center}
+\begin{tabular}{crrrccc}
+\toprule
+$s$& \multicolumn{3}{c}{Distinct normalized multisets} & \multicolumn{3}{c}{Price at least}\\
+ & $q=8$ & $q=10$ & Shared & $8,8$ & $8,10$ & $10,10$\\
+\midrule
+1 & 2 & 4 & 2 & 5 & 3 & 1\\
+2 & 2 & 90 & 2 & 6 & 4 & 2\\
+3 & 2 & 314 & 0 & 6 & --- & 2\\
+4 & 2 & 74 & 0 & 6 & --- & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each claimed lower bound $b$, test every selection of $b-1$ tails by the mask comparison. For the small lists one can intersect bit vectors of tail selections instead. Fewer tails cannot help. A dash means no common multiset. The checks are in \src{weighted40.py}.
+
+For $(8,11)$ the price is at least one, rising to two for $s\ge3$. At $(8,12)$ with $s\ge3$ it is at least one. Promote each weak word on both sides to be full at the discarded position. The projection is unchanged. At size eight no rows can merge, since seven rows cannot cover. The resulting list is minimal. For $s\ge3$ its projection lies in class 33, 39 or 46 by direct comparison.
+
+On the longer side, remove duplicates after promotion. Every lost row was full at the discarded position. Replace each by a fresh strong word full there, choosing from $7^3$ possibilities. This restores both the length and the full count there, at least $s+1$. The extra projections can only decrease the least price. The lower bound from Lemma~\ref{lem:large} therefore applies to the original pair.
+
+\newpage
+\paragraph{Why the tied images matter.}
+Drop the last position of the minimal face
+\[
+ \texttt{0123\quad 0476\quad 0567\quad 0654\quad 1032\quad 2301\quad 3210\quad 6745}
+\]
+to obtain $P$. Form $Q$ by interchanging the first two positions of $P$ and applying the linear label permutation $(2\ 3)(6\ 7)$. Both have the same weak row \texttt{674}. The price of $(P,P)$ is seven, but $(P,Q)$ costs only five. The unique least choice is
+$\texttt{004\quad020\quad030\quad200\quad300}$. The script \src{regression40.py} tests both alignments.
+
+\paragraph{Closing the count.}
+Use zero for unlisted lower bounds. Enumerate sorted $d_i$ with $4\sum d_i<37+4s$, skipping the impossible pairs. For $s=1,2,3,4$ the least values of $4\sum d_i$ plus the price bounds are $45,48,54,54$, respectively. These exceed the required $41,45,49,53$. At or above the cutoff the inequality is also strict, since $37+4s$ is odd.
+
+At $s=5$ the table requires every $q_i\ge11$, giving $f_i\ge6$ and cost at least $16\cdot12+20\cdot6=312$.
+
+\subsection{Thirteen or more five-group words}\label{sec:d7}
+With at least fifteen five-group words the bound already follows from $f_i\ge4$. For $r=13,14$ we claim
+\[
+                     f_i+f_j+h_{ij}\ge11
+\]
+for each pair of faces. This argument uses only the seven-label requirement in every column and does not assume the presence of the diagonals.
+
+Suppose the left side is at most ten. In the common support $A,B,C$ let $z_A,z_B,z_C$ be the counts of four-group words full at the respective positions. Each is at least two. At least two further words are full in the discarded positions. Put $t_A,t_B,t_C$ for the tail counts with the half in the indicated position. Thus
+\[
+                  6\le \sum z,\qquad \sum z+\sum t\le8 .
+\]
+When $t_C=0$, a nonplanar four-set in $A$ and a pair in $B$ require at least three normals in $B$ from words full in $A$, since two labels miss some Fano line. The reverse test applies as well. Hence
+\[
+                       z_A+t_B\ge3,\qquad z_B+t_A\ge3 .
+\]
+Use all permutations of the condition. If $\sum t=0$ this forces $\sum z\ge9$. With one tail, put its half in $A$. Then $z_A=3$ and $z_B=z_C=2$. With two tails all $z$ equal two and the two half positions must differ, say $A,B$.
+
+In both remaining cases $t_C=0$ and $z_A+t_B=z_B+t_A=3$. For the $(3,3,1)$ targets with triples in $A,B$, choose four normals in each group avoiding the at most three available when the other is full. All 16 pairs must be met. Of the $r$ five-group words at least three use a normal outside the selected four in $A$. Among the four-group words only $f_i+f_j-z_A-z_B\le4$ remain available, and no tail can help. There are at most $14-3+4=15$ usable words, a contradiction.
+
+Summing over ten pairs gives at least 110 in addition to $16r$. Thus $r\ge13$ always costs more than 309. Together with Sections~\ref{sec:d2}--\ref{sec:d6} this proves the minimum among coverings containing the diagonals. In fact the smallest $r$ among such minima is seven. To prove the full theorem we must still exclude a minimum without the diagonals and rule out ties with larger $r$.
+
+\newpage
+\subsection{Pairs of faces without the diagonals}\label{sec:d8}\label{sec:free}
+Take $9\le r\le12$. Call the list of $r$ five-group words the \emph{header} $H$. Assume there is no seven-row subset that becomes the diagonals under independent changes of coordinates. With this header fixed choose a least-cost covering and, among ties, minimize $\sum f_i$. As in Section~\ref{sec:d2} each four-group word must be indispensable for a target on its own four positions. No such restriction is placed on $H$.
+
+Write $F,G$ for two faces of sizes $f\le g$. Their common positions are $A,B,C$. Each has its own fourth position, discarded when projecting onto $A,B,C$. Write $F_A,F_B,F_C,F_D$ for the numbers of rows full at those positions in $F$, and similarly for $G$ with its own discarded position. All counts are positive by $(4,1,1,1)$. Write $t_A,t_B,t_C$ for the tail counts by half position on this support, and $h=\sum t$.
+
+If $F_A=1$, every label $x$ occurs at least twice in column $A$ of $H$ and $F$ together. It occurs in $H$. If it occurred just once, only that row and the row full at $A$ could meet a triple of normal $x$ at $A$. At another position their two labels miss some line, contradicting $(3,2,1,1)$. The same applies to the discarded position. Thus $r+f\ge15$ whenever $f\le7$, since some full count must be one.
+
+Each face is in four pairs, so the cost equals $16r+\sum(f+g+h)$ over the ten pairs. In order of $r=9,10,11,12$ put
+\[
+                            M_r=17,\ 15,\ 14,\ 12.
+\]
+We test $f+g+h<M_r$. Only a few possible exceptions at $r=11$ will remain. Sections~\ref{sec:free}--\ref{sec:boundary} correspond to \src{complete40.cpp}.
+
+\paragraph{A necessary test for the second face.}
+Use the method of Lemma~\ref{lem:large} with the projected header in place of the diagonals. At one common position $i$ suppose $G$ has $c$ full rows. For $c=1,2,3$ try all $\binom{49}{c}$ sets of pairs on the two other positions. A repeated pair can be replaced by an unused one, since a discarded position occurs only as a singleton in this test. Require all $(4,2,1)$ tests with a nonplanar four-set at $i$, using $H,F$, the selected rows of $G$ and the tails.
+
+For each triple normal $x$ at $i$ use the same rows for the 63 tests of types $(3,3,1)$ and $(3,2,2)$. Also use the 14 tests of type $(3,2,1,1)$ with a singleton in the discarded position of $G$. For the latter only $H$ and the selected rows of $G$ can help among the given rows. For the misses charge zero, one, two or at least three remaining rows of $G$ with entry $x$, exactly as in Lemma~\ref{lem:large}. The sum must be at most $g-c$.
+
+Take the least passing $c$ as a lower bound, or four if none passes. Their sum is at most $g-1$ since $G$ also needs a row full at the discarded position. When counts are prescribed we test them directly up to three and omit the test at larger counts.
+
+\paragraph{Reducing the number of trials.}
+A shortcut in \src{Support} applies when $g-c<7$. At least $k=7-(g-c)$ labels $x$ must have zero charge. Even before choosing the $c$ pairs, a zero requires at most $c$ missing triple choices at either of the other two positions. If $P$ labels are eligible this way we need $P\ge k$. Some zero must lie among the first $P-k+1$ eligible labels. Try the selections making each such label a zero and check the full sum.
+
+\newpage
+\subsection{Fifteen or sixteen rows with the header}\label{sec:d9}
+If $r+f\le16$, then $f\le7$. Thus $r+f=15$ or $16$, and some position is full once. Put that column first, as the anchor. Sort the other three full counts and try all such positive counts. Order the rows of $F$ by full position. For the anchor minimize the seven multiplicities $(n_1,\ldots,n_7)$ lexicographically under $\GL(3,2)$, then write the labels in sorted order. At $r=9$ this gives \texttt{123456677} and \texttt{123456777}. Fill the nonzero slots of $F$ in all ways, sorted within each full-position class. Apply the repetition test of Section~\ref{sec:free}. Take a least image under linear maps preserving the header multiplicities and exchanges of classes of equal size among the last three positions, sorting within classes again.
+
+On each further column generate every header sequence using all seven labels. Send the first three successively independent labels to $1,2,4$ by a linear map. For each pair of header columns and every line in one, the corresponding labels in the other must meet every line, by $(2,2,1,1,1)$. Fill the free slots of $F$ with labels $1$ to $7$. Test $(3,2,1,1)$ in both orders on each pair of columns. At $x$ in one, the other labels where the first entry is $0$ or $x$ must meet every line, with $0$ meeting all lines. A test can be made once those entries are filled. In reverse, each label still failing must occupy a free slot. For each triple of columns test all $7^3$ pair differences for $(2,2,2,1)$.
+
+For the second column only take a least image under row permutations preserving the anchor and the row classes, renormalizing after each permutation. Each reduction preserves coverage and acts on the entire array. Allow equal rows in partial headers. Future columns can distinguish them and follow the same action. Finally require a private four-position test for each row of $F$.
+
+\paragraph{A fifth column at nine.}
+At $r=9$ try all normalized fifth header columns passing the two-column line tests with each of the four. Flag each seven-row subset using every anchor label once for which the new column agrees with a linear bijection on those rows. This takes at most four subsets and 168 maps per column. Only a \emph{common} flag across all four non-anchor columns gives the forbidden diagonals. Separate choices of seven rows do not suffice. Keep the four-column array only if some fifth column avoids this.
+
+\paragraph{Projecting.}
+Discard each of the four positions in turn. Identify identical projections after permuting the three positions, independently changing coordinates and separately reordering the two row classes $H,F$. Take a least sorted first header column over all choices, try all tied row orders, normalize the remaining columns in both orders and sort the projected rows of $F$. These operations preserve the partner tests.
+
+For every projection try $f\le g<M_r-f$ and exactly $M_r-1-f-g$ tails among the 21 possible ones. This includes smaller tail sets by padding. No trial passes the necessary test of Section~\ref{sec:free}. Here \emph{faces} counts arrays before testing private rows. The header test is skipped when $r>9$.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & $f$ & Faces & Essential & After header test & Projections & Partner tests\\
+\midrule
+9 & 6 & 25 & 25 & 0 & 0 & 0\\
+9 & 7 & 111,747 & 94,877 & 960 & 749 & 173,768\\
+10 & 5 & 8 & 8 & 8 & 8 & 60,376\\
+10 & 6 & 53,587 & 48,670 & 48,670 & 5,914 & 1,372,048\\
+11 & 4 & 2 & 2 & 2 & 2 & 55,792\\
+11 & 5 & 15,247 & 14,885 & 14,885 & 1,318 & 2,058,716\\
+12 & 4 & 1,859 & 1,859 & 1,859 & 94 & 146,828\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The seven cases give $8\,085$ projections and $3\,867\,528$ partner tests in total. For a check on the common-subset condition, use the anchor \texttt{123456677}. The columns \texttt{123451667} and \texttt{123456167} pass the pair test. Their only linear seven-row agreements with the anchor use $\{1,2,3,4,5,7,9\}$ and $\{1,2,3,4,5,6,9\}$, respectively. Their intersection has six rows. Excluding this pair on the basis of two separate flags would be unsound.
+
+\subsection{At least seventeen rows with the header}\label{sec:d10}
+We now have $r+g\ge r+f\ge17$. We can often exclude a pair using only the two full-count vectors and the tail counts. Suppose $t_C=0$. Let $a$ be the number of distinct labels at $A$ in rows full at $B$, including tails. Define $b$ by exchanging $A,B$. The nonplanar four-set test in one position with a pair in the other gives
+\[
+  3\le a\le\min(7,F_B+G_B+t_A),\qquad
+  3\le b\le\min(7,F_A+G_A+t_B).
+\]
+In the $(3,3,1)$ tests, the $(7-a)(7-b)$ pairs of triple normals avoiding those labels need distinct rows among the
+\[
+                     L=r+f+g-F_A-F_B-G_A-G_B
+\]
+rows partial at both positions. Any tail would have to be full at both, which $t_C=0$ forbids.
+
+Some of the $L$ rows lie outside this rectangle. At least $a$ do, since $H$ uses all labels at $A$. If $F_A=1$, the $a$ labels occur at least twice each in $H,F$, of which at most $F_B$ occurrences are full at $B$. Thus at least $2a-F_B$ rows are outside. Similarly use $2a-G_B$ when $G_A=1$.
+
+If both full counts at $A$ equal one, a label with just one occurrence among the $L$ rows must occur in $H$, and also at least once on a row full at $B$ in \emph{each} of $F,G$. Each such label uses at least one repetition among the $F_B+G_B+t_A$ entries yielding $a$ distinct labels. This gives another lower bound of $2a-(F_B+G_B+t_A-a)$. Let $X$ be the largest applicable bound for $A$ and $Y$ the corresponding bound for $B$. Require
+\[
+                         (7-a)(7-b)+\max(X,Y)\le L .
+\]
+Repeat this test for each choice of the position with zero tail count. We allow separate choices of $a,b$ for each test.
+
+\paragraph{Finite loop.}
+Try all $f\ge\max(4,17-r)$, $g\ge f$ and $h\ge0$ with $f+g+h<M_r$. Use every ordered positive decomposition of $f,g$ into four counts and every nonnegative decomposition of $h$ into three. The numbers passing for $r=9,10,11,12$ are $382,19,12,0$ respectively, before symmetry.
+
+At $r=11$ the only possibilities have $f=g=6$, $h=1$ and both discarded counts one. At least one face has at most two counts equal to one. Up to simultaneous permutations of the common positions and exchange of faces the patterns are
+\[
+           (1131,2211;001),\qquad (1221,2121;001),
+\]
+where the last triple gives the half positions of the tails by count. The latter pattern also gives $(1221,2211;010)$ by exchanging $B$ and $C$.
+
+\newpage
+\subsection{The remaining pairs with no tail}\label{sec:d11}\label{sec:boundary}
+At $r=9,10$ the arithmetic test leaves only $f=g=17-r$ and $h=0$. Choose $F$ so its sorted triple of common counts is lexicographically no larger than that of $G$. Sort the common positions of $F$, moving those of $G$ with them. Retain every partner order at a tie, even after sorting $F$. This leaves 54 and 4 ordered patterns respectively. At nine, the smallest common count of $F$ is one or two. At ten, the options are
+\[
+  (1231,2311),\quad (1231,3121),\quad (1231,3211),\quad (2221,2221).
+\]
+
+\paragraph{A two-position test.}
+For two common positions $A,B$ of a proposed $H,F$, consider a given count pattern. Try all sets $U$ of $G_A$ labels at $B$ on rows of $G$ full at $A$, and $V$ of $G_B$ labels at $A$ on rows full at $B$. Distinct labels suffice in each set for these projected tests, since replacing a duplicate can only help. Require $(4,2,1)$ at both positions, including the contribution from $F$.
+
+Consider the $7\times7$ array of pairs of triple normals. Delete the cells covered by $H,F$ and those with $x\in V$ or $y\in U$. For $x\notin V$, let $S_x$ be the surviving labels $y$. They require at least $|S_x|$ rows of $G$ with entries $(x,y)$ partial at both positions. Next use $(3,2,1,1)$ for $G$. If
+\[
+              U\ \cup\ S_x\ \cup\ \{y:(x,y)\text{ occurs in }H\}
+\]
+misses a line, charge at least one further such row at $x$. Indeed $F$ cannot supply the singleton in the fourth position of $G$. The total charge over $x$ cannot exceed $g-G_A-G_B$. Require also the transposed bound for the same $U,V$. All three pairs of common positions must pass. They may use different witnessing sets.
+
+\paragraph{Completing the search.}
+Generate columns as in Section~\ref{sec:d9}. At $r=9$ use the first common position as anchor. Ignore the symbols of the discarded column, retaining rows full there as three halves. Among non-anchor positions exchange only the other two common positions when their full counts agree. At $r=10$ use the discarded column as the anchor and generate all four positions. In both cases enforce all two- and three-column tests on the generated positions and the two-position test above. The private-row and fifth-column checks are unnecessary here.
+
+Index partner patterns by bits and intersect the masks for all three pairs. The same pattern must pass each pair. Count the array once and apply the prescribed-count test of Section~\ref{sec:free} to each surviving bit.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ & Patterns & Anchors & Arrays & Partner tests & Survivors\\
+\midrule
+9  & 54 & 7,570 & 6,455,197 & 9,007,907 & 0\\
+10 & 4 & 433 & 24 & 24 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A check on tied columns.}
+Take this header and face, with the first three positions common.
+\begin{center}\small\ttfamily
+11111 22221 33332 44444 55555 66667 77776 24123 42243\\
+0127X 1036X 2305X 3204X 4503X 5072X 6041X 7650X
+\end{center}
+The full counts of $F$ are $(1,3,3,1)$. The two-position test accepts partner counts $(2,2,3,1)$ and rejects $(2,3,2,1)$. Swapping the two tied columns of $F$ and the header reverses the outcomes. Thus the partner must follow the same swap. The stronger test rejects both patterns in either order. See \src{complete40.cpp} for both symmetry tests.
+
+\newpage
+\subsection{Conclusion and the seven-word equality condition}\label{sec:d12}
+For $r=11$ a pair can contribute 13 instead of 14 only as described in Section~\ref{sec:d10}. Regard the five faces as vertices and such pairs as edges. An endpoint has size six. Every incident edge discards a different position with full count one. Hence its degree is at most three. Let $b$ count size-six faces with at most two unit counts. Every edge touches one of these $b$ faces, each of degree at most two. The number of edges is at most
+\[
+              \min\left(2b,\left\lfloor\frac{2b+3(5-b)}{2}\right\rfloor\right)
+              \le6 .
+\]
+Without the diagonals we obtain the following lower bounds on cost.
+\[
+\begin{array}{c|rrrr}
+ r & 9 & 10 & 11 & 12\\ \hline
+ 16r+\sum(f+g+h)\ \ge &314&310&310&312
+\end{array}
+\]
+Here the $r=11$ column uses $16\cdot11+140-6$. Sections~\ref{sec:d2} and \ref{sec:d7} cover all remaining header sizes. This proves that the global minimum in the word model is 309 and that all minima contain the diagonals up to coordinate changes.
+
+\paragraph{Could an extra five-group word tie?}
+Suppose so. Among minima with $r>7$ take one with least $r$, then fewest four-group words. Fix its seven diagonals. If every extra word is essential on all five four-group supports, Section~\ref{sec:d6} gives a strict inequality. Otherwise let an extra word be essential on just $b$ supports. The replacement in Section~\ref{sec:d2} is strictly cheaper if $b\le3$. For $b=4$ the cost cannot increase. Minimality of $r$ among these ties forces $r=8$.
+
+Call the four supports requiring that extra word active. Count the extra word on each active support as a weak row, and omit it on the fifth. The active lists and the strong list on the fifth support are inclusion-minimal. A private target of any strong word remains private after the omission. All five lengths have the form $8+d_i$, where $d_i\ge0$. Size nine is impossible on active lists by Section~\ref{sec:d3}, and on the fifth by the cost-saving replacement in Section~\ref{sec:d5}. The latter preserves all coverage even if the extra word remains.
+
+The cost is now $272+4\sum d_i+\sum h_{ij}$. For active pairs use the bounds for $s=1$ in Section~\ref{sec:d6}. At indices $(0,0),(0,2),(0,3),(2,2)$ these are $5,3,1,1$. Between an active list and the fifth charge three if both indices are zero. Indeed enlarge the weak row at its discarded position, preserving the projection and giving an ordinary face. Use zero elsewhere. For the 75 choices of four sorted active indices and one fifth index in $\{0,2,3,\ldots,9\}$ with $\sum d_i\le9$, the minimum of $4\sum d_i$ plus these charges is 38. This exceeds 37 and proves Theorem~\ref{th:weighted}.
+
+\medskip\noindent\textbf{What remains at equality.}
+By Theorem~\ref{th:five}, the least counts in lexicographic order are $(7,40,37)$. A minimum of the total could still have more than forty four-group words and fewer tails. We next rule this out and count all minima.
+
+\newpage
+\subsection{Equality in the complete-word model}\label{sec:d13}
+\begin{theorem}\label{th:classes}
+Every minimum has word counts $(7,40,37)$ in decreasing order of support size. Up to arbitrary permutations of the 40 points, the complete-word minima form $50\,490$ isomorphism classes. Each has automorphism group consisting exactly of the independent translations in the five groups.
+\end{theorem}
+
+By Theorem~\ref{th:weighted} fix the seven diagonals. First require each four-group word to have a private target on its four positions. Section~\ref{sec:d5} forces all five faces to have size eight. The ten prices then sum to exactly 37, by Appendix~\ref{sec:five}. We call the forty four-group words the \emph{core}.
+
+\paragraph{Finding all cores.}
+Repeat the search of Appendix~\ref{sec:five} with budget 37. The graph with one edge for each price of three has at least three edges. A connected graph contains one of the three spanning trees in Appendix~\ref{sec:five}. For components of sizes four and one use a path or a star on four vertices. For sizes three and two use a path on three vertices and an edge. For three, one and one require a triangle. No other partition permits three edges. Charge at least four across components. The program \src{costs.cpp} with option \verb|--equality| gives
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pattern & Path & Fork & Star & Path + 1 & Star + 1 & $3+2$ & $3+1+1$\\
+\midrule
+Visits at 37 & 0 & 0 & 0 & 36 & 36 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reduce only the first face by the common linear group. Of 60 distinct arrays, 48 occur once and 12 twice. Compare them under the 120 group orders and 168 common linear maps. The 60 meet three orbits in twenty entries each. In each orbit only the identity fixes a representative, so the full orbit has $120\cdot168=20\,160$ elements.
+
+As a check on the seven cases, \src{regression40.py} tests all 968 labelled graphs on five vertices with at least three edges. Each admits at least one of the specified patterns, including the constraints across components. Omitting the last pattern would miss exactly ten graphs, each a triangle with two isolated vertices.
+
+\paragraph{Removing the private-target condition.}
+A redundant four-group word can be replaced by at most four tails by Section~\ref{sec:d2}. In a minimum the cost cannot fall, so the replacement adds exactly one new tail on each of the four three-group projections. Repeat until each remaining four-group word has a private target on its four positions.
+
+Consider the last replacement, if any. Its result has one of the three cores above. Reversing it would save one tail on every pair incident with the changed face, using the projection of a single added word. We allow its projections to vary independently. On a pair of price $p\le4$ try every set of $p-1$ tails together with any projected word of three halves or one full position and two halves. These are $7^3+3\cdot7^2$ choices for the word. For each core, the pairs failing all these tests touch all five vertices, by \src{minima40.py}. Thus even the last replacement is impossible.
+
+\newpage
+\subsection{Counting completions and recovering the groups}\label{sec:d14}
+For each of the three cores, on each common support choose every set of tails of cardinality equal to its price that meets the remaining three-group targets. The ten numbers of choices, sorted, have the form
+\[
+                        1,1,1,1,1,3,3,3,b,55.
+\]
+Use $b$ as the type of the core. For targets on two groups it suffices to cover a full position and any triple normal at the other, since the smaller part of a seven-subset has size at most three. For every such condition missing in the core there is a three-group support on which \emph{every} least tail choice supplies it. This is checked in \src{minima40.py}. Single-group targets are automatic. Consequently any combination of the choices gives a covering.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Type $b$ & Completions & Residual seven-sets & Within, min & Across, max\\
+\midrule
+10 & 14,850 & 523,008 & 165 & 150\\
+11 & 16,335 & 509,312 & 165 & 150\\
+13 & 19,305 & 527,904 & 165 & 152\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle column counts actual seven-subsets missed by the $224+320=544$ blocks of the diagonals and core. The last two columns concern the number of blocks through a pair of distinct points, over all completions. For two groups, a half at either point divides a word's contribution by two, independently. For a pair of difference $d$ within one group a half contributes half the blocks if its normal lies in $L_d$, and zero otherwise. Empty groups contribute zero, full groups impose no restriction. For each pair, the extrema are sums of the fixed contribution and the separate extrema for the ten supports.
+
+\paragraph{Arbitrary relabellings.}
+Points are in the same group precisely when their pair occurs at least 165 times. Hence an isomorphism permutes the five groups. The blocks meeting all five recover all fourteen affine planes within each group. A permutation taking these planes to planes is affine. After translating to fix zero it respects the fourth point $x+y$ of every plane through $0,x,y$ with $x,y$ distinct and nonzero. Its action on normals is therefore linear. Since the seven five-group words are the diagonals on both sides, the five actions on normals agree.
+
+Translations fix every complete word as a set of blocks. The remaining transformations are exactly those used to compare cores. Their stabilizers there were trivial. Hence different choices on a fixed representative give different isomorphism classes. Summing $3^3\cdot55\cdot b$ over $b=10,11,13$ gives $50\,490$. Each automorphism group has order $8^5$. This proves Theorem~\ref{th:classes}.
+
+\newpage
+\subsection{Representatives and independent checks}\label{sec:d15}
+Each row below gives the eight words of one face. Add the seven diagonals and then any choice of minimum tails on each three-group support as in Section~\ref{sec:d14}. The example in Appendix~\ref{sec:five} belongs to type 13.
+
+\begingroup\small
+\paragraph{Type 10.}
+\begin{verbatim}
+    X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+    0X326 1X037 2X104 3X015 4X760 5X670 6X540 7X450
+    02X36 03X27 20X14 31X05 46X70 57X60 64X50 75X40
+    031X7 120X6 203X5 302X4 475X0 564X0 657X0 746X0
+    0123X 1032X 2301X 3210X 4560X 5470X 6740X 7650X
+\end{verbatim}
+\paragraph{Type 11.}
+\begin{verbatim}
+    X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+    0X135 1X024 2X307 3X206 4X570 5X460 6X750 7X640
+    02X36 03X27 21X05 30X14 47X60 56X70 65X40 74X50
+    012X5 103X4 230X7 301X6 456X0 547X0 674X0 765X0
+    0231X 1320X 2013X 3102X 4605X 5704X 6407X 7506X
+\end{verbatim}
+\paragraph{Type 13.}
+\begin{verbatim}
+    X0124 X0217 X1035 X2306 X4560 X5470 X6740 X7650
+    0X326 1X037 2X104 3X015 4X760 5X670 6X540 7X450
+    02X36 03X27 20X14 31X05 46X70 57X60 64X50 75X40
+    031X6 120X7 210X4 302X5 475X0 564X0 657X0 746X0
+    0123X 1032X 2301X 3210X 4560X 5470X 6740X 7650X
+\end{verbatim}
+
+\endgroup
+\paragraph{A second calculation for the completions.}
+Given only these forty words per type, \src{raw40.cpp} expands the 544 fixed blocks and all 420 blocks from the 210 possible tails. It enumerates the $18\,643\,560$ seven-subsets of the actual points and records the tails covering each residual target. For a target that can use tails on only one support, its condition is assigned to that support. All other such conditions are kept jointly.
+
+The program tries subsets of the 21 available tails per support and retains every least choice satisfying its assigned conditions. The ten minima sum to 37 in every case. The $523\,008$, $509\,312$ and $527\,904$ residual targets give 127, 113 and 128 distinct joint conditions, respectively. Test these for every resulting combination. Each passes. Counting the 780 point pairs in the expanded blocks also reproduces the extrema in Section~\ref{sec:d14}. This calculation checks the completions of the three listed cores. The proof that there are no other cores uses the earlier searches.
+
+\paragraph{Reproduction.}
+Run \src{python3 -E -B anc/verify.py} from the source root with Python 3.9 or later and a C++17 compiler. The five-group checks use \src{optimal40.py}, \src{weighted40.py}, \src{complete40.cpp} and \src{minima40.py} in the reconstructed \src{src/} directory. The third tests both orders of all ten pairs in \src{inputs/40.words} as positive controls. The fourth prints the cores, checks a sample of each type with both verifiers and tests damage to type 10. Changing \texttt{X0124} to \texttt{X0125} leaves $\{9,17,25,29,33,34,35\}$ uncovered even with every tail.
+
+\newpage
+\markboth{Checks for the three-profile minimum}{\small\itshape Covering designs from binary affine spaces \hfill Appendix E\qquad}
+\section{Checks for the three-profile minimum}\label{sec:cross}
+These checks use the same local graph facts as Section~\ref{sec:profiles}. They provide two ways to audit the passage from individual graphs to the minimum of 812.
+
+\paragraph{Signed pairs.}
+For a candidate with at most 812 blocks, $0\le s\le420$. At $s>0$ the first slope gives~\eqref{eq:paircost} whenever $c+c'\ge28$. For each of the $170\,520$ ordered triples with $1\le s\le420$, $c,c'\ge0$ and $c+c'\le27$, use $r=(14-c)_+$ and $b=s-r(42-c')$. Discard the triple if $b<0$. Otherwise~\eqref{eq:stars} and averaging bound $v$ by
+\[
+ V=\min\{\lfloor s/14\rfloor,\lfloor b/(14-r)\rfloor\},
+\]
+omitting the second term for $r=14$. Exchange $c,c'$ for the analogous bound $V'$ on $w$. Among the $62\,431$ triples left, use
+\[
+ T=\min\left\{
+ \left\lfloor\tfrac{80s}{127}\right\rfloor,
+ \min(96,6V)+\min(96,6V'),
+ \left\lfloor\tfrac s2\right\rfloor+V+V'+1,
+ \left\lfloor\tfrac{4s+12(V+V')+44}{9}\right\rfloor,
+ \left\lfloor\tfrac s2\right\rfloor+33
+ \right\}.
+\]
+This upper bound on $t$ imposes no lower bound on either deficit. The minimum of $2s-3T-6u$ is 1, attained for example at $(s,c,c')=(56,13,14)$ with $(V,V',T)=(2,4,35)$. See \src{linear24.py}.
+
+\paragraph{Adding eight local contributions.}
+The next check does not use either~\eqref{eq:local} or~\eqref{eq:paircost}. For each unordered pair of sizes and each branch in Section~\ref{sec:profiles}, let $n_0$ denote the local lower bound for $n$. If a graph needs five sets or more, we can weaken both $\mu$ bounds to the first in~\eqref{eq:mu}. For each $j=h+k$ retain the pairs
+\[
+ (n_0-196,\omega),\qquad
+ \omega=\min\{3(\mu_H-14)-h,\ 3(\mu_K-14)-k\}
+\]
+using just the stated lower bounds on $\mu$. At a fixed index $j$ discard a pair if another is at most as large in both coordinates. This only relaxes necessary conditions.
+
+For fixed $Z$, start with $(0,0)$ at index zero and add one choice per point of $Z$. Add coordinates and indices, discarding dominated pairs at each index after each step. The 78 initial choices give $4\,109$ after eight additions. Keep sums whose first coordinate is at most $4s$, since $\sum_z(n-196)=4s$. Let $U$ be the floor of half the largest surviving index. Let $B(t)$ be the least surviving second coordinate over indices at least $\max(0,t)$. By~\eqref{eq:deficits} we have $d_X+d_Y\le U$. Summing $3(\mu_H-14)\ge h+\omega$ over $z$ gives
+\[
+ m_Y\ge28+\max\left(0,\left\lceil
+       \frac{2d_Y+B(2d_X+2d_Y)}{12}\right\rceil\right).
+\]
+Choose as $X$ the larger-deficit partner of $Y$, since $B$ is nondecreasing.
+
+Since $728+s-D+\#\mathrm C\le812$ and $2D\le3U$, loop over $s-84\le D\le\lfloor3U/2\rfloor$. Every deficit is at least $L=D-U$. Twice the sum of any deficit and its larger partner is at least $D+L$. Substituting $2L+B(D+L)$ in the numerator gives a common bound for the three minima. Use~\eqref{eq:stars} in both directions, taking the least feasible $c+c'$ below 28 or 28 if none exists. Discard totals above 812.
+
+Of $24\,248$ pairs $(s,D)$, 57 survive. The script \src{profiles24.py} checks the $1\,067$ remaining sorted integer triples $L\le d_1\le d_2\le d_3\le96$ with sum $D$, now using the individual minima bounds. Only $s=d_1=d_2=d_3=0$ survives. A separate program, \src{unpruned24.cpp}, constructs the local cases anew and indexes by exact cost. It skips the first screen and tests $12\,935\,670$ tuples, finding the same sole survivor.
+
+\end{document}
