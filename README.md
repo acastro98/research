@@ -14,6 +14,16 @@ A test bench runs 12 of 24 modules at a time. Can you schedule the tests so that
 
 *Hexagon v1 · 15 December 2026 · Preprint · Human review pending*
 
+### Information theory
+
+**[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**
+
+A digit is missing from a barcode number. In one example, **13 different originals** pass the GTIN-13 check. A separate tag with **20 possible values** lets us recover the original after one missing or extra digit. The exact minimum for unrestricted rules remains open.
+
+[Read the paper (PDF)](mathematics/information-theory/gtin-13/single-deletion-tags-v1.pdf) · [Reproduce the results](mathematics/information-theory/gtin-13/#reproduce-the-results) · [Browse the source](mathematics/information-theory/gtin-13/v1/)
+
+*Submitted to Hexagon on 16 December 2026 · Independent human review pending*
+
 ## Reading the archive
 
 Each paper has its own directory within a field and topic. Versioned folders preserve the published files. The accompanying notes identify the scope of the results, the verification steps and the contributions of people and AI.

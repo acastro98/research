@@ -1,0 +1,1845 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\ResearchSetup{Single-deletion tags under periodic checksums}{Adrián Castro}{Single-deletion tags under periodic checksums}{Coding theory}{Preprint}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ma}{\operatorname{maj}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\res}[2]{\left\langle #1\right\rangle_{#2}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\word}[1]{\texttt{#1}}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+How many values must a reliable external tag take to recover
+an identifier after one digit is deleted or inserted?
+For all decimal strings satisfying the GTIN-13 check equation,
+we construct a tag with twenty values without altering the identifier. The largest family of pairwise confusable
+originals has size thirteen. The unrestricted minimum remains
+between thirteen and twenty.
+
+We determine the minimum for tags that add arbitrary functions of
+individual adjacent differences modulo five and of the last residue
+modulo five. The entire parity pattern may select the functions,
+and the output group may be any finite abelian group. A
+computer-assisted proof gives a minimum of twenty and exactly
+sixteen optimal partitions on the even digits. Each extends to
+decimal words.
+
+For periodic unit weights we also determine the leading term of
+the minimum number of attained values in the corresponding table
+model. When the alphabet splits into two coprime factors and the
+weights agree modulo the second, the coefficient is the least
+average positive residue of a nonzero multiple of the weights
+modulo the first. For the alternating decimal check it is $3/2$.
+\end{abstract}
+
+\section{The recovery problem}
+
+Suppose a single deletion leaves \word{123123123123}.
+The missing digit could have occupied any of thirteen places. In each gap exactly one digit restores the GTIN-13
+check, and the thirteen results are distinct. A reliable side
+channel must distinguish them. Simply numbering the gaps does
+not supply a tag. The sender sees the original before the error
+and has to choose one value that works for \emph{every} deletion
+of that word.
+
+Write $\Z_q=\Z/q\Z$, denote least nonnegative residues by
+$\res{u}{q}$, and let $\F_5=\Z_5$. Write $\ind{E}$ for the indicator of $E$.
+For unit weights $w_1,\ldots,w_n$ modulo $q$ and target $t$, let
+\[
+  \C_t=\left\{x\in\Z_q^n:\ \sum_{i=1}^{n} w_i x_i=t\pmod q\right\}.
+\]
+All $q^{n-1}$ solutions are eligible. Any digit can be lost, including the check digit.
+A \emph{trace} is a word obtained by deleting one coordinate.
+In $G_t$, two distinct members of $\C_t$ are adjacent if they
+have a common trace. A correct tag is exactly a proper colouring
+of $G_t$. Each possible original for the same trace needs a
+different colour, and testing colours suffices to decide which
+one was sent. The smallest possible number of values is therefore
+$\chi(G_t)$, an instance of the one-shot side-information problem
+of Witsenhausen~\cite{wit}.
+
+Two equal-length words sharing a trace have a common one-symbol
+supersequence. Insert both removed symbols in the trace in the
+required order. Conversely, delete both distinguished positions
+of such a supersequence to get a common trace. Hence a single
+\emph{insertion} gives exactly the same graph. The known original
+length distinguishes the two kinds of error.
+
+\paragraph{Scope.}
+For GTIN-13 we use $q=10$, $n=13$, $t=0$ and alternating
+weights $1,3,\ldots,1$ from the left~\cite{gs1}. The last
+digit is included. Leading zeroes are allowed. We model
+the digit string after transcription, as from an EAN-13
+barcode, without allocation rules, catalogue information
+or an optical channel. The tag is chosen before the edit and sent separately.
+Both the tag and its association with the record must be reliable.
+
+\subsection{Related work and contribution}
+
+Levenshtein's binary result~\cite{lev} and Tenengolts' nonbinary
+construction~\cite{ten} underlie the conventional syndrome in
+Section~\ref{sec:ordinary}. Cullina and coauthors
+\cite{colour,composition} studied deletion-graph colourings and
+composition constraints. A large single code gives one independent
+set. Our task requires a partition of the entire prescribed language.
+The length change detects the edit type under our promise. For general
+check-digit systems see~\cite{chen}.
+
+Sending a VT syndrome for synchronisation has precedent in
+Venkataramanan, Narasimha Swamy and Ramchandran~\cite[Sec.~III]{sync}.
+Moment balancing~\cite{templates} and systematic
+encoding~\cite{systematic} use positions that the encoder can set.
+Here every position is fixed. Li, Gabrys and Farnoud~\cite[Theorem~3]{colouring}
+construct systematic redundancy from confusion-graph colourings.
+The sketch of Ye, Sun and Ge~\cite[Corollary~IV.1]{burst} also
+gives a tag here by taking burst size one and restricting its
+domain. Its fibres even correct substitutions. The question here is
+the number of values used under a specified check. A bound on
+redundancy up to an additive constant in bits can hide the entire
+difference between two such counts.
+
+Horbatyi and Usatyi~\cite{dual} screen positional-moment classes
+of an existing linear code for deletion conflicts. The distinction
+is visible already in the even part of our language, identified
+with a linear code over $\F_5$. The words \word{8080000000004}
+and \word{0820000000004} give the common trace \word{080000000004}.
+Both have integer moment $\sum_i i\res{x_i}{5}=64$, hence lie in
+class 11 modulo $13(5-1)+1=53$ in the convention of
+\cite[eqs.~(3)--(4)]{dual}. This is a conflicting class of that
+moment. Our tag gives 3 and 5, respectively. We require a rule
+that covers every valid word.
+
+Our construction builds on differential VT coding by Nguyen,
+Cai and Siegel~\cite{dvt} and the comparison identity of Babu
+et al.~\cite{babu}. Nonuniform positional weights also occur in
+binary deletion decoding~\cite{monotone}.
+Section~\ref{sec:construction} identifies an inherited special case
+and proves correction for varying costs and tied residues.
+
+The main converse for periodic checks is Theorem~\ref{thm:periodic}.
+Corollary~\ref{cor:stability} describes the local equality case for
+alternating weights. The finite proof of Theorem~\ref{thm:dtab}
+in Appendix~\ref{app:dtab} does not use this limit. On fixing all digits to be even, it reduces the
+\emph{generated group with its check projection} to seventeen
+types for contenders using at most twenty labels. It classifies
+the optimal partitions on this restriction. Theorem~\ref{thm:clique} determines exactly
+what a clique argument can prove without a table restriction.
+
+\section{A tag with twenty values}\label{sec:construction}
+
+Here is the complete encoder for GTIN-13. For digit $d$, put
+$r(d)=d\bmod 5$ and $b(d)=d\bmod 2$. Order the digits lexicographically
+by $(r,b)$, so their order is
+\[
+       0,\ 5,\ 6,\ 1,\ 2,\ 7,\ 8,\ 3,\ 4,\ 9.
+\]
+Write $\delta(u,v)=\ind{u>v}$ in this order. Let $h_i=2$ at odd
+positions and $h_i=1$ at even positions. Set $P_i=\sum_{j=1}^i h_j$,
+with $P_0=0$. The tag is
+\begin{equation}\label{eq:tag}
+ T(x)=\res{\sum_{i=1}^{12}P_i\delta(x_i,x_{i+1})
+         -\frac{1}{5}\sum_{i=1}^{13} h_i r(x_i)}{20}.
+\end{equation}
+The quotient is an integer because $h_i\equiv 2w_i\pmod 5$.
+No symbol of the identifier changes. The next lemma explains the
+choice of prefix sums.
+
+\subsection{The path identity}
+Take a finite totally ordered alphabet. For each position choose
+$h_i>0$ and a nondecreasing function $f_i$ into $[0,h_i]$.
+Set $P_i=\sum_{k\le i}h_k$ and $H=P_n$. Define the real score
+\begin{equation}\label{eq:general}
+ F(x)=\sum_{k=1}^{n-1} P_k\delta(x_k,x_{k+1})-\sum_{k=1}^n f_k(x_k).
+\end{equation}
+Compare scores modulo $H$. Use the forward distance
+$d_k(u,v)=f_k(v)-f_k(u)+h_k\delta(u,v)$, which lies in $[0,h_k]$.
+Different letters can lie at the same coordinate.
+
+\begin{lemma}[Path identity]\label{lem:path}
+Suppose two words are obtained by inserting symbols at gaps $i<j$
+in the same trace. Write them as
+\[
+ x=L\,z_i z_{i+1}\cdots z_j\,R,\qquad
+ x'=L\,z_{i+1}\cdots z_j z_{j+1}\,R ,
+\]
+where $L$ has length $i-1$ and $R$ has length $n-j$. For some
+$\ell,s\in\{0,1\}$, the difference $F(x)-F(x')$ modulo $H$ has
+a representative
+\begin{equation}\label{eq:path}
+   \ell P_{i-1}+\sum_{k=i}^j d_k(z_k,z_{k+1})+s(H-P_j)
+     \quad\text{in }[0,H].
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $L$ ends in $a$, set
+$\ell=\delta(a,z_i)+\delta(z_i,z_{i+1})-\delta(a,z_{i+1})$.
+If $R$ starts with $c$, set
+$s=\delta(z_j,z_{j+1})+\delta(z_{j+1},c)-\delta(z_j,c)$.
+Use zero when the relevant string is empty. Transitivity of the
+order and of its weak reverse makes both values zero or one.
+In the descent sum, the interior comparisons have coefficients
+$P_k-P_{k-1}=h_k$. Collecting the end comparisons leaves
+$\ell P_{i-1}-sP_j$ modulo $H$. For an empty right context the
+unused term at $j=n$ is a multiple of $H$. The letter terms add
+$\sum_{k=i}^j(f_k(z_{k+1})-f_k(z_k))$. Replacing $-sP_j$ by
+$s(H-P_j)$ gives the asserted representative and bounds.
+\end{proof}
+
+\subsection{Lifting the check weights}
+\begin{theorem}\label{thm:lift}
+Let $q=ab$ with $a\ge 2$, $b\ge1$ and $\gcd(a,b)=1$. Suppose the unit weights
+$w_i$ all agree modulo $b$. Let $h_i$ be any positive integers with
+$h_i\equiv c w_i\pmod a$ for a common integer $c$. Order the letters
+by $(r(d),d\bmod b)$ where $r(d)=d\bmod a$. Then
+\[
+  \res{\sum_{i<n}P_i\delta(x_i,x_{i+1})
+        -\frac{\sum_i h_i r(x_i)-\res{ct}{a}}{a}}{H}
+\]
+is a correct tag on $\C_t$ with at most $H=\sum_i h_i$ values.
+\end{theorem}
+\begin{proof}
+Each gap has exactly one valid filling because its weight is a unit.
+Thus distinct confusable words may be written as in
+Lemma~\ref{lem:path}. The displayed expression is integral by the
+check equation. Its differences agree with the differences for
+$f_i(d)=h_i r(d)/a$ in~\eqref{eq:general}. If the tags agree, the representative
+in~\eqref{eq:path} is either zero or $H$. All its summands must
+simultaneously take their respective minima or maxima. In the first
+case each step has the same remainder and is weakly increasing.
+In the second case each step has the same remainder and is strictly
+decreasing. This follows from $0\le f_i(d)<h_i$.
+
+The original checksum modulo $b$ fixes the ordinary symbol sum
+modulo $b$, since the common weight is a unit there. The two inserted
+letters thus agree modulo $b$ as well as modulo $a$, so they coincide.
+A monotone path with equal endpoints is constant. The supposed
+distinct words therefore agree, a contradiction.
+\end{proof}
+
+Taking $a=5$, $b=2$ and $c=2$ gives~\eqref{eq:tag}. For $b=1$ the
+second coordinate is trivial.
+\subsection{Relation to the differential VT syndrome}
+
+Set $r_i=r(x_i)$ and $g_i=r_{i+1}-r_i+a\delta(x_i,x_{i+1})$.
+For $f_i=h_i r/a$, summation by parts gives
+\begin{equation}\label{eq:diff}
+   aF(x)=\sum_{i<n}P_i g_i-Hr_n\pmod{aH}.
+\end{equation}
+A descending tie, with $r_i=r_{i+1}$ and $x_i>x_{i+1}$ in the
+chosen order, gives $g_i=a$ instead of zero. Dropping this
+distinction would assign zero to both \word{5500000000000} and
+\word{5050000000000}. They have common trace \word{500000000000}.
+Equation~\eqref{eq:tag} gives them 3 and 7.
+
+For comparison with~\cite[Def.~6, Constr.~3]{dvt}, repeat each
+$a-1-r_i$ in order $h_i$ times to form $z$. With $z_{H+1}=0$
+and $\tau_i$ indicating a descending tie, we have
+\[
+  \sum_{j=1}^{H} j\res{z_j-z_{j+1}}{a}
+    = H(a-1)+a F(x)-a\sum_{i<n}P_i\tau_i .
+\]
+By Babu et al.~\cite[eq.~(12), Lemma~9]{babu}, the moment equals
+the symbol sum plus $a$ times the sum of strict ascent positions.
+These are exactly the $P_i$ with $r_i>r_{i+1}$.
+
+If $b=1$ and each $h_i=1$, complementation preserves traces and
+there are no ties between distinct letters. Modulo $an$ the
+syndrome is $n(a-1)+aF$ and $a$ times the tag of
+Theorem~\ref{thm:lift} is $aF+\res{ct}{a}$. Correction in this
+case follows directly from the known result.
+
+For alternating costs, however, \word{2600000000000} and
+\word{6000000000004} share the trace \word{600000000000}.
+Their expansions contain respectively two and zero copies of 2.
+They cannot have a common one-deletion trace. A different shortcut,
+multiplying each digit by its positional weight modulo ten, also
+fails. The valid words \word{4200000000000} and \word{2600000000000}
+share \word{200000000000}. After multiplication the two symbol sums
+are zero modulo ten, both weak-ascent syndromes are 11 modulo 13
+and both ordinary differential syndromes are 20 modulo 130.
+The path identity treats shifts in the original word.
+
+\subsection{Decoding and an example}
+Let $y=y_1\cdots y_{n-1}$. If $a_i$ fills gap $i$, moving the gap
+past $y_i$ replaces $a_i y_i$ by $y_i a_{i+1}$. Equating contributions
+gives
+\begin{equation}\label{eq:slide}
+ a_1=w_1^{-1}\left(t-\sum_{k<n}w_{k+1}y_k\right),\qquad
+ a_{i+1}=y_i+w_i w_{i+1}^{-1}(a_i-y_i)\quad\text{in }\Z_q .
+\end{equation}
+Only two letter terms and at most three comparisons change.
+For an insertion, slide the position to be removed, updating the
+check and tag locally. Either decoder takes $O(n)$ arithmetic
+operations for fixed alphabet and bounded weights. Count adjacent
+repetitions just once. Equality at two gaps forces both fillings
+and all intervening letters to coincide.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Gap in \word{123123123123}&1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+Inserted digit&2&8&0&2&4&6&2&8&0&2&4&6&2\\
+Tag from \eqref{eq:tag}&6&7&8&9&10&11&12&13&14&15&16&17&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \word{1231232123123} the descents at $3,6,7,10$ give
+$\res{5+9+11+15-40/5}{20}=12$. The same tag selects this
+word from \word{12312392123123} by removing the extra 9.
+The thirteen completions prove $\chi(G_0)\ge13$.
+
+\subsection{Comparison with the ordinary syndrome}\label{sec:ordinary}
+
+For a totally ordered alphabet write
+$\ma(x)=\sum_{i<n}i\delta(x_i,x_{i+1})$. Replacing descents by weak
+ascents changes this to $\binom{n}{2}-\ma(x)$, so either convention
+gives the same information. If two confusable words obtained
+at different gaps have equal major index modulo $n$, Lemma~\ref{lem:path} with $h_i=1$ and
+$f_i=0$ shows that their connecting path is weakly increasing or
+strictly decreasing.
+
+The conventional nonbinary Tenengolts method stores the digit sum
+modulo ten and this syndrome modulo $n$. An equal digit sum forces
+equal inserted digits, so monotonicity forces the same word.
+In the alternating decimal check, every weight is odd. Hence the
+digit sum is known modulo two and a sum modulo five suffices.
+This proves the preliminary $5n$ upper bound.
+
+Both this tag and the ordinary decimal differential VT moment
+attain 65 values at length thirteen. For the latter the parity
+of the moment is the digit-sum parity, leaving at most 65 even
+residues modulo 130. To see attainment, take thirteen copies of
+an odd digit $y$ and change copy $j$ to $\res{y+5}{10}$.
+The weighted sum changes from $25y$ by $\pm5w_j$, so the result
+is valid. Its digit sum is $13y$ modulo five. For fixed $y$ the
+only possible descent is at $j$ if $y<5$ or at $j-1$ if $y\ge5$,
+with index 13 or 0 denoting no descent. Thus the major indices
+run through all residues modulo thirteen. The comparison identity
+of~\cite{babu} gives differential moment
+$10j-5+13y\bmod130$. Varying $y$ gives all five even residues
+modulo ten and varying $j$ fills each class.
+
+These counts describe the two specified maps. For example, take
+the valid words \word{0084000000000} and \word{0886000000000}.
+For each, the digit sum modulo five, weak-ascent syndrome and
+differential moment give $(2,6,32)$, whereas~\eqref{eq:tag}
+gives 4 and 9. Thus even the joint ordinary outputs do not
+determine this particular tag. Other compressions remain possible.
+
+\section{A sharp asymptotic result for difference tables}\label{sec:periodic}
+
+Here and below the size of a tag means the number of different
+values it takes on valid words. In particular its output group can
+be much larger than its size.
+
+Let $q=ab$, $a\ge2$ and $\gcd(a,b)=1$. Read $x_i$ as the pair
+$(r_i,y_i)$ of residues modulo $a$ and $b$, respectively. Consider
+encoders of the form
+\begin{equation}\label{eq:arbitrary}
+          c_y(r_n)+\sum_{i=1}^{n-1} f_{y,i}(r_{i+1}-r_i),
+          \qquad y=(y_1,\ldots,y_n).
+\end{equation}
+The tables on $\Z_a$ are arbitrary and use the full secondary
+string $y$. Addition is in a finite abelian group, including
+direct products. We count the \emph{attained sums} on valid
+words, allowing a one-to-one renaming. Merging values is outside
+the model unless the resulting tag also has this form. A joint
+table on two differences need not split this way.
+
+Suppose that the weights are periodic with period $p$, units modulo
+$q$, and all equal modulo $b$. Define
+\begin{equation}\label{eq:rate}
+       \lambda=\min_{1\le u<a}\frac1p
+                    \sum_{i=1}^p\res{u w_i}{a}.
+\end{equation}
+Even a nonunit $u$ is allowed. All costs in the sum are positive.
+For instance for $a=9$, $b=1$ and period $1,4,7$, multiplication
+by three gives $3,3,3$, whereas the smallest average over units
+is four.
+
+\begin{theorem}\label{thm:periodic}
+For any sequence of targets $t_n$, let $m_n$ be the minimum size
+of a correct tag of form~\eqref{eq:arbitrary} on $\C_{t_n}$.
+Then
+\[
+                        \lim_{n\to\infty}\frac{m_n}{n}=\lambda .
+\]
+The alphabet and period are fixed. The output groups and tables
+may vary with $n$.
+\end{theorem}
+
+For the decimal check, $a=5$, $b=2$. Scaling by two gives
+costs $2,1$, so $\lambda=3/2$. This is a rate in labels.
+The bit count grows logarithmically. The limit alone gives
+no lower bound at length thirteen.
+
+\paragraph{Upper bound.}
+Choose a minimizing $u$ in~\eqref{eq:rate} and take
+$h_i=\res{u w_i}{a}$. Theorem~\ref{thm:lift} gives at most
+$H=\lambda n+O(1)$ outputs. Multiply the tag by $a$ and work in
+$\Z_{aH}$. This multiplication is injective on $\Z_H$ with the
+indicated codomain. By~\eqref{eq:diff}, up to a constant the new
+tag has form~\eqref{eq:arbitrary}. Indeed $g_i$ is the least
+residue of the difference, except for a descending tie, when $y$
+specifies that the value should be $a$.
+
+\paragraph{Plan of the lower bound.}
+There are two counts. One limits the number of different increments
+the tables can use. The other assigns disjoint sets of group elements
+to disjoint intervals of the word. Passing to long sequences of
+tables, the first count gives an ordered integer coordinate and a
+finite group of ties. We prove that the mean increments have a forced
+order. The second count then gives the constant in~\eqref{eq:rate}.
+
+\subsection{Two tests from a shift}
+
+Fix $y$ with all entries zero except possibly the first, which
+is chosen to satisfy the check modulo $b$. In the primary alphabet
+the only restriction left is the check modulo $a$. Drop the index
+$y$ and normalise each table to vanish at zero. Adjoin a check
+coordinate to the output group $G$. Set
+\[
+ U_i=\sum_{k\le i} w_k,\qquad
+ F_i(d)=(U_i d,f_i(d))\in\Z_a\times G,\qquad
+ b_i(d)=F_i(d)-F_{i-1}(d).
+\]
+Here $d\in\Z_a$, $F_0=0$ and $\pi$ denotes projection to $\Z_a$.
+In particular $\pi b_i(d)=w_i d$. Write
+$B_i=\{b_i(d):d\in\Z_a\}$ and
+$S([l,r])=\sum_{i=l}^{r} B_i$, with $S(\varnothing)=\{0\}$.
+All intervals used for shifts are inside $[2,n-2]$.
+
+\begin{lemma}\label{lem:twotests}
+For $[i,j]\subset[2,n-2]$ and $e_i,\ldots,e_j\in\Z_a$,
+\begin{enumerate}
+\item $\sum_{k=i}^j b_k(e_k)=0$ implies $e_i=\cdots=e_j=0$.
+\item If $e_i=e_j=d\ne0$, then for every $v\in\Z_a$,
+\begin{equation}\label{eq:deftest}
+ \sum_{k=i}^j b_k(e_k)\ne
+ \sum_{k=i}^j \big(b_k(d)+b_k(v)-b_k(d+v)\big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use two words that on $[i,j]$ read $z_i,\ldots,z_j$ and
+$z_{i+1},\ldots,z_{j+1}$ in their primary residues, with
+$z_{k+1}-z_k=e_k$. The common exterior letters allow independent
+choices of $v=z_i-r_{i-1}$ and $w=r_{j+1}-z_{j+1}$. These
+prescriptions are compatible even for $i=j$. The difference of
+the sums of the augmented tables, first word minus second, is
+\begin{align*}
+ \sum_{k=i}^j b_k(e_k)
+ &+ F_{i-1}(e_i)+F_{i-1}(v)-F_{i-1}(v+e_i)\\
+ &- F_j(e_j)-F_j(w)+F_j(w+e_j).
+\end{align*}
+If this vanished, then the checks would agree modulo $a$, by
+$\sum U_i(r_{i+1}-r_i)=U_n r_n-\sum w_i r_i$ where the sum on
+the left ends at $n-1$. The common primary residue at position $n$
+is free to enforce the target. Its endpoint contribution cancels.
+The secondary string is constant throughout the shift. Thus, if
+some $e_k\ne0$, the words would be distinct, confusable, and
+equally tagged. Taking $v=w=0$ proves the first assertion. Taking
+$w=v$ and equal end steps proves the second by telescoping.
+\end{proof}
+
+\paragraph{Why the second test matters.}
+Consider the even digits, target zero, $a=5$, $n\ge8$ and
+weights $1,3$ alternately. Try $G=\Z_{5n}$ and
+\[
+ f_i(d)=\sum_{k\le i}\res{w_k d}{5},\qquad c(r)=-U_n\res{r}{5}.
+\]
+Reduction modulo five gives zero for every valid word, so the
+trial rule uses at most $n$ values. Every nontrivial first-test
+sum has second coordinate between 1 and $4n$, hence is nonzero.
+Yet on slots 3 through 6, with $e=(2,1,4,2)$ and $v=4$, both
+sides of the forbidden equality in~\eqref{eq:deftest} have
+projection zero and second coordinate 10. For instance
+\word{0602828000004} and \word{0628248000004} share the trace
+\word{062828000004} and both give 60 modulo 65 under the trial rule.
+
+By the first test, choosing one nonzero entry per interior
+position gives a zero-sum-free sequence. Inverse theorems such as Lev's~\cite[Theorem~1]{levsum}
+give structural information about such a sequence when it has
+only linearly many subset sums. As the example shows, control
+of these sums alone misses an obstruction at the two boundaries.
+
+\paragraph{Two counts.}
+We use the Scherk--Kemperman inequality \cite[Theorem~1.3]{scherk}.
+If $A,B$ contain zero and $A\cap(-B)=\{0\}$, then
+$|A+B|\ge |A|+|B|-1$. In particular the first test permits
+adding the quantities $|S(I)|-1$ over disjoint blocks $I$ as a
+lower bound on the number of nonzero sums. Indeed zero has only
+the all-zero representation in any union of these blocks. Fill
+gaps with zeroes and apply the inequality successively. This observation applies to arbitrary disjoint sets of
+indices as well.
+
+Fix $d\ne0$ and define $Q_i=F_i(d)+F_i(-d)$. For $I=[l,r]$ put
+\begin{align}
+  L_d(I)&=\bigcup_{i=l}^r
+       \big(Q_{i-1}+b_i(d)+S([i+1,r])\big),\nonumber\\
+  R_d(I)&=\bigcup_{j=l}^r
+       \big(Q_j-b_j(d)-S([l,j-1])\big),\nonumber\\
+  J_d(I)&=L_d(I)\cap R_d(I).\label{eq:pack}
+\end{align}
+The cardinality of $J_d(I)$ depends only on the increments in $I$.
+Subtract $Q_{l-1}$ from both sets and use
+$Q_i-Q_{i-1}=b_i(d)+b_i(-d)$.
+
+\begin{lemma}\label{lem:packing}
+If $I$ lies strictly before $I'$, then
+$L_d(I)\cap R_d(I')=\varnothing$. Consequently the sets
+$J_d(I)$ for disjoint blocks are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+An equality between a left and a right expression would give
+$\sum_{k=i}^j b_k(e_k)=Q_j-Q_{i-1}$ with $e_i=e_j=d$.
+Choose the intermediate arguments from the two sums and put
+zeroes in the intervening gap. This contradicts~\eqref{eq:deftest}
+with $v=-d$.
+\end{proof}
+
+\subsection{Counting used labels in a possibly larger group}
+
+Take a sequence of correct rules for which $am/n\to C<\infty$,
+where $m$ denotes the number of outputs used at length $n$.
+It suffices to prove $C\ge a\lambda$ for every such sequence,
+including subsequences of lengths tending to infinity.
+
+\begin{lemma}\label{lem:periodgroup}
+There is a subgroup $H\le\Z_a\times G$ with $|H|\le am$ that
+contains the images of all but $O(1)$ of the tables $F_i$.
+\end{lemma}
+\begin{proof}
+Let $D_i=F_i(\Z_a)$, let $V=D_2+\cdots+D_{n-2}$ and let $H$
+be its stabiliser under translation. Each fibre of $V$ over
+$\Z_a$ has size at most $m$. In fact, fix the final residue and
+the difference at $n-1$ to be zero. A single choice of the first
+difference takes every element of that fibre to the target, since
+$U_1$ is a unit. The differences and endpoint determine a word.
+Hence $|H|\le |V|\le am$.
+
+Write $h=|H|$. In the quotient by $H$ the sum has trivial
+stabiliser. For any partition into groups of summands, write
+$X_1,\ldots,X_r$ for their grouped sums. Kneser's theorem
+\cite{kneser,scherk}, applied in the quotient, gives
+\[
+  \frac{|V|}{h}\ \ge\ 1+
+           \sum_{j=1}^r\left(\frac{|X_j+H|}{h}-1\right).
+\]
+The two-set bound iterates because a period of a partial sum is
+also a period of the full sum. The entries
+$F_i(1)$, $2\le i\le n-2$, are distinct by the first shift test
+on the intervening interval.
+
+Suppose $h$ stays bounded along a subsequence. In the quotient
+each of these entries occurs at most $h$ times. For any fixed
+$t$ greedily take disjoint groups of $t$ entries with $2^t$
+distinct subset sums. A choice of $j$ entries forbids at most
+$3^j$ next values, namely differences of subset sums.
+Thus at most $h3^t$ indices remain ungrouped. Each complete
+group contributes at least $2^t-1$ to the lower bound on $|V|/h$.
+Choosing $t$ large contradicts $|V|\le am=O(n)$. So $h\to\infty$.
+
+Kneser's bound with individual tables now leaves $O(n/h)=o(n)$
+exceptions to $D_i\subset H$, since all tables contain zero.
+By distinctness $h\ge n-o(n)$. Applying the individual bound
+again leaves only $O(1)$ exceptions.
+\end{proof}
+
+Call a position good if it is in $[2,n-2]$ and both $D_{i-1},D_i$
+are contained in $H$. For any disjoint intervals of good positions
+we have
+\begin{equation}\label{eq:twoest}
+  \sum_I (|S(I)|-1)\le am,\qquad \sum_I |J_d(I)|\le am .
+\end{equation}
+Indeed, use the two preceding counts inside $H$. All but $O(1)$
+positions are good.
+
+\subsection{The distribution seen from a random position}
+
+We give details of the limiting argument since both the tables and
+their groups vary. No randomness is assumed in the encoder or in
+the error. A random position serves only to average finite counts.
+
+\newpage
+\begin{lemma}\label{lem:local}
+After passing to a subsequence there are a countable abelian
+group $\Gamma$ with a homomorphism $\pi:\Gamma\to\Z_a$ and a
+stationary sequence of increment tables $b_i:\Z_a\to\Gamma$,
+$i\ge1$, carrying the cyclic weight phase, with the following
+properties almost surely.
+\begin{enumerate}
+\item $b_i(0)=0$ and $\pi b_i(d)=w_i d$, where the weights start
+at the sampled phase and then repeat in order.
+\item Both tests of Lemma~\ref{lem:twotests} hold on every
+finite interval.
+\item With $S_k=S([1,k])$ and $J_{d,k}=J_d([1,k])$ computed by
+taking $Q_0=0$ in~\eqref{eq:pack},
+\begin{equation}\label{eq:means}
+   \mathbb E(|S_k|-1)\le Ck,\qquad
+   \mathbb E|J_{d,k}|\le Ck \quad(d\ne0).
+\end{equation}
+\end{enumerate}
+The distributions of the uniformly sampled finite blocks converge
+for each fixed block length, with the truth of finitely many fixed
+integer relations between their entries preserved in the limit.
+\end{lemma}
+
+\begin{proof}
+For each length assign names $1,2,\ldots$ to the nonzero entries
+of the good tables $b_i$, in order of decreasing total frequency.
+Use a special symbol for a position that is not good. Unused names
+represent zero. For a fixed column $d\ne0$, consider entries with
+names greater than $K$. Each name occurs at most $(a-1)n/K$
+times. Take disjoint groups of $t$ entries with $2^t$ distinct
+subset sums as in Lemma~\ref{lem:periodgroup}. Each group costs
+at least $2^t-1$ nonzero sums by the first shift test and the
+Scherk--Kemperman inequality, even if its indices are not consecutive.
+When no further group can be formed, at most $3^t$ names remain.
+The proportion of positions under consideration is at most
+\[
+           \frac{am}{n}\frac{t}{2^t-1}
+                   +\frac{(a-1)3^t}{K}.
+\]
+Taking $t$ large and then $K$ large makes this arbitrarily small.
+There are only $a-1$ columns. Thus the names in any fixed number
+of sampled positions have uniformly small tails.
+
+By diagonal selection, make the projection of each name and the
+truth of each integer relation on finitely many names eventually
+constant. Quotient the free abelian group on the names by the
+relations eventually true. This is $\Gamma$ and the projections
+descend to it. Independently of the size of the groups before passage
+to the limit, every fixed finite list of equalities and inequalities
+among sums of named entries is eventually decided correctly in
+$\Gamma$.
+
+Read the finite list of tables cyclically from a uniformly chosen
+position, recording the weight phase. By further diagonal selection
+take limits of the probabilities of every specified finite string
+of names and phases. The tail bound ensures that the masses sum to
+one at each length and that the distributions are consistent. They
+give a stationary sequence on a countable alphabet. For example,
+one can construct it by successively subdividing the unit interval
+into intervals of the prescribed prefix probabilities. The special
+symbol and the break at the end of the finite list have probability
+tending to zero in each fixed window. This proves the first two
+properties, by the stabilisation of relations and countability.
+
+For fixed $k$, sum~\eqref{eq:twoest} over the $k$ possible offsets
+of disjoint length-$k$ blocks, keeping only good blocks without a
+wrap. Every eligible starting position occurs once. Divide by $n$
+and pass to the limit. The two counts for a fixed block are bounded
+in terms of $a,k$ alone, and each requires just finitely many
+relations between its entries. This proves~\eqref{eq:means}.
+\end{proof}
+
+\subsection{The ordered coordinate}
+
+We work with the stationary sequence just constructed. We use the
+pointwise ergodic theorem in its stationary, possibly nonergodic,
+form~\cite[Sec.~6.2]{birkhoff}. Thus for an integrable function of
+the sequence its successive averages converge almost surely to its
+conditional expectation on the invariant events. The frequencies
+below may depend on the sample.
+
+\begin{lemma}\label{lem:rankone}
+Almost surely the group generated by the entries that occur in a
+sample is isomorphic to $\Z\oplus F$ for a finite abelian group $F$.
+The integer coordinate can be oriented so every $b_i(d)$ with
+$d\ne0$ has strictly positive height.
+\end{lemma}
+\begin{proof}
+A type specifies one table and its weight phase. Each type has
+an almost sure limiting frequency $\rho_T$. Almost surely every
+type that occurs has positive frequency. Indeed the event
+$\rho_T=0$ is invariant and the probability that a given position
+has type $T$ on this event is zero, by conditional expectation.
+Use countability of types and positions. The sum of the
+$\rho_T$ is one almost surely by conditional monotone convergence
+applied to the type indicators. Also by Fatou's lemma
+and~\eqref{eq:means},
+\[
+         Z=\liminf_{k\to\infty}|S_k|/k
+         \quad\text{is finite almost surely, with }\mathbb E Z\le C .
+\]
+
+Fix such a sample. Take a nonzero entry $x$ in a type of frequency
+$\rho>0$. It has infinite order by the first shift test and
+repetition. In the group generated by this sample modulo $\langle x\rangle$,
+consider the monoid of nonnegative sums of the entries. If it has
+at least $r$ elements, fix expressions for $r$ such coset
+representatives. For large $k$ each can be formed using distinct
+positions of $[1,k]$, since every required type has positive
+frequency. In each case at least $\rho k/2$ further copies of $x$
+are available. Thus $Z\ge r\rho/2$. This bounds the monoid,
+which as a finite submonoid of a group is a group. Hence
+$\langle x\rangle$ has finite index in the group of the sample.
+
+The structure theorem for finitely generated abelian groups now
+gives $\Z\oplus F$. Every nonzero entry has infinite order. If
+two had heights of opposite sign, a positive combination would lie
+in $F$ and a multiple would vanish. The necessary copies occur at
+distinct positions, contradicting the first shift test. This fixes
+the common positive orientation.
+\end{proof}
+
+Write $\ell$ for the oriented integer height. For a type $T$ let
+$M_T$ be its maximum entry height, and put $R=\sum_T\rho_T M_T$,
+summing over the occurring types.
+
+\begin{lemma}\label{lem:intervals}
+Almost surely $R$ is finite and
+\[
+  \frac1k\sum_{i=1}^k\max_d\ell b_i(d)\longrightarrow R,\qquad
+  \frac1k\sum_{i=1}^k\ell b_i(d)\longrightarrow A_d .
+\]
+For rational $0\le \alpha<\beta\le1$ let $I_k$ consist of the
+indices $\lfloor\alpha k\rfloor+1,\ldots,\lfloor\beta k\rfloor$.
+For any $\epsilon>0$ and all sufficiently large $k$, $S(I_k)$
+contains every element of $\Z\oplus F$ at integer heights between
+\[
+           \epsilon k \quad\text{and}\quad
+                 \big((\beta-\alpha)R-\epsilon\big)k .
+\]
+The same conclusion holds after omitting either or both endpoints
+of $I_k$.
+\end{lemma}
+\begin{proof}
+Take finitely many occurring types whose entries generate the
+sample group. Such a choice exists by finite generation. Select
+a positive-height entry $x$ of one of these types. Every coset modulo
+$\langle x\rangle$ has a representative that is a nonnegative
+sum of the selected entries, by finiteness of the quotient.
+By reserving boundedly many occurrences of these types and
+sufficiently many further copies of $x$, their sumset contains
+every element at heights in an interval $[c,c+D]$. First fix $D$ larger
+than all the selected maxima. Take $c$ at least the largest
+representative height. Each desired element lies above a
+representative in its own coset by a nonnegative multiple of $x$.
+There are only finitely many elements to cover in this interval.
+
+The finite reservations fit in $I_k$ for large $k$, even with its
+ends removed. For each remaining position of a selected type, use
+zero or an entry of maximum height. As every torsion coordinate
+was present at every height in the interval, this extends its upper
+end by the maximum without a gap. Hence the full interval extends
+to
+\[
+         (\beta-\alpha)k\sum_{T\ {\rm selected}}\rho_T M_T+o(k).
+\]
+Taking the full prefix and exhausting the occurring
+types gives $Z\ge |F|R$, so $R$ is finite. For any prescribed
+$\epsilon$ one can now take a finite generating selection with
+omitted contribution below $\epsilon/2$. This gives the asserted
+intervals, simultaneously for rational endpoints by countability.
+
+For the assertion about averages, the subgroup generated by an
+infinite sample is almost surely shift invariant, since all its
+types recur. There are only countably many possible finitely
+generated subgroups of $\Gamma$, each with two orientations of
+its primitive height map. Both the subgroup and the orientation
+specified by the recurring types are shift invariant almost
+surely. Condition on each such oriented subgroup of positive
+probability, so that the height map is fixed.
+The mean of the first maximum is then the conditional mean of
+$R$, by summing $M_T$ times the expected frequencies, using
+nonnegativity. It is finite since $\mathbb E Z\le C$. Applying
+the pointwise ergodic theorem to the maximum and to each entry
+height gives the claimed limits. The limit for the maximum is
+$R$ by conditional expectation on the invariant events.
+\end{proof}
+
+\subsection{Mean heights and the lower bound}
+
+\begin{lemma}\label{lem:order}
+Almost surely the $A_d$, $d\in\Z_a$, are distinct. If $s$ has
+the smallest positive mean, then $s$ generates $\Z_a$ and
+\[
+          A_{js}\ge j A_s\quad(1\le j<a),\qquad |F| A_s\ge\lambda .
+\]
+\end{lemma}
+\begin{proof}
+For $u\ne v$ the partial sums of $b_i(u)-b_i(v)$ are distinct.
+Indeed use constant steps $d=u-v$ and boundary argument $v$
+in~\eqref{eq:deftest} on any interval. If $A_u=A_v$, the heights
+of the first $k$ partial sums would all lie in $[-o(k),o(k)]$,
+by convergence of their averages to zero. This accommodates
+only $o(k)$ elements since $F$ is finite, a contradiction.
+
+We have $A_0=0$ and $1\le A_d\le R$ for $d\ne0$. For every such
+$d$ and any $v$,
+\begin{equation}\label{eq:meangap}
+                A_d+A_v-A_{d+v}\notin(0,R).
+\end{equation}
+Otherwise, in~\eqref{eq:deftest} on $[1,k]$, prescribe the two
+end steps $d$. After subtracting them from the right side, the
+remaining height divided by $k$ would still tend to a value
+strictly between zero and $R$. The last step has height $o(k)$
+by convergence of the averages of maxima. Lemma~\ref{lem:intervals}
+supplies the required internal sum, including its torsion
+coordinate, which is forbidden.
+
+Use $d=s$ in~\eqref{eq:meangap}. For $v\ne0$ and $s+v\ne0$ the
+alternative $A_{s+v}\le A_s+A_v-R\le A_s$ is impossible, by
+minimality and distinctness. Thus adding $s$ increases the mean
+by at least $A_s$ until reaching zero. A coset outside
+$\langle s\rangle$ would give a strictly increasing cycle.
+This proves the assertion about $s$ and its multiples.
+
+The projection $\pi$ of the sample group onto $\Z_a$ is surjective
+since $w_i$ is a unit. Put $h=|\pi(F)|$, a divisor of both $|F|$
+and $a$. If $h=a$, then $|F|A_s\ge a>\lambda$. Otherwise reduce
+the projection modulo $a/h$ to kill $F$. The image of the positive
+generator of the free factor is a unit $g$ modulo $a/h$. For every
+$i$,
+\[
+       \ell b_i(s)\equiv g^{-1}s w_i\pmod{a/h}.
+\]
+Multiply the least residues by $h$. This gives the costs in
+\eqref{eq:rate} for $u=h\res{g^{-1}s}{a/h}$, which lies between
+one and $a-1$. Averaging over the periodic weights proves
+$|F|A_s\ge h A_s\ge\lambda$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:periodic}]
+Fix any $d\ne0$. Set $D=A_d+A_{-d}$. Lemma~\ref{lem:order}
+gives $D\ge a A_s$, since $d=js$ and $-d=(a-j)s$ for some
+$1\le j<a$. We claim that
+\begin{equation}\label{eq:fill}
+                \liminf_{k\to\infty}|J_{d,k}|/k\ \ge\ |F|D
+                \quad\text{almost surely}.
+\end{equation}
+In~\eqref{eq:pack} with $Q_0=0$, the height of
+$Q_{\lfloor\theta k\rfloor}$ divided by $k$ tends to $\theta D$
+for any fixed $0<\theta<1$. Every individual step among the first
+$k$ has height $o(k)$ uniformly. Indeed the partial sums of the
+maxima are $Rj+o(j)$ by Lemma~\ref{lem:intervals}, so their
+successive differences are $o(j)$ and their running maximum
+up to $k$ is $o(k)$.
+
+For rational $0<\theta<1$, take $i=\lfloor\theta k\rfloor+1$ in
+the left set. The lemma on the remaining suffix shows that the
+left set contains all torsion coordinates at heights which, after
+division by $k$, lie in any fixed compact subinterval of
+\[
+                   (\theta D,\ \theta D+(1-\theta)R).
+\]
+Similarly, taking $j=\lfloor\theta k\rfloor$ in the right set
+gives every compact subinterval of
+\[
+                   (\theta D-\theta R,\ \theta D).
+\]
+Each collection of open intervals covers $(0,D)$. For any point
+$x$ choose $\theta$ just below $x/D$ for the left collection
+and just above it for the right. Cover $[\epsilon,D-\epsilon]$
+by finitely many smaller intervals whose closures lie inside
+members of each collection. Thus the intersection contains all
+elements at the corresponding integer heights for large $k$.
+Letting $\epsilon$ decrease to zero proves~\eqref{eq:fill}.
+
+Finally, Fatou's lemma and~\eqref{eq:means} give
+\[
+       C\ \ge\ \mathbb E(|F|D)\ \ge\ a\,\mathbb E(|F|A_s)
+                       \ \ge\ a\lambda .
+\]
+This proves the lower bound on the number of used labels.
+\end{proof}
+
+\subsection{Stability for the alternating weights}
+
+For alternating decimal weights the limiting argument also forces
+the form of the increments on most fixed-length windows. Here we
+state the result for the restriction to all even digits at target
+zero. Use the actual weights $w_i=1,3$ alternately and
+$h_i=\res{2w_i}{5}=2,1$ alternately. The following claim specifies
+a local pattern, allowing the group element to vary from window
+to window.
+
+\begin{corollary}\label{cor:stability}
+Suppose correct rules of form~\eqref{eq:arbitrary} use at most
+$(3/2+o(1))n$ labels. Fix a positive integer $k$.
+For all but $o(n)$ starting positions of length-$k$ windows in
+$[2,n-2]$, there is an element $z\in\Z_5\times G$ with
+$\pi z\ne0$ such that throughout that window
+\begin{equation}\label{eq:stable}
+           b_i\big(j(2\pi z)\big)=j h_i z,\qquad 1\le j\le4 .
+\end{equation}
+The order of $z$ can additionally be required to exceed any
+prescribed fixed bound.
+\end{corollary}
+\begin{proof}
+In any limiting law the inequalities in the last display of the
+proof of Theorem~\ref{thm:periodic} are equalities for all $d\ne0$.
+In particular $|F|A_s=3/2$ almost surely. Since $A_s\ge1$ this
+forces $|F|=1$. Identify the sample group with $\Z$ by its height
+and let $z$ correspond to one. The unique minimizing multiplier
+is two, so $s=2\pi z$. The lower bound $\ell b_i(s)\ge h_i$ has
+zero average slack. By stationarity and integrability equality
+holds at every position almost surely. Also $A_{js}=j A_s$ for
+$j=1,2,3,4$, by equality in the bounds on $D$ for each pair.
+
+Fix $j\in\{2,3,4\}$ and write
+\[
+     Z_i=\ell\big(b_i(s)+b_i((j-1)s)-b_i(js)\big).
+\]
+Both $s$ and the oriented height map are invariant under the
+shift almost surely. Hence $(Z_i)$ is stationary and integrable.
+These integers are multiples of five with sample average zero,
+so their expectation is zero by the pointwise ergodic theorem.
+From any fixed start,
+the sum over every sufficiently long interval is nonpositive.
+In fact a positive sum would be at least five and sublinear in
+the interval length. To realise it in~\eqref{eq:deftest} with
+$d=s$ and $v=(j-1)s$, pay at most four at the two ends and
+use steps $s$ at as many interior positions with $h_i=1$ as
+needed, with zeroes elsewhere. There are asymptotically half
+the interval length such positions, and each supplies exactly
+one. Since the sample group is torsion-free of rank one, the
+realised height would give equality in~\eqref{eq:deftest}.
+This is impossible.
+
+If $\Pr(Z_1>0)>0$, there is a fixed $L$ for which with positive
+probability $Z_1>0$ and every sum starting there of length at
+least $L$ is nonpositive. By the pointwise ergodic theorem such
+starts have positive limiting frequency on a set of positive
+probability. Select them greedily with spacing at least $L$.
+They still have positive lower density. For consecutive
+selected starts $u<v$, the sum from $u$ through $v$ is
+nonpositive while $Z_v\ge5$. Thus the partial sum just before
+$v$ is at least five smaller than the one just before $u$.
+Positive lower density contradicts zero average. Thus
+$Z_i\le0$ almost surely and its zero expectation gives $Z_i=0$.
+Induction on $j$ proves~\eqref{eq:stable} in the limit.
+
+Every fixed-length window containing both phases has $z$ among
+its entries, at a position with $h_i=1$. The property, including
+any fixed lower bound on its order, can therefore be tested by
+finitely many relations on the names. It passes to the finite
+windows with probability tending to one. Length one follows by
+enlarging the window to length two. A contrary subsequence with
+a positive proportion of failures would admit the same limiting
+argument, proving the assertion.
+\end{proof}
+
+\section{The finite case of GTIN-13}\label{sec:finite}
+
+The limit in Theorem~\ref{thm:periodic} gives no rounding rule
+for a specific length. Here we determine the finite minimum for
+the same class of tags at length thirteen.
+
+\subsection{Independent tables on the forward differences}
+\label{sec:difflookup}
+
+For a decimal word let $b$ now denote its full parity pattern,
+$r_i$ the residue of $x_i$ modulo five and
+$d_i=r_{i+1}-r_i\in\F_5$. Choose a finite abelian group $G$
+and consider the tag
+\begin{equation}\label{eq:dtab}
+              c_b(r_{13})+\sum_{i=1}^{12}f_{b,i}(d_i).
+\end{equation}
+All thirteen tables are arbitrary. Each parity pattern may select
+an entirely different set of tables. This also accommodates
+additive homomorphisms of any individual residue, since every
+residue is the endpoint minus a sum of differences.
+
+For $\alpha\in\F_5^\times$ let $T_\alpha$ denote~\eqref{eq:tag}
+using $r_i^\alpha=\res{\alpha r_i}{5}$ in both the order and
+the sum. Multiplication by $\alpha$ in the primary coordinate,
+with parity fixed, is a permutation of the decimal alphabet
+preserving the zero check and confusability. Put
+\[
+        g_i=r^\alpha_{i+1}-r^\alpha_i+5\delta(x_i,x_{i+1}),
+\]
+where the comparison also uses this order. Thus $g_i$ is the least
+residue of $\alpha d_i$ except that zero is replaced by five
+for a descending tie. The table knows the parity bits and can
+test this case.
+
+\begin{theorem}\label{thm:dtab}
+Among correct tags of the form~\eqref{eq:dtab} for the GTIN-13
+check equation, the minimum number of values attained is twenty.
+The lower bound already holds on the five even digits. On that
+alphabet all minimizing partitions are given, up to renaming the
+outputs, by the sixteen choices
+\begin{equation}\label{eq:endmod}
+    T_\alpha-\epsilon_L[g_1\ge3]+\epsilon_R[g_{12}\ge3]\pmod {20},
+    \qquad \epsilon_L,\epsilon_R\in\{0,1\}.
+\end{equation}
+All sixteen formulas work on decimal words as well. The classification
+concerns their restriction to the even alphabet.
+\end{theorem}
+
+\begin{proof}[Attainability and distinctness. Converse in Appendix~\ref{app:dtab}]
+Multiplying by five and working in $\Z_{100}$ gives a tag of
+the required form by~\eqref{eq:diff}, including the endpoint
+table $c_b(r_{13})=-20r^\alpha_{13}$.
+Consider a distinct confusable pair differing on slots
+$i,\ldots,j$ as in Lemma~\ref{lem:path}, with $i<j$.
+The positive representative $D$ of the ordinary lift difference
+lies strictly between zero and twenty. By~\eqref{eq:path} it
+consists of the step contributions $h_k e_k/5$ on the shifted part,
+where $e_k=g(z_k,z_{k+1})$, and a contribution of either zero or
+the full cost on each exterior part. Here $g$ denotes the two-letter
+forward distance, including ties. The complementary contributions
+sum to $20-D$.
+
+Suppose the left correction decreases $D$ by one. If $i=1$, the
+first step has $e_1\ge3$ and contributes at least $6/5$.
+If $i=2$, the distance across the left boundary in the first
+word is at least three while the other is at most two.
+The first distance plus $e_2$ minus the second distance is
+therefore positive, so the left exterior contributes its
+full cost two. For $i>2$ the correction cannot change.
+If the correction increases $D$, the same cases contribute
+at least $6/5$ or two to $20-D$, since $e_1\le2$ or the left
+exterior contributes zero to $D$.
+
+At the right end suppose that the correction decreases $D$.
+If $j=13$, the last comparison of the second word has
+$e_{13}\ge3$, contributing at least $6/5$ to $D$.
+If $j=12$, let $c$ be the common last letter. The quantity
+\[
+ e_{12}+g(z_{13},c)-g(z_{12},c)=5s
+\]
+is positive, since the second boundary distance is at least
+three and the first at most two. Hence the exterior contributes
+two. If instead the correction increases $D$, then $e_{13}\le2$
+in the first case, or $s=0$ in the second, giving the same
+respective bounds for $20-D$. For $j<12$ nothing changes.
+
+The contributions used at the two ends are disjoint. Thus even
+if both corrections act, the adjusted difference stays strictly
+between zero and twenty.
+
+For the range and the partition count, stay on even digits.
+Write $D_i=\res{\alpha d_i}{5}$ and $R=r^\alpha_{13}$.
+Any $D_1,\ldots,D_{12},R$ specify a unique even word by backward
+subtraction. The check is $\sum_{i=1}^{12}P_iD_i=0\bmod 5$,
+since $P_{13}=20$ and $\alpha$ is a unit. On such words
+the tag is
+\[
+  \frac{1}{5}\sum_{i=1}^{12}P_iD_i-4R
+      -\epsilon_L[D_1\ge3]+\epsilon_R[D_{12}\ge3]\pmod {20}.
+\]
+Unlisted differences in the following examples are zero.
+Take $D_3=u$ for $0\le u\le3$ and any $R$. As $P_3=5$,
+the values $u-4R$ run through all twenty residues.
+
+A partition records precisely which inputs have equal labels.
+To recover $\alpha$ from it, prescribe the \emph{unscaled}
+$d_3=t$ and $r_{13}=-t$ for $t\in\F_5^\times$. The label is
+$5\res{\alpha t}{5}-20$ modulo twenty. This word is in the
+class of the all-zero word exactly when $\alpha t=4$ in $\F_5$.
+With $\alpha$ now known, compare $(D_1,D_2)=(3,3)$ to $D_3=3$,
+both at $R=0$. Their labels are $3-\epsilon_L$ and 3. Finally
+compare $(D_4,D_{12})=(1,3)$ at $R=0$ to the constant word at
+$R=2$. Their labels are $12+\epsilon_R$ and 12. Both switches
+are therefore determined by equality alone.
+\end{proof}
+
+\section{How far can a clique lower bound go?}\label{sec:clique}
+
+A trace with $n$ completions gives a clique of size $n$. In principle
+a larger clique could use a different trace for each pair. A clique is
+also called an anticode of diameter at most one for the fixed-length
+Levenshtein metric. Bar-Lev, Etzion and Yaakobi~\cite{anticode} study
+such anticodes on the unrestricted alphabet. The following structure
+argument accounts for a fixed checksum.
+
+\begin{lemma}\label{lem:hist}
+Let a family of length-$n$ words on any finite alphabet be pairwise
+confusable. A histogram records the counts of each symbol in one word.
+If the family has at least two distinct histograms, all of them
+are of one of the forms
+\[
+           B+e_a\quad (a\in S),\qquad\text{or}\qquad
+           C-e_a\quad (a\in S),
+\]
+where $B,C$ have total counts $n-1,n+1$ respectively and $e_a$
+is a unit vector. If $|S|\ge4$, in the first case all words have
+one common deletion trace, and in the second they have one common
+one-symbol supersequence.
+\end{lemma}
+\begin{proof}
+Fix a histogram $h$. Each other histogram is $h+e_i-e_j$ with
+$i\ne j$. Two different such changes must have the same positive
+index or the same negative index. Otherwise their difference cannot
+be a single transfer of one unit. If two share a positive index
+and differ in their negative indices, every other change must have
+that positive index. The opposite case is symmetric. This proves
+the two alternatives, including the case of only one change.
+
+Suppose $|S|\ge4$. For a word of type $a$ the intended operation
+is to delete one $a$ in the first case or insert one $a$ in the
+second. Two words of different types $a,c$ admit these operations
+with a common result. In the first case this follows by counting
+letters in a common trace. In the second use a shared one-letter
+supersequence and count its letters.
+
+For two distinct symbols $u,v$, retain only occurrences of $u,v$,
+in order. All words with type outside $\{u,v\}$ give the same
+two-symbol projection. Indeed, words of different such types admit
+a common result without altering this projection, and a second
+outside type is available to compare words of the same type.
+Call this projection the target for $\{u,v\}$.
+
+Fix a word of type $a$. Only the projections $\{a,b\}$ can require
+adjustment. For each $b\ne a$, the choices of operation producing
+the target form an interval. For deletion, index the copies of $a$
+in the word. The choices giving one fixed projected result form a
+run of $a$'s in the projection, hence an interval of copy indices.
+For insertion, the possible gaps in the projection form an interval.
+The map from actual gaps to projected gaps is nondecreasing, so the
+preimage is an interval too.
+
+For any $b,d\ne a$, choose a type $c$ outside $\{a,b,d\}$. The
+common result with a word of type $c$ achieves both projection
+targets, so these two intervals intersect. Pairwise intersecting
+finite intervals have a common point. Thus one operation achieves
+all targets. The targets determine the result uniquely, since
+numbering the copies of each letter in order fixes their pairwise
+order both within and between letters. All words therefore have
+the same result.
+\end{proof}
+
+\begin{theorem}\label{thm:clique}
+For the alternating decimal weights $1,3$ in either phase, at any
+target and any length $n\ge2$, the clique number of $G_t$ is exactly
+$n$. The same conclusion holds for $q=5b$ with $5\nmid b$ when
+unit weights agree modulo $b$ and alternate modulo five as a common
+unit times $1,3$.
+\end{theorem}
+\begin{proof}
+For $t\ne0$ take the all-zero trace. For $t=0$ take the trace
+consisting of a one followed by zeroes. In the latter case the first
+filling is $-w_2/w_1$, which differs from one since $w_1+w_2$ is
+nonzero modulo five. Every later filling is nonzero. Thus all $n$
+positions give distinct completions in either construction.
+
+For the upper bound consider any clique. If it has at least four
+histograms, Lemma~\ref{lem:hist} gives a common trace or supersequence.
+A trace gives at most $n$ words since each gap has a unique filling.
+In a length-$(n+1)$ supersequence, deleting two adjacent letters in
+turn can give valid words only if those letters agree, since the
+weight at the differing slot is a unit. Choose one deletion position per distinct output. The positions
+are nonadjacent, giving at most $\lceil(n+1)/2\rceil\le n$ words.
+
+In the other cases use the ordinary major index modulo $n$ with an
+order chosen for this clique. With just one histogram the two deleted
+letters in any common trace must coincide. With two or three histograms
+write them as in Lemma~\ref{lem:hist}. Their varying letters in $S$
+agree modulo $b$, since the ordinary letter sum modulo $b$ is fixed.
+Thus they are distinct modulo five. Any three elements of $\F_5$
+can be ordered in arithmetic progression. For instance, their
+complement is a pair which an affine change can send to $3,4$.
+Put these two or three letters consecutively in the order, in
+progression modulo five.
+
+If two words have equal major index modulo $n$, the path argument
+at the start of Section~\ref{sec:ordinary} makes the connecting path
+monotone. Equal endpoints then force identical words. With distinct
+histograms the endpoints belong to $S$, so the whole path stays in
+that block. Up to a common nonzero factor, the steps modulo five
+have total one or two in one direction. There can be one unit step,
+two unit steps or one double step. With weights 1 and 3 the
+possible magnitudes of the integer sum are $1,2,3,4,6$ before
+restoring the common factor. None is zero modulo five. This contradicts equal checks.
+Thus the $n$ major-index values separate the clique.
+\end{proof}
+
+In particular the witness \word{123123123123} gives the strongest
+possible clique bound, even allowing different witnesses for different
+pairs. The order in the last part of the proof may depend on the
+clique. It gives no global $n$-colouring.
+
+\section{Implications, limitations and verification}
+
+For one deletion or one insertion in a checksum-valid GTIN-13 string
+we have proved
+\[
+           13=\omega(G_0)\ \le\ \chi(G_0)\ \le\ 20 .
+\]
+Thus 32 and 64 available states are both sufficient. The general
+minimum could still be thirteen. A four-bit tag would need at most
+sixteen states and would have to go beyond~\eqref{eq:dtab}. Each of the
+sixteen \emph{partitions} of Theorem~\ref{thm:dtab} uses
+twenty \emph{values}. Whether the graph admits a global colouring
+with sixteen values remains open.
+
+A fixed-width field takes five bits for twenty values and seven
+for 65. Packing the fields saves 250\,000 bytes per million records
+before any association or integrity overhead. Reserving one byte
+per record removes the saving. A catalogue lookup or a rescan may
+already resolve the ambiguity. The tag is useful when it can be associated
+reliably with the damaged record without providing a way to retrieve
+the original directly. The guarantee concerns the word, since the
+error position within a run can be ambiguous. A second edit, a
+substitution or a wrong tag can lead to incorrect recovery. No field
+performance, deployment or standards change is claimed.
+
+\newpage
+\paragraph{Reproducibility.}
+All numerical inputs are synthetic. The construction, the clique
+bound and the periodic converse have analytic proofs.
+The finite converse and classification in Appendix~\ref{app:dtab}
+use two computational steps.
+First enumerate prefixes through row 11 in all seventeen projected
+groups. The search omitting both optional size bounds gives the
+same expanded prefix set as the bounded search. Second, starting
+from the 484 prefix representatives, check the last two rows
+using explicit pairs of words. The second step alone cannot
+establish completeness of the first.
+
+The source archive includes \word{G01-R2} in \word{anc/}.
+Use Python 3.9 or later and a C++17 compiler on a 64-bit Unix-like system.
+From the extracted root choose one of the following commands.
+\begin{flushleft}
+\small\ttfamily
+python3 -E -B anc/verify.py -{}-unpack calculations\\
+python3 -E -B anc/verify.py\\
+python3 -E -B anc/verify.py -{}-full
+\end{flushleft}
+\noindent
+The first restores all files for inspection without compiling,
+including eight C++17 sources from \word{anc/cpp\_sources.py}.
+The second checks all stored types, repeats the prefix searches
+for type~1 and reruns the terminal and incidence checks. The third
+also regenerates all prefixes. For a resumable run add
+\word{-{}-checkpoint replay} to the third command.
+The restored \word{SHA256SUMS} has SHA-256 digest
+\begin{center}
+\small\ttfamily
+60ac7d1a43ac19ba7e0bffbf8d2d4a27\\
+88dbfb017e13adadb435cfcbc70a8bac
+\end{center}
+
+\paragraph{Counting collisions.}
+As a check on the construction, we counted unordered pairs of
+distinct originals \emph{with} a specified common trace. For each
+of the sixteen rules there are $64\,260\,000\,000\,000$ such
+incidences and zero equal-tag pairs. A pair with two different
+traces is counted twice. One calculation follows
+the opening and closing of a shift using both checks and modular
+distances. A second, \word{run\_pairs.cpp}, fixes the first and last
+disagreements, scores descents and letter terms on the shifted part
+and its neighbours, and counts the remaining common exterior by
+the unit check.
+The score-difference histograms agree for the four switch settings
+at $\alpha=1$. The second counter checks all four residue multipliers,
+which permute words and traces while preserving the check.
+Direct insertion into every trace checks the second calculation
+at lengths three and five.
+
+The denominator can also be obtained without either program. For
+a uniform trace $y$, let $L_i$ be the check sum obtained by
+duplicating $y_i$, for $1\le i\le12$. There are $1+K$ distinct
+completions, where $K=\sum_i\ind{L_i\ne0}$ counts changes when
+sliding the gap. Each $L_i$ is uniform and the $L_i$ are pairwise
+independent. For $i<j$, the coefficient matrix of $(L_i,L_j)$
+on column $i$ and any column outside $[i,j]$ has unit determinant
+modulo ten. The outside coefficients agree and the coefficients
+of $y_i$ differ by $w_{i+1}$. In the sole remaining case
+$(i,j)=(1,12)$, columns 1 and 2 have determinant $4\cdot3-1=11$.
+Thus summing $\binom{1+K}{2}$ over all traces gives
+$10^{12}(12\cdot0.9+66\cdot0.81)$ as required.
+
+\section*{Contributions and use of AI}
+Adrián Castro set the research question and constraints, supplied
+the thirteen-way example and preliminary 65-value scheme, and
+directed the investigation. OpenAI Codex, including GPT-6 for this
+revision, developed mathematical arguments, wrote and ran programs,
+checked sources and generated the manuscript text. A separate
+ChatGPT Pro session (displayed as 6.3 Astra Pro) examined an
+earlier draft, ran computational checks and suggested the short
+range and partition arguments. These were checked before inclusion.
+There has been no independent human mathematical review or peer review.
+
+\clearpage
+\appendix
+
+\section{Proof for nonlinear tables on single differences}\label{app:dtab}
+
+It suffices for the converse in Theorem~\ref{thm:dtab} to fix
+the all-even parity pattern. Each residue in $\F_5$ has one
+even representative, so traces in this alphabet are literal
+decimal traces. Write the words as $x\in\F_5^{13}$. Use $h_i=2,1,\ldots,2$ and
+$P_i=\sum_{j\le i}h_j$. After normalisation the tag is
+\[
+           c(x_{13})+\sum_{i=1}^{12}f_i(d_i),
+   \quad d_i=x_{i+1}-x_i,\quad c(0)=f_i(0)=0.
+\]
+Subtracting the value at zero from each table translates the tag
+by one constant. The check on even digits is equivalent to
+$\sum P_i d_i=0\bmod5$, since $P_{13}=20$.
+
+\subsection{Reducing an unbounded group to a small group}
+
+We give this reduction for an infinite family. Let $n=10k+3$,
+$k\ge1$, work on the even digits and use $h_i=2,1,2,\ldots,2$.
+Thus $P_n=15k+5$ vanishes modulo five. Take arbitrary separate
+tables of the $n-1$ differences and the last residue, with each
+entry at zero normalised to zero. Adjoin the check coordinate.
+Let $L\le\F_5\times G$ be generated by $C=\{(0,c(a)):a\in\F_5\}$
+and all the entries $F_i(d)=(P_id,f_i(d))$.
+Write $D_i=F_i(\F_5)$ and $\pi:L\to\F_5$ for projection. This
+map is onto since $P_1=2$. The sumset
+\[
+             S=C+D_1+\cdots+D_{n-1}
+\]
+contains in its zero fibre $S_0$ precisely the outputs used on
+valid words, with a zero prepended. Indeed the differences and
+the endpoint specify a word without further conditions.
+
+\begin{lemma}\label{lem:saturation}
+For these lengths, if the rule is correct and $m=|S_0|\le15k+5$,
+then $|\ker\pi|=m$ and $|L|=5m$. In particular this conclusion
+concerns the generated augmented group, regardless of the size of
+the original output group $G$.
+\end{lemma}
+\begin{proof}
+First, $c$ is injective. For $d\ne0$, all progressions
+$x_i=a+(i-1)d$ are valid since $\sum h_i=0\bmod5$ and
+$\sum(i-1)h_i=\tfrac{n-1}{2}\sum h_i$ by symmetry.
+Progressions starting at $a$ and $a+d$ share a trace and
+have identical differences. The endpoints range over all ordered
+pairs of distinct residues as $a,d$ vary. This forces injectivity. Also if $P_j=0\bmod5$ then $j<n-1$ and
+$f_j$ is injective. Use the same two progressions on the
+\emph{first} $j$ letters and then a common suffix, adjusting
+slot $n$ for the check. The difference strings agree except at
+$j$. Choosing the nonzero step and the common entry in slot
+$j+1$ allows any two entries of $f_j$ to be compared.
+
+In each block of ten indices starting at $10t+1$,
+$0\le t<k$, take these four disjoint pairs, adding $10t$
+to both indices,
+\[
+           (1,8),\quad (2,5),\quad (4,7),\quad (6,9).
+\]
+Each gives 25 distinct sums. Indeed $P_i=P_j\ne0\bmod5$
+in each pair. A repeated sum in $D_i+D_j$ would therefore
+come from inputs $(a,b)$ and $(a+d,b-d)$ with $d\ne0$.
+Use two segments of an arithmetic progression, shifted by one,
+in slots $i+1,\ldots,j$. Their internal differences are all $d$.
+Choose the common neighbours in slots $i$ and $j+1$ to give
+the first word differences $a,b$ at $i,j$. The second then
+has differences $a+d,b-d$ there. The common endpoint in position
+$n$ can enforce the check, and the two words share a trace.
+This contradicts properness.
+
+Omit table $n-2$ to obtain $S'$. Since $P_{n-2}=2\bmod5$,
+a fixed entry of this table translates any specified fibre of
+$S'$ injectively into $S_0$. Every such fibre has size at most $m$. Thus $|S'|\le75k+25$.
+The stabiliser of a set $X$ is $\{a:a+X=X\}$. Suppose
+the stabiliser of $S'$ has size $r$ and projects to zero. Each of the $4k$ pair sums meets at least
+$\max(5,\lceil25/r\rceil)$ of its cosets by projection and size.
+Table $n-1$ meets at least five, one per projection. Applying
+Kneser's theorem to the sum with the pairs grouped gives
+\[
+  |S'|\ge r\big(5+4k(\max(5,\lceil25/r\rceil)-1)\big).
+\]
+For $r=1,2,3,4$ the right side is $5r+96k$.
+For $r\ge5$ it is at least $25+80k$. Both contradict the
+upper bound, even for $k=1$ and $r=1$, where the bounds
+are 101 and 100. As $\F_5$ has prime order, the stabiliser of
+$S'$ projects onto it. This stabiliser is contained in the
+stabiliser $J$ of $S$.
+
+Write $h=|J\cap\ker\pi|$. Each coset of $J$ has $5h$ elements
+and contributes $h$ to the zero fibre. Each of the $4k$ grouped
+pairs meets at least $\lceil5/h\rceil$ cosets, and so do
+$C$ and the $2k$ tables with $P_i=0\bmod5$, by injectivity.
+Kneser's theorem gives
+\[
+     15k+5\ge m\ge h\big(1+(6k+1)(\lceil5/h\rceil-1)\big).
+\]
+For $h=1,2,3,4$ the respective lower bounds are
+$24k+5$, $24k+6$, $18k+6$ and $24k+8$. Thus $h\ge5$.
+
+Call one of the $n$ tables exceptional if its image is not
+contained in $J$. As every table contains zero, Kneser's theorem
+on the ungrouped sum gives at most $e=\lfloor(15k+5)/h\rfloor-1$
+exceptions. Suppose $5\le h\le(15k+5)/2$. Choose a length-$(n-1)$
+trace with one nonzero entry outside positions $i-1,i,i+1$ for every
+exceptional difference table $i$. There is room since
+$3e\le9k<n-1$. All $n$ completions are distinct. Away from the
+nonzero entry all fillings are nonzero, and at that entry
+the sum of two consecutive weights is nonzero modulo five.
+Omit gaps $i,i+1$ for each exceptional difference table and
+gap $n$ if the endpoint is exceptional. In the remaining
+completions every exceptional difference is zero and an
+exceptional endpoint is fixed. Their labels belong to one
+coset of $J\cap\ker\pi$. At least $n-2e$ distinct labels would
+have to fit in this coset of size $h$. Yet $n-2e>h$.
+Indeed $h+2(15k+5)/h$ is convex, and its values at the
+endpoints are below $n+2$ by $4k-2$ and $(5k-3)/2$,
+respectively.
+
+Hence $h>(15k+5)/2$ and $e=0$. All generators lie in $J$,
+and $0\in S$, so $L=J=S$.
+This proves the lemma.
+\end{proof}
+
+\paragraph{Why there are seventeen cases.}
+At length thirteen let $m$ count values on the even words alone.
+The trace consisting of a 6 followed by eleven zeroes has thirteen
+distinct even completions by the single-marker argument above.
+When testing a contender with at most twenty outputs we therefore
+have $13\le m\le20$. Lemma~\ref{lem:saturation} applies with $k=1$.
+We need the isomorphism types of the pairs $(L,\pi)$, with $|L|=5m$
+and $\pi$ onto $\F_5$. An unused factor in the original group $G$
+does not affect this pair.
+
+Every primary component away from five lies in the kernel.
+If $5\nmid m$, the 5-primary component is $\Z_5$ with projection
+an isomorphism. If $m=15$ or 20, it is either $\Z_{25}$ or
+$\Z_5^2$. A generator in the first case, or a basis in the second,
+can be chosen with projection reduction modulo five or first
+coordinate, respectively. Thus for each kernel type there is one
+split product and, when $5\mid m$, one further choice with cyclic
+5-primary component.
+
+By the structure theorem for finite abelian groups the types at
+a prime power $p^e$ are counted by the partitions of $e$. In
+particular there are five choices at 16, two at the factor 9
+of 18 and two at the factor 4 of 20. For $m=13,\ldots,20$
+the resulting counts are
+\[
+        1,\ 1,\ 2,\ 5,\ 1,\ 2,\ 1,\ 4 ,
+        \qquad\text{totalling }17.
+\]
+Only the all-even restriction has been used. This is not a bound
+on the order of the ambient group of a decimal encoder.
+
+\subsection{Testing a sequence of tables}
+
+The following test uses only positions 1 through 11 for the
+shift itself. Position 12 may be used for a right boundary and
+position 13 is free to enforce the check. It applies for
+$m=|\ker\pi|$ and does not depend on the endpoint table.
+Set $F_0=0$ and write
+\[
+       \partial_d F_j(v)=F_j(v+d)-F_j(v),\qquad
+       b_j(d)=F_j(d)-F_{j-1}(d).
+\]
+For a confusable pair differing by a shift on positions $i$
+through $j$, let the two substrings be
+$z_i\cdots z_j$ and $z_{i+1}\cdots z_{j+1}$. Write
+$e_l=z_{l+1}-z_l$. A left exterior letter gives
+$v=z_i-x_{i-1}$, and a right one gives $w=x_{j+1}-z_{j+1}$.
+The difference of the table sums on the two words, first minus
+second, is
+\begin{equation}\label{eq:shiftlookup}
+ \sum_{l=i}^{j} b_l(e_l)
+ +F_{i-1}(e_i)-\partial_{e_i} F_{i-1}(v)
+ +\partial_{e_j} F_j(w)-F_j(e_j).
+\end{equation}
+For $i=1$ the left correction vanishes. The two boundary arguments
+are free, and the projection of this expression is
+$\sum_{l=i}^j h_l e_l$. If it is zero, a common choice at
+position 13 makes both words valid. Thus the group element in
+\eqref{eq:shiftlookup} must be nonzero whenever some $e_l$ is
+nonzero.
+
+Let $A_k$ consist of zero and the possible expressions through
+$k$, allowing any start $i\le k$ and dropping the right correction.
+Use the sign first minus second throughout. Start from
+$A_0=\{0\}$. For a candidate $F_k$, reject it if
+\begin{equation}\label{eq:rejectlookup}
+ F_{k-1}(d)-\partial_d F_k(w)\in A_{k-1}
+             \quad\text{for some }d\ne0,\ w\in\F_5.
+\end{equation}
+Indeed, if its preceding expression is $a$, the closed sum is
+$a-F_{k-1}(d)+\partial_d F_k(w)$. The right side
+$F_{k-1}(d)-\partial_d F_k(w)$ in the membership test has projection
+$-h_kd\ne0$, so a hit never comes from the empty path. A nonzero
+final difference ensures the words are distinct. A shift starting
+and ending at this one position could not preserve the check.
+After the test, update
+\[
+ A_k=(A_{k-1}+\{b_k(d):d\in\F_5\})
+         \cup\{F_k(d)-\partial_d F_{k-1}(v):d,v\in\F_5\}.
+\]
+The two parts respectively extend previous paths and start new
+ones. An empty path in the first part corresponds to a start
+with $v=0$. Every recorded value is realisable. Conversely, cutting
+off the last step of any path places its value in one of these
+two sets. Multiplicities are immaterial.
+
+\paragraph{Optional size bounds.}
+The following additional pruning speeds up one implementation.
+A separate enumeration below omits all size tests. For
+$1\le k\le11$ and $A_k(t)=A_k\cap\pi^{-1}(t)$ we have
+\begin{equation}\label{eq:smalllookup}
+       |A_k(t)|\le m-(11-k)+[t=0].
+\end{equation}
+To see this for $t\ne0$, continue the path with zero differences
+except for one nonzero difference $d=-t/h_p$ at a chosen position
+$k<p\le11$. Use right boundary $w=-d$ at $p$.
+The amount added is
+\[
+              I_p(-t)=-F_{p-1}(d)-F_p(-d).
+\]
+All $11-k$ such amounts are different. In fact their negatives
+are the contributions from a single nonzero letter $d$ at $p$.
+Since $h_pd=-t$, all these words can be completed by the same
+correction in slot 13. The remaining contributions agree. They all give the same trace by deleting the letter at
+$p$. None of the additions may cancel an element of $A_k(t)$.
+For $t=0$ and $k\le9$, first put a fixed nonzero difference
+$d'$ at $k+1$, then cancel its projection by a single difference
+at any of $p=k+2,\ldots,11$. The additions
+$b_{k+1}(d')+I_p(-h_{k+1}d')$ are again distinct and cannot
+cancel an element of $A_k(0)$. For $k\ge10$ the zero-fibre
+bound is automatic. This proves~\eqref{eq:smalllookup}.
+
+For the groups with cyclic 5-primary factor of order 25, at
+$m=20$ and $k\le9$ we decrease the bound~\eqref{eq:smalllookup}
+by one. At the final position $p=11$ of the above test, vary
+the right boundary. For a fixed $d\ne0$, $\partial_d F_{11}(w)$
+takes at least two values. Otherwise its constant value would
+be killed by five while projecting to $P_{11}d\ne0$, which is
+impossible in these groups. The resulting amounts at 11 are
+distinct from all the earlier ones. In the single-letter test
+give slot 12 a common entry $w+d$ and use a common correction
+in slot 13. Relative to the common exterior contribution, the
+amounts for $p<11$ stay fixed, and the amount at 11 becomes
+$\partial_d F_{11}(w)-F_{10}(d)$. All these marked words
+again share a trace. The same extra choice works
+in the zero-fibre test with fixed first difference.
+
+\subsection{Last two tables and finite results}
+
+First run the test for $k=1,\ldots,11$. For every survivor
+rebuild $A_{11}$ starting with $A_2=\{0\}$, using positions
+3 through 11. Now slot 1 is free to enforce the check even
+if the shift ends at 12 or 13. Apply~\eqref{eq:rejectlookup}
+and the update at 12. Do the same at 13 with
+$F_{13}(d)=-(0,c(d))$. Indeed the contribution of the endpoint
+to the difference is
+$c(z_{13})-c(z_{13}+e_{13})$, precisely
+$\partial_{e_{13}}F_{13}(z_{13})$ in the second coordinate.
+A common translation of both words can prescribe $z_{13}$
+because $P_{13}=0\bmod5$. The terminal test therefore allows
+\emph{all} endpoint tables, with no additivity assumption.
+
+\paragraph{Reproduction.}
+This pseudocode gives the full search with the optional
+size tests. The table
+$F_{13}$ can be tested using the same loop since $P_{13}=0\bmod5$.
+All input arguments of tables are reduced modulo five.
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\small
+\begin{verbatim}
+extend(k, previous, A):
+  for F in all tables at k:
+    if any previous[d] - F[w+d] + F[w] in A
+       over nonzero d and all w: continue
+    B = {a + F[d] - previous[d] : a in A, d in F_5}
+    add {F[d] - previous[v+d] + previous[v] : d,v in F_5} to B
+    if k <= 11 and any fibre exceeds its bound: continue
+    save F in slot k, count this prefix
+    if k == 11: rebuild B from slots 3..11 as above
+    if k < 13: extend(k+1, F, B)
+start with extend(1, zero table, {0})
+\end{verbatim}
+\end{minipage}
+\end{center}
+There are $m^4$ possibilities for a table with $F(0)=0$ and
+$\pi F(d)=P_kd$. Rejecting a partial assignment as soon as an
+available derivative fails the first test or the partial union
+exceeds a size bound gives the same answer.
+
+For speed, use symmetry reduction only on the first table. Use input rescalings
+$d\mapsto ad$ combined with automorphisms of $L$ inducing
+$a^{-1}$ on the projection. Every extension of a given first table
+corresponds to an extension of each of its transforms. Order tables
+by the base-$m$ number of the four lift indices at inputs
+$1,2,3,4$, least significant first. Here $L$ is the product of
+cyclic factors in the order shown below. The first is least
+significant and projects by reduction. The lift index is the
+integer representing the element divided by five and rounded down.
+Keep the first table of each orbit and multiply by the number of
+distinct first tables in its orbit to recover unnormalised counts.
+
+The table gives the raw number of prefixes at step three, the first
+step with no extension, and counts \emph{after} the first-table
+normalisation for the last three steps. A tuple denotes the orders
+of the cyclic factors.
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$m$& $L$ & Raw at 3 & First empty & At 11 & At 12 & At 13\\
+\midrule
+13&$(5,13)$&144&5&0&0&0\\
+14&$(5,14)$&2\,016&7&0&0&0\\
+15&$(75)$&9\,710&9&0&0&0\\
+15&$(5,15)$&1\,440&4&0&0&0\\
+16&$(5,16)$&181\,208&11&0&0&0\\
+16&$(5,8,2)$&263\,504&6&0&0&0\\
+16&$(5,4,4)$&92\,256&5&0&0&0\\
+16&$(5,4,2,2)$&123\,840&5&0&0&0\\
+16&$(5,2,2,2,2)$&0&3&0&0&0\\
+17&$(5,17)$&660\,096&12&4&0&0\\
+18&$(5,18)$&4\,154\,324&13&20&2&0\\
+18&$(5,6,3)$&2\,526\,368&6&0&0&0\\
+19&$(5,19)$&19\,083\,204&13&70&10&0\\
+20&$(100)$&27\,268\,200&---&390&60&6\\
+20&$(50,2)$&41\,652\,420&7&0&0&0\\
+20&$(5,20)$&73\,146\,360&7&0&0&0\\
+20&$(5,10,2)$&68\,331\,960&5&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This eliminates every possible augmented group $L$ of order
+below 100.
+For the cyclic group of order 100, expanding the six surviving
+chains by the same joint symmetry gives exactly 160 distinct chains.
+To check the identification, form for each binary pair
+$(\epsilon_L,\epsilon_R)$ the following chain in $\Z_{100}$,
+using least residues $0\le d\le4$,
+\[
+  F_i(d)=P_i d+
+    5[d\ge3]\big(\epsilon_R[i=12]-\epsilon_L[i=1]\big)
+                  \quad(1\le i\le13).
+\]
+For every unit $v\bmod100$, apply $F_i(d)\mapsto vF_i(v^{-1}d)$
+with the input reduced modulo five. These four times forty chains
+are precisely the expanded set. A unit multiplier is a renaming
+of the reachable values. The input rescaling accounts for $\alpha$
+in~\eqref{eq:endmod}. Attainability has already been proved, so
+the necessary tests give an exact classification on the even digits.
+
+\subsection{Checks of the finite enumeration}
+
+\paragraph{With the size bound.}
+In the full run the program \word{difference\_tables.cpp} takes
+the argument \word{-{}-all}. The verifier compares every row,
+including all 484 prefix representatives through level 11.
+A separate count uses \word{check\_difference\_counts.cpp},
+with prime-power factors, reversed differences and elementary
+generators for the first-table symmetries. All $17\cdot11$
+raw counts agree. A further check
+for the two order-75 groups constructs rows by increments around
+a five-cycle. These tests share the size bounds.
+
+\paragraph{Eliminating the size filter.}
+The alternative program \word{nocap.cpp} uses only the obstruction
+from a completed shift. In particular it never uses
+\eqref{eq:smalllookup} or its order-100 improvement. Write
+$Q=-A_{k-1}$ and $B=F_{k-1}$. The allowed increments of $F$ are
+\[
+  D_d=\pi^{-1}(P_kd)\setminus(Q+B(d)),\qquad d\ne0 .
+\]
+Intersect $D_d$ with $-D_{-d}$ to account for the reverse edge.
+A row assigns values to five vertices, with $F(0)=0$ and
+$F(j)-F(i)\in D_{j-i}$ on every edge of the complete graph.
+For $s=1$ or 2, put the vertices in order $0,s,-s,2s,-2s$.
+At each vertex try every value satisfying all earlier edges.
+Each admissible assignment occurs exactly once. Replace $Q$ by
+\[
+ Q\ \cup\!\!\bigcup_{e\in\F_5^\times}
+ \left((Q+B(e)-F(e))\ \cup\
+       \{\partial_e B(v)-F(e):v\in\F_5\}\right).
+\]
+On restarting at slot 3 the code uses $\varnothing$ instead of
+$\{0\}$. Only zero can be missing at any later step. For $e\ne0$
+its translate is supplied by $v=0$, and $e=0$ copies the set.
+Zero never affects $D_d$, since $h_kd\ne0$.
+First rows use reverse digit significance. Each symmetry generator
+is checked for bijectivity, additivity and its action on $\pi$.
+
+The $24\,005$ first-row orbits cover all $1\,559\,701$ rows
+across the seventeen groups (\word{orbits.py}). At $m=19$ there
+are $19\,083\,204$ raw prefixes at level 3 with the size bound and
+$387\,423\,203\,220$ without it. Both searches agree on every
+expanded prefix at levels 11 and 12 and on all 160 full chains.
+
+\paragraph{A conditional certificate for the last two rows.}
+The next checks start from the preceding enumeration.
+They test candidate extensions without assuming that each
+intermediate prefix can occur in a correct rule.
+In \word{fixed\_pairs.csv}, each pair consists of distinct
+checksum-valid even words sharing a trace. At row 12 their endpoints
+agree, so the endpoint table cancels. Row 13 is $-c$. Each pair
+forbids the difference of two new entries that would cancel the
+earlier score difference. For each of the 484 prefixes,
+\word{literal.py} tries all extensions avoiding these prohibitions
+using the same $1\,415$ pairs at row 12 and $985$ at row 13.
+It needs no shift recurrence.
+
+Separately, \word{verify\_ends.py} tries all $85\,069\,236$ possible
+rows over both steps, using $43\,000$ assignments of 480 pairs to
+prefixes. Five variants of each pair give the lists above. At row
+12 vary the common last digit and compensate in slot 1. At row
+13 translate both words, since $P_{13}=0\bmod5$. Both checks give
+these counts, with raw multiplicities in parentheses.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & Through 11 & Through 12 & Complete\\
+\midrule
+17 & $4\ (256)$ & $0$ & $0$\\
+18 & $20\ (480)$ & $2\ (48)$ & $0$\\
+19 & $70\ (5\,040)$ & $10\ (720)$ & $0$\\
+20 & $390\ (10\,400)$ & $60\ (1\,600)$ & $6\ (160)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=19$ the witnesses exclude every increment
+$F_{13}(v+1)-F_{13}(v)$ for eight of the ten remaining prefixes.
+The other two force the $\Z_{19}$ increment to be 2 or 9,
+respectively, at every $v$. Its sum over five steps would be
+10 or 7 modulo 19, whereas it must telescope to zero.
+
+The witnesses need not list every collision. Each exclusion is
+sound, and the survivors are precisely the 160 chains already
+proved correct. The literal-symbol search
+\word{check\_difference\_ends.cpp} agrees.
+Thus the exclusion of smaller groups and the identification
+of the equality cases use the full prefix coverage together with
+the terminal checks.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{gs1}
+GS1, \href{https://ref.gs1.org/standards/genspecs/24.0.0/}{\emph{GS1 General Specifications}},
+Release 24.0, 2024, Sec.~7.9.1, Fig.~7.9.1-1, p.~477.
+\href{https://support.gs1.org/support/solutions/articles/43000734124-what-is-the-difference-between-a-gs1-gtin-a-barcode-an-ean-and-a-upc-}{GS1 on GTIN and EAN}.
+
+\bibitem{wit}
+H.~S. Witsenhausen,
+The zero-error side information problem and chromatic numbers,
+\emph{IEEE Trans. Inform. Theory} \textbf{22} (1976), 592--593.
+\doi{10.1109/TIT.1976.1055607}.
+
+\bibitem{lev}
+V.~I. Levenshtein, Binary codes capable of correcting deletions,
+insertions, and reversals, \emph{Dokl. Akad. Nauk SSSR}
+\textbf{163} (1965), 845--848.
+\href{https://www.mathnet.ru/eng/dan31411}{Math-Net.Ru, dan31411}.
+
+\bibitem{ten}
+G. Tenengolts, Nonbinary codes, correcting single deletion or insertion,
+\emph{IEEE Trans. Inform. Theory} \textbf{30} (1984), 766--769.
+\doi{10.1109/TIT.1984.1056962}.
+
+\bibitem{colour}
+D. Cullina, A.~A. Kulkarni and N. Kiyavash,
+Two approaches to the construction of deletion correcting codes:
+weight partitioning and optimal colorings, 2012. \arx{1211.4056}.
+
+\bibitem{composition}
+D. Cullina, N. Kiyavash and A.~A. Kulkarni,
+Restricted composition deletion correcting codes,
+\emph{IEEE Trans. Inform. Theory} \textbf{62} (2016), 4819--4832.
+\doi{10.1109/TIT.2016.2544348}.
+
+\bibitem{sync}
+R. Venkataramanan, V. Narasimha Swamy and K. Ramchandran,
+Low-complexity interactive algorithms for synchronization from
+deletions, insertions, and substitutions, Sec.~III,
+\emph{IEEE Trans. Inform. Theory} \textbf{61} (2015), 5670--5689.
+\doi{10.1109/TIT.2015.2466635}.
+
+\bibitem{templates}
+H.~C. Ferreira, K.~A.~S. Abdel-Ghaffar, L. Cheng, T.~G. Swart and
+K. Ouahada, Moment balancing templates: constructions to add
+insertion/deletion correction capability to error correcting or
+constrained codes, \emph{IEEE Trans. Inform. Theory} \textbf{55}
+(2009), 3494--3500. \doi{10.1109/TIT.2009.2023682}.
+
+\bibitem{systematic}
+M. Abroshan, R. Venkataramanan and A. Guill\'en i F\`abregas,
+Efficient systematic encoding of non-binary VT codes,
+\emph{IEEE Int. Symp. Inform. Theory}, 2018, 91--95.
+\doi{10.1109/ISIT.2018.8437715}.
+
+\bibitem{colouring}
+Y. Li, R. Gabrys and F. Farnoud,
+Constructing low-redundancy codes via distributed graph coloring,
+2025. \arx{2512.04197v1}.
+
+\bibitem{burst}
+Z. Ye, Y. Sun and G. Ge, Optimal $t$-burst edit correcting codes,
+2026. \arx{2612.19931v1}.
+
+\bibitem{dual}
+I. Horbatyi and O. Usatyi,
+Single-deletion recovery in linear codes: a dual-filter criterion
+and algebraic decoding algorithm,
+\emph{Int. J. Electron. Telecommun.} \textbf{72}(4) (2026), 1--7.
+\doi{10.24425/ijet.2026.6329}.
+
+\bibitem{dvt}
+T.~T. Nguyen, K. Cai and P.~H. Siegel,
+A new version of $q$-ary Varshamov--Tenengolts codes with more
+efficient encoders: the differential VT codes and the differential
+shifted VT codes, \emph{IEEE Trans. Inform. Theory} \textbf{70} (2024),
+6989--7004. \doi{10.1109/TIT.2024.3417894}.
+Preprint numbering in \arx{2311.04578v1}.
+
+\bibitem{babu}
+N.~S. Babu, A. Krishnamoorthy, R.~M. Roth and P.~H. Siegel,
+On differential Varshamov--Tenengolts codes,
+\emph{IEEE Int. Symp. Inform. Theory}, 2025, 1--6.
+\doi{10.1109/ISIT63088.2025.11195208}.
+
+\bibitem{monotone}
+H. Takahashi and M. Hagiwara, Decoding algorithms of monotone codes
+and azinv codes and their unified view,
+\emph{Int. Symp. Inform. Theory Appl.}, 2020, 284--288.
+\arx{2004.06931}.
+
+\bibitem{chen}
+Y. Chen, M. Niemenmaa and A.~J. Han Vinck,
+A general check digit system based on finite groups,
+\emph{Des. Codes Cryptogr.} \textbf{80} (2016), 149--163.
+\doi{10.1007/s10623-015-0072-8}.
+
+\bibitem{anticode}
+D. Bar-Lev, T. Etzion and E. Yaakobi,
+On the size of balls and anticodes of small diameter under the
+fixed-length Levenshtein metric,
+\emph{IEEE Trans. Inform. Theory} \textbf{69} (2023), 2324--2340.
+\doi{10.1109/TIT.2022.3227128}.
+
+\bibitem{levsum}
+V.~F. Lev, A nonlinear bound for the number of subsequence sums,
+\emph{European J. Combin.} \textbf{118} (2024), 103907.
+\doi{10.1016/j.ejc.2023.103907}. See Theorem~1 in \arx{2212.10377v1}.
+
+\bibitem{kneser}
+M. Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen,
+\emph{Math. Z.} \textbf{58} (1953), 459--484.
+For the finite set version see M. DeVos, A short proof of Kneser's
+addition theorem for abelian groups, 2013. \arx{1303.3539}.
+
+\bibitem{scherk}
+V.~F. Lev, Restricted set addition in Abelian groups: results and
+conjectures, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{17} (2005),
+181--193. \doi{10.5802/jtnb.485}.
+
+\bibitem{birkhoff}
+R. Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
+Cambridge University Press, 2019.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Author's~text},
+Theorem~6.2.1. See also G.~D. Birkhoff, Proof of the ergodic theorem,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{17} (1931), 656--660.
+
+\end{thebibliography}
+\end{document}

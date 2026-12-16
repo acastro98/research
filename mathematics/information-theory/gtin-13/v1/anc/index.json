@@ -1,0 +1,298 @@
+{
+  "name": "Single-deletion tags under periodic checksums. Computational companion G01-R2.",
+  "scope": "The minimum of 20 is restricted to additive tables on individual differences. The unrestricted interval is 13 to 20.",
+  "usage": {
+    "requirements": "Python 3.9+ with assertions, a 64-bit Unix-like system and C++17 with GCC or Clang builtins. Standard Python library only. Use CXX to select the compiler.",
+    "start": "Run from the root of the extracted source tree. No external files or network required.",
+    "inspect": "python3 -E -B anc/verify.py --unpack calculations",
+    "example": "python3 -E -B anc/verify.py --example",
+    "standard": "python3 -E -B anc/verify.py",
+    "full": "python3 -E -B anc/verify.py --full",
+    "resumable": "python3 -E -B anc/verify.py --full --checkpoint replay",
+    "limits": "The standard run checks all stored types and reruns the prefix searches only for type 1, plus the cache controls. All terminal extensions and incidence counts are rerun. Use --full for a fresh serial traversal of both prefix searches. Supply a new checkpoint directory for a recoverable full run. Reuse that same directory to continue an interrupted run.",
+    "expected": "17 types, 484 then 72 then 6 representatives, 160 full chains. Each rule has 64260000000000 incidences with zero collisions. The example uses value 12.",
+    "layout": "cpp_sources.py contains eight readable C++17 templates. programs/ and data/ contain the Python and CSV inputs. batches.json and tables.json hold structured numeric search records. The verifier restores and hashes all 109 original files, including the two documents indexed below. All paths in these documents are relative to the restored G01-R2 tree.",
+    "roles": "The TeX build uses none of the ancillary files. Reproduction, native compilation and checking are separate local reader actions."
+  },
+  "ancillary_sha256": {
+    "batches.json": "c068e71e05989d9805dc37999d50f9ca1b05405cfc862d48c1bc39996a461221",
+    "cpp_sources.py": "d415c83c3228e6a340554d1ce612ae38218135edde6ef22553a75ef614e3a878",
+    "data/fixed_pairs.csv": "3f881112a4fa99c5f8fca758bce817c78f6194451e0947943b0facb3fab2e9cb",
+    "data/pairs.csv": "d6c02d250a710c78a06deb3ebaadbc500919b9219608a42c3ac6f08f3f828d31",
+    "programs/audit_nocap.py": "b1a97f58e1833f6bf5a3261351e256d6edfafa32fc03a912454123be9761826d",
+    "programs/cache_checks.py": "bcd4c524a5698e9ae2082b29eec4066f65b2de1460b8302fe7c3c9625e9acae5",
+    "programs/example.py": "a012c701764b8bf928e89ea0a148244f6511eb9be1a445754c54d5656662b12d",
+    "programs/gtin.py": "f01a292803e05d7fe752f9cd15fd24b66575c5833e7b744d8a93fceda3bf075b",
+    "programs/link_prefixes.py": "234ba18ce2a54831117f264fa2f8b8d982af927621c217cc065da364196b09b8",
+    "programs/literal.py": "de6754ff41a82444505765d0a890c6e5c64a29e1ed1eac51720901256aee90ee",
+    "programs/literal_alternate.py": "7a85064b841d9ccc9e9fbc997e2998d97807720b79e5f82500823d2cc6da53ca",
+    "programs/logic_checks.py": "347f88d24ae6fb21a67f529d22ad9e75a179d8c590cda72935327f9076807ffc",
+    "programs/orbits.py": "220ea49e00732cbfa83a318c8b66fd09db0a10dabff2f4774dc5e44d1054f749",
+    "programs/pool.py": "9884ca1091712d0b5a38a9bdebb7fe1601281d6b37b5aaacbb3fe069c9e8c3b1",
+    "programs/prior.py": "816105272e932b5afb9dec3e9a7162d24d7185d485b70965bcc3de9ebfee70e9",
+    "programs/restart.py": "b910fe51879c62e9dbd77b7747f5de5b86d788ab559fa749ad0b8cd55240a4d5",
+    "programs/score_checks.py": "712faee13b38ae8104e66415f280f450ba064f6894f54f87fe0ae74117f4a17f",
+    "programs/verify.py": "dddb379bca543b5566683c3093175f7282bf44cd238b6531d4d71b44d94b06d4",
+    "programs/verify_ends.py": "93ea421cf16980a5265a795d1cdace5348745ccd69ef89bce9332f4e21cf85f5",
+    "programs/witness_ends.py": "1c87735ec1150123773acd771b6442ff0d704a219d571691bca5bb4cb7efb243",
+    "programs/witnesses.py": "172921cd13397b70f3c22fdfbc04811cbe0cff25eff699381d45a67881a10009",
+    "tables.json": "672be305e794ce813bdbfd6ecd0b42aa544b8632df69973706002d8552866f32",
+    "verify.py": "ede8deaae9f7652f663f57453fcd9e7c27e60b19f39eee01fd75a15f3a0de7c7"
+  },
+  "original_manifest_sha256": "60ac7d1a43ac19ba7e0bffbf8d2d4a2788dbfb017e13adadb435cfcbc70a8bac",
+  "original_files": {
+    "AUDIT.md": "e931f624ec6cbf00261ab61cf2188aa566966b4be83f15a43f9d2027f58e8c13",
+    "README.md": "09d0acf095899b4d2dbbdcac61520e94ec43126f297e317f993d8897836d7273",
+    "base/clean10/results/all_pairs.txt": "79bced0ebd40f72f9101c6401e16474f5835527c3cffefc490eb32fe79f5cf53",
+    "base/clean10/results/difference_counts_check.txt": "6fd7c4155063147760fae9504eb62a4f49ece09f2f8698f0839a71c7bfe46c79",
+    "base/clean10/results/difference_ends_check.txt": "bddc79321cfb48bf8b1c63e37523c7c005ac525666c6d57368da1f08de03116b",
+    "base/clean10/results/difference_tables.txt": "6ec1f0afa2c2d7caa74dbde252a56b0ccd463ee1354d122ccdb921e739322711",
+    "base/clean10/results/differences_check.txt": "d7f4f6537d141cb7a294d452b1b01e80d81df0f9c7593b4be65d70e2b501f704",
+    "base/clean10/results/end_adjustments.txt": "58e71a65bcd316e62c05e43da3d6d1752d6408e981bb961d87f7fa4e3a946cfd",
+    "base/clean10/src/all_pairs.cpp": "7573163a8516fe2eaeb0b825fd7b0965d8bf57e8509a91f4a750e8d0c4b32e55",
+    "base/clean10/src/difference_tables.cpp": "f104212b364ea94835eb659792c31e01a3b9fdd7882bab403e0d450aad1032a4",
+    "base/clean10/src/gtin.py": "f01a292803e05d7fe752f9cd15fd24b66575c5833e7b744d8a93fceda3bf075b",
+    "base/clean10/tests/check_difference_counts.cpp": "165fe32fd40d0e90770d54b4ac89478d801132cf2ffc4b97bfd9eed9707f159a",
+    "base/clean10/tests/check_difference_ends.cpp": "e0f57f72de9fcee25a49fdb00105ad3151f5f435ed403443e13d44b8ac1da262",
+    "base/clean10/tests/check_differences.cpp": "1c9064290d56ca49aca84ff2ef7b868d5b7b9675eb2d02b6d564364d35906acb",
+    "compare_pairs.cpp": "b868d2507a3a33facaabb7e36afb547558214a9a5e3630de5d6b2e432ae8dbd0",
+    "registros/fixed_pairs.csv": "3f881112a4fa99c5f8fca758bce817c78f6194451e0947943b0facb3fab2e9cb",
+    "registros/nocap/g01_000.txt": "a3acc341387c44571376dcfa842a231aef80acb86193b4fa4218810ebe0429dc",
+    "registros/nocap/g02_000.txt": "1ccd0f386fbcd143182778537107d98b5957b39ad495f7d48fc71ee848cbd9ff",
+    "registros/nocap/g03_000.txt": "f4add3b373e8dc46c5993185bb159b6b22a405e99245fc4ae097446f4162f0d4",
+    "registros/nocap/g04_000.txt": "5df1d384be543b34abe66f532f550af44f313a1be43323079426930abfa8ebac",
+    "registros/nocap/g05_000.txt": "6578efae58005e9c44f218b22248c6f1538fb819a26bddf92c05fd7dcefa007c",
+    "registros/nocap/g05_001.txt": "8c5cf8f147860232f5393bc4a751d14c95b95152221264f1418e7ff3db9df726",
+    "registros/nocap/g06_000.txt": "0f93e6e507b694698b7c20cede4039e339ccd384277c0f71a1863c911be72211",
+    "registros/nocap/g07_000.txt": "c9ad41ab4263931cb5ae8e19cddcb8bc06cf6ccbc341969c0c6d61e5986deabc",
+    "registros/nocap/g08_000.txt": "c9dde85c84202dab70ae31f16a4fee48417e16e8e1574a6c5c83ed9cf6f886fe",
+    "registros/nocap/g09_000.txt": "c6c42af276d9e040a8ab87a019b4906c561072848c9b240fc246067e052fb98d",
+    "registros/nocap/g10_000.txt": "3c5a2dd7679d15e34451f70c9ba26d7ca6d4b9861aadae27b2f02ffa94f40398",
+    "registros/nocap/g10_001.txt": "4ead7372a83904ec59226a406e24f0e97ae1c73d6bb0db04a60395f59d559549",
+    "registros/nocap/g11_000.txt": "602d389866d011e1433f89e3a58a9d8e6d2965e85a084daf9ffea9e9a2bf1d0d",
+    "registros/nocap/g11_001.txt": "b06533fd4130fc6efde116ea2af0c25a6101a16b67ecbc9bbc91b8a61aba30ec",
+    "registros/nocap/g11_002.txt": "c6a6e490cbf6222019c2908e32a3a98adc5a67c17bac89587541aee4a9ddec81",
+    "registros/nocap/g11_003.txt": "4089850f22847aa798d1fc69838bfbbf359c41089b3039c1c5d8b70ab0fecdca",
+    "registros/nocap/g11_004.txt": "f96cff2a47c11ede27b5781c353cc122a2b8897aa98a32f7a8c0d92ed05aa3fe",
+    "registros/nocap/g11_005.txt": "e84e6c51fb335f923f51d96fdadb1ed0598a96c1ec0b669542bf3a3aea4a2768",
+    "registros/nocap/g12_000.txt": "944ec128fe19cbe19cb6e6f48fa4597df045afeb5ae203b9c6d74510d285e048",
+    "registros/nocap/g12_001.txt": "f30f0d2c61ad1c7e420e99549ce9669a881c128e20d946ad5c7f4f333752950f",
+    "registros/nocap/g13_000.txt": "658ef9b06ae430104f45f1ee9d6d0df91c86c6a9b9c49941127473d7fcfcb0e2",
+    "registros/nocap/g13_001.txt": "93e624c690c4020418643f232df10391b24c7dc194386c67b0807b6b68ecb229",
+    "registros/nocap/g13_002.txt": "ac93def517390de086182e4a0d70a7dbc3d14362262a8834967e4aa06149bcdc",
+    "registros/nocap/g13_003.txt": "71c1ca2a2fddba5942598b17e6f1c1eefa465695223089efdfdede7bcda34f65",
+    "registros/nocap/g13_004.txt": "5f8194a0ac45ff8cb525815dbe43042367db3a1d8251bf23e432be4d505251a4",
+    "registros/nocap/g13_005.txt": "5e2ff44ab40830b8a99c0aee987f1ae8f005ad16d1efd1755cabc2174fe82926",
+    "registros/nocap/g14_000.txt": "81d483b31775e27f08663cfa5e2b99f8b921b5b7d6a5ae63971b85090c28ff21",
+    "registros/nocap/g14_001.txt": "f3e558f30ed9280d57e2b02b531ad38b1e78d6e42721e36e6325772f02c54032",
+    "registros/nocap/g14_002.txt": "40755a9b7da9cdb121ef2caee24ad877d904ddac3415e2bfbe39f36023e50bf1",
+    "registros/nocap/g14_003.txt": "2daf8d4dd10de96ec30ccc04c0a0aeadad31330e0b534df8f128f9e00734747d",
+    "registros/nocap/g14_004.txt": "934269982be2b6d9825faf32840b9bd2f6c45fbcb5e2d53da81b1e760954e639",
+    "registros/nocap/g14_005.txt": "aabf8859f79bdf647fdd59b7354fccc9dfefbf3af09400b2455ce7c35326bf15",
+    "registros/nocap/g14_006.txt": "c982f5cd8b91217a2f5217c4748c2b2fe76a803b86a9f6b701e35d96bd238a86",
+    "registros/nocap/g14_007.txt": "6d1f7e3bad8f1e6b9e4c4573a249e06477eeea50cc0f7a40aece80feb37b8d0f",
+    "registros/nocap/g14_008.txt": "0723b228124109de460e4c804f377f346b021ff426cba93c0e419c8a4f153d7f",
+    "registros/nocap/g14_009.txt": "554053dd291201524f8113ebecf8923fec2717384b90ad79f59b39231157fc28",
+    "registros/nocap/g14_010.txt": "2f409e5483b025b4ec73cda46f47496b3b75804ab86a5f7c052c53d2dc622435",
+    "registros/nocap/g14_011.txt": "9e360139016cc67ffbb35e1b83ecb5c27668028cf98741bc0b8f8e7074759d35",
+    "registros/nocap/g14_012.txt": "0e2b9b5397bf52755da278a241516c1b53324b69a4d3f87bb5eb5f38f24a2fde",
+    "registros/nocap/g14_013.txt": "d2d8adaf89225cab4815e4579b3cb8b4dd375e035dced38d8df89734e4894a97",
+    "registros/nocap/g14_014.txt": "19b66f0f7a195db9cfb79007d27c2fe0e0c70905392fc787ee33256b0c2f91b0",
+    "registros/nocap/g14_015.txt": "be66e54419437a631b6019d0cb2d0e8b83d721bbf78ccc1bcbc542572d0b2bde",
+    "registros/nocap/g14_016.txt": "08b7ab80532247c3e57b377b0f479a055371f13daa5ef16f0db9ff969e0d23b7",
+    "registros/nocap/g14_017.txt": "e7d8e4692669bdddae4351d2ad74033c56771a1e4cb378d3111724315e98f41d",
+    "registros/nocap/g14_018.txt": "5a771c6d05db3bd18e955bc0a56bc541274f1ca308a95bd2162a5eb7b98cdade",
+    "registros/nocap/g14_019.txt": "46cc040c48e907be8c7dbfbd7dca4a6fb6a2e2572cf19822eb16d5d253882bb5",
+    "registros/nocap/g14_020.txt": "94e6e01721b9302fa2719c115db4ee2bba591438c1cce9a4e4867cbfd7d008b7",
+    "registros/nocap/g14_021.txt": "12616e6703b1171f334bf19964ff1e841e8949d0969b0dc78030f67f8e9bf668",
+    "registros/nocap/g14_022.txt": "54a0ecf272912ad3ffe654adf67a07fdfb53e3492572f85da49cbaebc18b031c",
+    "registros/nocap/g14_023.txt": "9758b2cb9729875ff62e5aa77bd2bf9cc770da8ca995175a08585ed406cf9b5d",
+    "registros/nocap/g15_000.txt": "f6634c39d35f6bfdb9acee884b668ed9348f317853baa81c5cd789089e8c49bf",
+    "registros/nocap/g15_001.txt": "e681f8bd22a3832d5db44e4d3abeb82dcff6e609d6d673749f45ef5ab6cded3f",
+    "registros/nocap/g15_002.txt": "b2386575b91ab79b5fa90d22813381f38c011d80a634564271ad69aaac521983",
+    "registros/nocap/g15_003.txt": "49f982079e647aadc42f7a2937d24c91e73ec3f743b2afd9fd5f5c751577fd8d",
+    "registros/nocap/g15_004.txt": "ed13e43537c63514d67f9260de85688ff4a0246622e5f6280519806af6aad75b",
+    "registros/nocap/g15_005.txt": "b4ee99e93b3e86f34e333c8ac4073e32da790df3437e8e9ced83229431f421da",
+    "registros/nocap/g15_006.txt": "d498580c39ae562707ee15d8c517a11267db77ae0798390c4ef082f4f28ed109",
+    "registros/nocap/g15_007.txt": "cede3dea52972cbbafd5db20e5eb5a3f88837b0098935d78db47b668b75233ff",
+    "registros/nocap/g15_008.txt": "c22ee9f6e95128be5f096fc7c0edafb2bd1c9c6206d56c40e5fc8c9c0f864645",
+    "registros/nocap/g15_009.txt": "5a441d85e1e7b41af2aa4cdd7b1ce97a5641eedc2a777158feac36871b1ad6ce",
+    "registros/nocap/g16_000.txt": "1f36da206acc3078aca6ff998f81d5c7b4fddd20e8c22ad7e6a7da7782b3b08d",
+    "registros/nocap/g16_001.txt": "4f4fac2f2db2aa5a285ad205b44e983b0873d027a1e615728a53a2c3fd4026c9",
+    "registros/nocap/g16_002.txt": "eef759a0d987c234e2df137ced63a53d1b07bc8925e0f4acae09e7a488477430",
+    "registros/nocap/g16_003.txt": "d87d8166ebffead602f9697a9788eef7a8117af6975d0e6bdb4419422388ef50",
+    "registros/nocap/g16_004.txt": "d4d24783c93fa695dd2ab0fb2d84552df3dc8c13188327ea9ddd380da9f8a507",
+    "registros/nocap/g16_005.txt": "a32232e9e8e11fd3f555b7137c90c80b99a513e64bc9d24397c67da06d11e014",
+    "registros/nocap/g16_006.txt": "523a3c07a35e09c1b3b49009a597ae40fcb9451505f0befa103b649238cab4a6",
+    "registros/nocap/g16_007.txt": "fc81142cbfb667395640e1cfd9e1bce6b41eff4bd3b9755536d255553ce8cb4d",
+    "registros/nocap/g17_000.txt": "631c8dedb1de16f48ff7e6a8c8beb4e19e007e5e18ea8b03dc6afafd217e9641",
+    "registros/nocap/g17_001.txt": "2861562a2ad5c519eb7d6e6db049e705a350c12ebe9c77bf3fe9f694254b2570",
+    "registros/nocap/g17_002.txt": "0d6e2504605354cec697579d3497b0429b7ea4002fc339baff3f6e6960137da8",
+    "registros/nocap/g17_003.txt": "667bc08ba72eafbc0fde0099ce087fe788bb048c69d6b81776c3bb20167aea30",
+    "registros/nocap/source.sha256": "6394d02a8607e8b4d7790625b1bba492468a244fd2fa9c52d2bc353053537a0d",
+    "registros/pairs.csv": "d6c02d250a710c78a06deb3ebaadbc500919b9219608a42c3ac6f08f3f828d31",
+    "scripts/audit_nocap.py": "b1a97f58e1833f6bf5a3261351e256d6edfafa32fc03a912454123be9761826d",
+    "scripts/cache_checks.py": "bcd4c524a5698e9ae2082b29eec4066f65b2de1460b8302fe7c3c9625e9acae5",
+    "scripts/example.py": "a012c701764b8bf928e89ea0a148244f6511eb9be1a445754c54d5656662b12d",
+    "scripts/link_prefixes.py": "234ba18ce2a54831117f264fa2f8b8d982af927621c217cc065da364196b09b8",
+    "scripts/literal.py": "de6754ff41a82444505765d0a890c6e5c64a29e1ed1eac51720901256aee90ee",
+    "scripts/literal_alternate.py": "7a85064b841d9ccc9e9fbc997e2998d97807720b79e5f82500823d2cc6da53ca",
+    "scripts/logic_checks.py": "347f88d24ae6fb21a67f529d22ad9e75a179d8c590cda72935327f9076807ffc",
+    "scripts/nocap.cpp": "5b532d01809e87e695704c947fe68161625ccfec42a959760cc99bfab549878d",
+    "scripts/orbits.py": "220ea49e00732cbfa83a318c8b66fd09db0a10dabff2f4774dc5e44d1054f749",
+    "scripts/pool.py": "9884ca1091712d0b5a38a9bdebb7fe1601281d6b37b5aaacbb3fe069c9e8c3b1",
+    "scripts/prior.py": "816105272e932b5afb9dec3e9a7162d24d7185d485b70965bcc3de9ebfee70e9",
+    "scripts/restart.py": "b910fe51879c62e9dbd77b7747f5de5b86d788ab559fa749ad0b8cd55240a4d5",
+    "scripts/run_pairs.cpp": "e09cb76e724f402c2cda8ebf67d4fe34cb7c0afd57380404777702fe17c1f4b7",
+    "scripts/score_checks.py": "712faee13b38ae8104e66415f280f450ba064f6894f54f87fe0ae74117f4a17f",
+    "scripts/verify_ends.py": "93ea421cf16980a5265a795d1cdace5348745ccd69ef89bce9332f4e21cf85f5",
+    "scripts/witness_ends.py": "1c87735ec1150123773acd771b6442ff0d704a219d571691bca5bb4cb7efb243",
+    "scripts/witnesses.py": "172921cd13397b70f3c22fdfbc04811cbe0cff25eff699381d45a67881a10009",
+    "verify.py": "dddb379bca543b5566683c3093175f7282bf44cd238b6531d4d71b44d94b06d4"
+  },
+  "original_to_anc": {
+    "base/clean10/src/gtin.py": "programs/gtin.py",
+    "registros/fixed_pairs.csv": "data/fixed_pairs.csv",
+    "registros/pairs.csv": "data/pairs.csv",
+    "scripts/audit_nocap.py": "programs/audit_nocap.py",
+    "scripts/cache_checks.py": "programs/cache_checks.py",
+    "scripts/example.py": "programs/example.py",
+    "scripts/link_prefixes.py": "programs/link_prefixes.py",
+    "scripts/literal.py": "programs/literal.py",
+    "scripts/literal_alternate.py": "programs/literal_alternate.py",
+    "scripts/logic_checks.py": "programs/logic_checks.py",
+    "scripts/orbits.py": "programs/orbits.py",
+    "scripts/pool.py": "programs/pool.py",
+    "scripts/prior.py": "programs/prior.py",
+    "scripts/restart.py": "programs/restart.py",
+    "scripts/score_checks.py": "programs/score_checks.py",
+    "scripts/verify_ends.py": "programs/verify_ends.py",
+    "scripts/witness_ends.py": "programs/witness_ends.py",
+    "scripts/witnesses.py": "programs/witnesses.py",
+    "verify.py": "programs/verify.py"
+  },
+  "no_size_source_sha256": "5b532d01809e87e695704c947fe68161625ccfec42a959760cc99bfab549878d",
+  "documentation": {
+    "README.md": [
+      {
+        "heading": "Single-deletion tags under periodic checksums",
+        "level": 1,
+        "blocks": [
+          {
+            "paragraph": "**Computational companion G01-R2 · 16 December 2026.** The paper identifies this archive by the SHA-256 digest of its root `SHA256SUMS`. A manifest identifies bytes. It does not certify a proof or a publication."
+          }
+        ]
+      },
+      {
+        "heading": "Reproduce",
+        "level": 2,
+        "blocks": [
+          {
+            "paragraph": "Extract into an empty directory on a 64-bit Unix-like system. Use Python 3.9 or later and a C++17 compiler with GCC or Clang builtins. The Python programs use the standard library only. Keep assertions enabled. Set `CXX` to a compatible compiler if `c++` is unsuitable. On machines with a non-executable temporary filesystem, set `TMPDIR` to an empty writable location that permits execution. Run from the extracted root."
+          },
+          {
+            "commands": [
+              "python3 -B scripts/example.py",
+              "python3 -B scripts/witnesses.py",
+              "python3 -B verify.py"
+            ]
+          },
+          {
+            "paragraph": "The first command recovers `1231232123123` both from `123123123123` and from `12312392123123` using the separate value 12. The second checks the elementary proofs and failed shortcuts. The third validates each manifest entry and runs the checks in a fresh temporary copy, leaving the input files unchanged. Expected output includes `PASS all recorded types, fresh type 1 only in the prefix searches, fresh terminal checks`."
+          },
+          {
+            "paragraph": "**What the default run establishes.** It checks both recorded enumerations across all 17 types. It reruns the prefix searches from scratch for the first type only, with three additional cache probes. It checks all first-row orbits, the terminal exclusions and expanded sets, the two incidence counters, the short-word experiments and examples. Existing counts and complete output files can be internally consistent even if some branch was never visited. Do not equate this default run with repeating the full exclusion."
+          },
+          {
+            "paragraph": "To repeat all the searches from scratch, use the following **instead** of the default check. It includes the other checks, has one worker and may take hours."
+          },
+          {
+            "commands": [
+              "python3 -B verify.py --full"
+            ]
+          },
+          {
+            "paragraph": "Expect `Recomputed 72 no-size search shards byte for byte.` and `PASS full fresh enumerations`. All longer runs use the same mathematical programs and numeric inputs as the archived runs. The full command also rebuilds the two searches with the size bound and the order-75 control. Reference costs for the component programs on the original machine were about 635 and 452 seconds for the bounded enumerations, 80 seconds for the order-75 check and 4,979 seconds aggregated over the 72 parts without size bounds. Timings are illustrative. No network or data downloads are needed."
+          },
+          {
+            "paragraph": "For a resumable run of just the search without the optional size cuts use `python3 -B scripts/audit_nocap.py --run --directory ensayos/fresh`. Start with a nonexistent result directory. Use the same command after interruption. It checks the source hash and skips existing completed parts. Omitting `--directory` would use the supplied results and skip the work. Compare the output set to `registros/nocap`. See [AUDIT.md](AUDIT.md) for the invariant, records, assumptions and checks."
+          }
+        ]
+      },
+      {
+        "heading": "Scope and provenance",
+        "level": 2,
+        "blocks": [
+          {
+            "paragraph": "All inputs are synthetic decimal strings or finite groups, tables and aggregates generated by the study. All mathematical code is local project work developed with extensive AI assistance. No performance on catalogue records or optical readings is reported. The tag is supplied separately and paired reliably with the received word. The default positive lift uses 20 values. Twenty is necessary only in the specified additive table model. Sixteen partitions refer to even inputs, with decimal extensions. The general minimum remains between 13 and 20."
+          },
+          {
+            "items": [
+              "`base/clean10` retains the short paths of the earlier implementation. The three difference-table control programs, main bounded search and their respective outputs are unchanged. The decimal encoder and older pair counter are excerpts. They retain the original arithmetic and omit unrelated schemes. `compare_pairs.cpp` provides a driver for the latter.",
+              "`scripts` and `registros` contain the second implementation, the numerical records and checks. The stored 72 parts have the exact source hash in `registros/nocap/source.sha256`. Earlier labels such as v01 in source comments refer to the unchanged computational revision. The two searches share a necessary mathematical condition.",
+              "R2 adds `scripts/witnesses.py`, the packaged incidence driver, the verification workflow and these instructions. No private reports, third-party papers, manuscript, external datasets, binaries or prebuilt execution environments are required. No third-party endorsement or release licence is asserted here."
+            ]
+          },
+          {
+            "paragraph": "The periodic limiting theorem and the group reduction require mathematical review. Finite tests cannot replace those arguments. In particular a terminal certificate alone cannot prove the preceding list of prefixes exhaustive."
+          }
+        ]
+      }
+    ],
+    "AUDIT.md": [
+      {
+        "heading": "Audit map for G01-R2",
+        "level": 1,
+        "blocks": []
+      },
+      {
+        "heading": "Mathematical interface",
+        "level": 2,
+        "blocks": [
+          {
+            "paragraph": "Read the paper's Appendix A first. Set the parity selector to all even. Normalize every table at zero. Adjoin the check projection and take the subgroup generated by the normalized entries. The small-group lemma gives order $5m$ with kernel of order $m$ when the image has $13\\le m\\le20$ values. Unused ambient factors are immaterial. The search enumerates 1, 1, 2, 5, 1, 2, 1 and 4 projected group types respectively. Each stored row lists the four entries at inputs 1 through 4. A zero entry at input zero is implicit. The last row is the **negative** of the endpoint function. Changing that sign can preserve counts while changing the surviving rules."
+          }
+        ]
+      },
+      {
+        "heading": "Stage 1. Complete through row 11",
+        "level": 2,
+        "blocks": [
+          {
+            "items": [
+              "`base/clean10/src/difference_tables.cpp --all` after compilation enumerates with the size tests. Use the double dash. The binary with no arguments skips order 100. `base/clean10/results/difference_tables.txt` contains one section per projected type, normalized and raw counts, prefix representatives with first-row orbit weights and surviving full tables. `base/clean10/tests/check_difference_counts.cpp` uses different coordinates and compares 17 times 11 raw counts. `check_differences.cpp` is a further check for the two groups of order 75. Their expected outputs are in `base/clean10/results`.",
+              "`scripts/nocap.cpp` omits both optional size tests. In the paper's notation it stores $Q=-A$, where $A$ is the set of attainable open shifts. For the previous row $B$, each new row $F$ must satisfy $F(w+d)-F(w)\\notin Q+B(d)$ for every nonzero $d$ and every $w$, in the required projection fibre. All five vertices and all ten unordered pairs are checked, with constraints in both directions. The new set contains $Q$, every $Q+B(e)-F(e)$ and every $B(v+e)-B(v)-F(e)$. The slot-3 restart can omit zero because the test is in a nonzero fibre and the term with $v=0$ supplies the needed translate. `restart.py` checks this convention on the terminal inputs. The mathematical necessity of this test is common to the searches.",
+              "`audit_nocap.py` partitions **first-row orbit indices** among files `gII_KKK.txt`, by residue KKK modulo the recorded stride for group II. The old pilot comment in `nocap.cpp` refers to using one unsplit job. A stride larger than one gives full coverage when all its remainders are run. The records have 72 parts across the 17 types. `orbits.py` uses a probe from the hashed source, explicit automorphisms and fixed-point counts to check 24,005 orbits covering 1,559,701 first rows and terminal record ownership. `cache_checks.py` compares three sample starts with, without and instrumenting the cache.",
+              "Compare **expanded sets**, as the choice of orbit representatives differs. There are 484 representatives through row 11, covering 16,176 raw chains. For kernel size 19, row 3 has 19,083,204 raw prefixes with the optional bounds and 387,423,203,220 without them. That difference is expected. Both methods agree on every expanded row-11 prefix. Matching final counts alone would be a weaker check."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Stage 2. Conditional on the prefixes",
+        "level": 2,
+        "blocks": [
+          {
+            "items": [
+              "`literal.py` uses only genuine pairs of distinct checksum-valid even words sharing a trace, read from `registros/fixed_pairs.csv`. There are 1,415 pairs for row 12 with common endpoint and 985 for row 13. `literal_alternate.py` uses the other choice of first-row representatives. The second step has the same sign convention as the search. No shift recurrence is required for these literal tests.",
+              "`witness_ends.py` reconstructs the more compact certificate from the bounded prefix records. `verify_ends.py` checks 556 entries with 43,000 uses of 480 pairs and tries all 85,069,236 next rows. The `pool.py` expansions reproduce the fixed lists. The regenerated certificate is compared **after** decompression. `link_prefixes.py` transports both levels 11 and 12 between representations. `check_difference_ends.cpp` makes an additional literal-symbol check.",
+              "The counts at levels 11, 12, 13 are 484, 72, 6 representatives or 16,176, 2,368, 160 raw chains. All complete chains occur in the cyclic group of order 100. `audit_nocap.py` compares sets in both directions against the four switch choices and forty units. This is separate from the hand proof that exactly sixteen equality partitions on the even words result."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Other checks",
+        "level": 2,
+        "blocks": [
+          {
+            "paragraph": "`scripts/run_pairs.cpp` counts unordered pairs with a designated common trace for lengths 3, 5 and 13, with all four scales and both binary switches. For lengths 3 and 5 it also constructs the words by direct insertion into every possible trace. `registros/pairs.csv` gives the total, zero bin, off-grid mass and bins at multiples of five. The short variants are implementation tests, without a claim that they correct all edits. The length-13 total per rule is 64,260,000,000,000 incidences, zero collisions and zero off-grid mass. `compare_pairs.cpp` checks a separate counter for the four unscaled length-13 settings. The four residue multipliers permute valid words and their traces."
+          },
+          {
+            "paragraph": "`logic_checks.py` tests structural steps and adversarial examples. `score_checks.py` checks both decoders and finite instances of the lift. `prior.py` and `witnesses.py` test the ordinary syndromes, failed shortcuts and the explicit attainment and partition witnesses. The optional switches are implemented by `difference_tag`. Use `decode` with the matching encoder. `recover` is for the default tag only."
+          }
+        ]
+      }
+    ]
+  }
+}
