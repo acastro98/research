@@ -1,6 +1,6 @@
 # Covering designs with half-size blocks from binary affine spaces
 
-Adrián Castro · Mathematics / Combinatorics · 15 December 2026
+Adrián Castro Puertas · Mathematics / Combinatorics · 15 December 2026
 
 [Hexagon preprint v1](https://hexagonmath.org/2612.02329v1) · [Published ZIP](https://hexagonmath.org/src/2612.02329v1) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
 

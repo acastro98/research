@@ -1,4 +1,4 @@
-# Research · Adrián Castro
+# Research · Adrián Castro Puertas
 
 I'm exploring how AI can help investigate a scientific question, test a proposed answer and make the evidence available for others to check. This repository collects the original proofs, code and data that accompany my public papers.
 
@@ -12,15 +12,15 @@ A test bench runs 12 of 24 modules at a time. Can you schedule the tests so that
 
 [Read the preprint](https://hexagonmath.org/2612.02329v1) · [Reproduce the results](mathematics/combinatorics/binary-coverings/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/binary-coverings/v1/)
 
-*Hexagon v1 · 15 December 2026 · Preprint · Human review pending*
+*Hexagon v1 · 15 December 2026 · Preprint · Independent human review pending*
 
 **[A missing aperture for 22 sensors with one failure](mathematics/combinatorics/fault-tolerant-rulers/)**
 
 Can 22 sensors still measure every shorter integer distance after any one fails? With the endpoints **86 units** apart, they can. At **87** they cannot. At **88** they can again. A search that stops at the first failure misses the wider layout.
 
-[Read the paper (PDF)](mathematics/combinatorics/fault-tolerant-rulers/missing-aperture-v1.pdf) · [Reproduce the results](mathematics/combinatorics/fault-tolerant-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/fault-tolerant-rulers/v1/)
+[Read the preprint](https://hexagonmath.org/2612.02988v1) · [PDF](mathematics/combinatorics/fault-tolerant-rulers/missing-aperture-v1.pdf) · [Reproduce the results](mathematics/combinatorics/fault-tolerant-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/fault-tolerant-rulers/v1/)
 
-*Submitted to Hexagon on 16 December 2026 · Independent human review pending*
+*Hexagon v1 · 16 December 2026 · Preprint · Independent human review pending*
 
 ### Information theory
 
@@ -28,9 +28,9 @@ Can 22 sensors still measure every shorter integer distance after any one fails?
 
 A digit is missing from a barcode number. In one example, **13 different originals** pass the GTIN-13 check. A separate tag with **20 possible values** lets us recover the original after one missing or extra digit. The exact minimum for unrestricted rules remains open.
 
-[Read the paper (PDF)](mathematics/information-theory/gtin-13/single-deletion-tags-v1.pdf) · [Reproduce the results](mathematics/information-theory/gtin-13/#reproduce-the-results) · [Browse the source](mathematics/information-theory/gtin-13/v1/)
+[Read the preprint](https://hexagonmath.org/2612.02969v1) · [PDF](mathematics/information-theory/gtin-13/single-deletion-tags-v1.pdf) · [Reproduce the results](mathematics/information-theory/gtin-13/#reproduce-the-results) · [Browse the source](mathematics/information-theory/gtin-13/v1/)
 
-*Submitted to Hexagon on 16 December 2026 · Independent human review pending*
+*Hexagon v1 · 16 December 2026 · Preprint · Independent human review pending*
 
 ### Operations research
 
@@ -38,9 +38,9 @@ A digit is missing from a barcode number. In one example, **13 different origina
 
 A car that averages **0.475 kW** over four hours may have to draw **1.9 kW** in a single hour. The paper determines how much power to hold in reserve for a fleet under this model. In 40 modeled workplace days, the reserve tests saved no optimization calls.
 
-[Read the paper (PDF)](mathematics/operations-research/ev-charging/power-reserves-v1.pdf) · [Reproduce the results](mathematics/operations-research/ev-charging/#reproduce-the-results) · [Browse the source](mathematics/operations-research/ev-charging/v1/)
+[Read the preprint](https://hexagonmath.org/2612.02993v1) · [PDF](mathematics/operations-research/ev-charging/power-reserves-v1.pdf) · [Reproduce the results](mathematics/operations-research/ev-charging/#reproduce-the-results) · [Browse the source](mathematics/operations-research/ev-charging/v1/)
 
-*Submitted to Hexagon on 16 December 2026 · Independent human review pending*
+*Hexagon v1 · 16 December 2026 · Preprint · Independent human review pending*
 
 ## Reading the archive
 

@@ -2,9 +2,9 @@
 
 Adrián Castro Puertas · Mathematics / Information theory · GTIN-13
 
-[Read the paper (PDF)](single-deletion-tags-v1.pdf) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
+[Hexagon preprint v1](https://hexagonmath.org/2612.02969v1) · [PDF](single-deletion-tags-v1.pdf) · [Published ZIP](https://hexagonmath.org/src/2612.02969v1) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
 
-Submitted to Hexagon on 16 December 2026. The submission was awaiting moderation when this copy was archived. Hexagon reserved the identifier `hexagon:2612.02969v1`. The PDF here was built from the submitted sources.
+Published as a preprint on Hexagon on 16 December 2026 (`hexagon:2612.02969v1`).
 
 ## Which digit went missing?
 

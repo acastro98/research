@@ -2,9 +2,9 @@
 
 Adrián Castro Puertas · Mathematics / Operations research · Electric vehicle charging
 
-[Read the paper (PDF)](power-reserves-v1.pdf) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
+[Hexagon preprint v1](https://hexagonmath.org/2612.02993v1) · [PDF](power-reserves-v1.pdf) · [Published ZIP](https://hexagonmath.org/src/2612.02993v1) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
 
-Submitted to Hexagon on 16 December 2026. The submission was awaiting moderation when this copy was archived. Hexagon reserved the identifier `hexagon:2612.02993v1`. The PDF here was built from the submitted sources.
+Published as a preprint on Hexagon on 16 December 2026 (`hexagon:2612.02993v1`).
 
 ## How much power should a charging station hold in reserve?
 
