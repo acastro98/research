@@ -1,0 +1,148 @@
+\section{Many witnesses even with free relocation}\label{sec:force}
+
+We first give a counting bound that will also certify the irrigation
+example. At any vertex chosen as root, call the subtrees hanging from
+it \emph{branches}. Include the edge from the root when counting
+cuts in a branch. Order branch weights $b_1\ge b_2\ge\cdots$,
+padding by zeros, and put $S_i=\sum_{\ell=1}^i b_\ell$.
+
+\begin{lemma}[Branch bound]\label{lem:branches}
+For $j$ cuts let $f$ be the number of branches with at least two
+cuts. If $u,v$ are the intact and worst restored weights of the
+root component, then $2f\le j$ and
+\begin{equation}\label{eq:branch}
+ u\ge W-S_{j-f},\qquad
+ v\ge W-S_{j-f}+
+ \begin{cases}
+ b_{f+1},&2f<j,\\
+ 0,&2f=j .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At most $j-f$ branches contain a cut. Only such branches can
+contribute weight outside the root component. If $j=2f$ or
+$b_{f+1}=0$, use $v\ge u$. Otherwise one of the first $f+1$
+branches has at most one cut. If it has one, restore it. If it
+has none and exactly $j-f$ branches have cuts, restore a cut in
+a singly cut branch. Such a branch exists since $j-f>f$.
+In all other cases with this branch untouched no restoration is
+needed. We are left with at most $j-f-1$ affected branches, missing
+one of the first $f+1$. As $j-f\ge f+1$, their total weight is
+at most $S_{j-f}-b_{f+1}$.
+\end{proof}
+
+If the root alone weighs at least $b_1$, its component remains
+largest in every scenario. All components away from it lie within
+individual branches. Thus $(u,v)=\score$ in this case.
+
+\begin{theorem}[Forcing internal score pairs]\label{thm:force}
+For every integer $h\ge1$ there is a positive integer weighted tree
+of height two on $6h+1$ vertices with the following properties.
+At each $k=2h,\ldots,3h$ it has exactly $h+1$ efficient pairs.
+For each of $h$ of these pairs, adding at most $3h$ leaves to its
+root gives a feasible instance with $A=B=8h+4$ and budget at most
+$k+1$. Every feasible solution uses exactly $k$ cuts in the original
+tree and realizes that designated pair there. No cut location is prescribed.
+\end{theorem}
+
+\begin{proof}
+Give the root weight $3h+2$ and attach $3h$ branches of two
+vertices each. Their total weights are
+\[
+ b_i=\begin{cases}
+       3h+2-3(i-1),&1\le i\le h,\\
+       2,&h<i\le 3h .
+     \end{cases}
+\]
+The top vertex of branch $i$ weighs one, its child $b_i-1$.
+The root dominates all branches. For a fixed $k$ in the stated
+range set
+\[
+ X=W-S_k=3h+2+6h-2k,\qquad M=8h+4.
+\]
+We will need bounds at other counts $j$ as well. If $f$ branches
+are doubly cut, Lemma~\ref{lem:branches} implies
+\begin{align}
+ u+2j &\ge X+2k+2f, \label{eq:u}\\
+ v+2j+f &\ge X+2k+3h+2\qquad(2f<j). \label{eq:v}
+\end{align}
+Indeed $S_m\le S_h+2(m-h)$ for every $m\ge0$, with equality
+for $h\le m\le3h$. Use $m=j-f$ and $b_{f+1}\ge3h+2-3f$.
+
+\smallskip
+\noindent\emph{The efficient pairs.}
+For $0\le d<h$ define
+\begin{equation}\label{eq:layers}
+ x_d=X+2d,\qquad y_d=3h+2-3d,\qquad
+ s_d=x_d+y_d=X+3h+2-d.
+\end{equation}
+Set $x_h=X+2h$ and let $s_h=x_h+1$ for $k=2h$,
+$s_h=x_h+2$ for $k>2h$. To attain $(x_d,s_d)$ for
+$0\le d\le h$, cut the top edges of the $k-d$ heaviest branches
+and both edges in the first $d$ of those branches. There are $k$
+cuts. A doubly cut branch returns at most one unit to the root.
+The largest singly cut branch returns $b_{d+1}$ when present.
+
+At $j=k$ and $f<h$, inequalities \eqref{eq:u} and \eqref{eq:v}
+give the two lower bounds $x_f,s_f$. They also do so at $f=h$
+and $k>2h$. For $f=h$ and $k=2h$ use $v\ge u+1$, since at
+least one cut exists and weights are positive integers. If $f>h$,
+then $u\ge x_h+2$ and the last pair dominates. The $x_d$ increase
+strictly while the $s_d$ decrease strictly, including the last
+step. This proves the claimed frontier. All pairs fit both caps $M$
+since $s_0\le M$.
+
+\smallskip
+\noindent\emph{Forcing a specified pair.}
+Choose $d<h$ and abbreviate $x=x_d$, $y=y_d$, $s=s_d$.
+Add
+\[
+ t=M-s=2(k-2h)+d
+\]
+unit leaves and one distinguished leaf of weight $y$ at the root.
+Here $0\le t\le3h-1$. Use the above internal witness and cut the
+distinguished edge. The new global scores are $(M-y,M)$ since
+the intact root has gained $t$ and either kind of restoration adds
+at most $y$.
+
+Consider any feasible placement with $j$ cuts inside the original
+tree and $r$ on the added edges, $j+r\le k+1$. Let $u,v,f$ refer
+only to its internal placement.
+
+If $r=0$, all $t+y=M-x$ added weight stays attached even during an
+internal restoration, so $v\le x$. For $f>h$, \eqref{eq:u} gives
+$u\ge X+2h>x$. For $f\le h$ with $2f<j$, \eqref{eq:v} gives
+$v\ge X+3h-f\ge X+2h>x$. In the remaining case $j=2f$ with
+$f\le h$, \eqref{eq:u} gives $u\ge X+2k-2f\ge X+2h>x$.
+Each contradicts $v\le x$.
+
+If $r>0$, set $a=k-j\ge r-1\ge0$. Restore the distinguished
+edge if cut, and a cut unit edge otherwise. At least
+$t+y-(r-1)$ extra weight then stays at the root. During an internal
+restoration at least $t-(r-1)$ extra weight stays there, because
+at most $y+r-1$ is detached. Thus
+\[
+ u\le x+r-1\le x+a,\qquad v\le s+r-1\le s+a.
+\]
+By \eqref{eq:u}, $2f+a\le2d<k$, so $2f<j$.
+By \eqref{eq:v}, $f\ge d+a$. These inequalities force $a=0$
+and $f=d$, hence $j=k$ and $r=1$. Equality in the internal lower
+bounds gives $u=x$ and $v=s$. If only a unit edge were cut outside,
+an internal restoration would expose $v+t+y-1=M+y-1>M$ since
+$y\ge5$. The distinguished edge is therefore forced too.
+\end{proof}
+
+The forced pair can have several witnesses. For $h=1$, $k=2$ and
+$d=0$, cut the distinguished edge and the tops of the weight-five
+branch and either weight-two branch. Both choices give $(7,12)$
+inside the original tree.
+
+A list prepared before seeing the exterior must therefore include
+at least one actual internal partition for each forced pair if it
+is to answer every completion by selection. This means at least
+$h$ partitions per layer and $h(h+1)$ across the stated layers,
+even for $A=B$. Implicit representations and recomputation are
+outside this argument. It gives no general time or space lower
+bound and need not match Theorem~\ref{thm:support}.

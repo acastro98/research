@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{Weighted tree partitions with one edge restored}{\ResearchAdrian}{Weighted tree partitions}{Graph algorithms}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\cuts}{\mathcal{C}}
+\newcommand{\score}{(N,R)}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+Cut $k$ edges of a vertex-weighted tree. Component weights must
+be at most $A$ after cutting and at most $B$ when zero or one
+cut edge is restored. We give a polynomial-time decision algorithm
+for nonnegative rational weights encoded in binary. At a rooted subproblem with
+$e$ edges, a single set of at most $1+ek$ values suffices for the
+largest weight adjacent to the root component across all cut counts
+through $k$. We characterize when one partial partition can replace
+another at the same cut count in every marked extension. For a family
+of height-two trees, adding leaves can force any of linearly many
+distinct internal score pairs at a single cut count, even when all
+cuts may be relocated. An irrigation
+example shows what an optimality certificate adds when a simple
+exchange already attains the best value after a lost reading.
+\end{abstract}
+\input{problem.tex}
+\input{algorithm.tex}
+\input{replacement.tex}
+\input{necessity.tex}
+\input{example.tex}
+\input{checks.tex}
+\clearpage
+\input{references.tex}
+\end{document}

@@ -1,0 +1,33 @@
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx}
+\definecolor{ink}{rgb}{0.10,0.17,0.22}
+\definecolor{teal}{rgb}{0,0.34,0.34}
+\definecolor{rulegray}{rgb}{0.52,0.61,0.65}
+\usepackage[unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal,bookmarksopen=false]{hyperref}
+\linespread{1.020}
+\setlength{\parskip}{3pt plus 0.6pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\ResearchSetup}[5]{%
+  \title{#1}\author{#2}\date{}%
+  \hypersetup{pdftitle={#1},pdfauthor={#2},pdfsubject={#4. #5}}%
+  \def\ResearchTitle{#1}\def\ResearchAuthor{#2}%
+  \def\ResearchShort{#3}\def\ResearchArea{#4}\def\ResearchStage{#5}}
+\newcommand{\ResearchOpening}{%
+  \markboth{\ResearchShort}{\small\itshape\ResearchShort\hfill\ResearchArea\qquad}%
+  \thispagestyle{plain}%
+  \pdfbookmark[1]{\ResearchTitle}{firstpage}%
+  \begin{center}
+  {\small\sffamily\color{teal}\MakeUppercase{\ResearchStage}\quad / \quad\MakeUppercase{\ResearchArea}\par}
+  \vspace{8pt}
+  {\LARGE\bfseries\ResearchTitle\par}
+  \ifx\ResearchAuthor\empty\else\vspace{7pt}{\large\ResearchAuthor\par}\fi
+  \end{center}}
+

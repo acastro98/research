@@ -1,0 +1,26 @@
+{
+  "sha256": {
+    "anc/audit/charts.py": "882bc3c1e4c395f06f2029435ece4ad417cbea722d9f6f3a73ff42c61b753058",
+    "anc/audit/propose.py": "d64d502e83edd80e9e13c64c2fc1d05d8185378eb5e98155df59ef041dea4421",
+    "anc/audit/review.py": "b735762bd9fe6941664dd76985164ad77cc1bc5feefa3fde6091395fd3f27747",
+    "anc/audit/support.py": "b2b74d510d39b9b1e02e8adbca615fdcd9e3624c733d70f176ef2b17c5e94991",
+    "anc/balls.py": "41d3e2fe052046d2d84ec953d20adf764e61387dc6759a072e261c64cb2addfd",
+    "anc/check.py": "024f4e87345c549981b601aab1c6d8c519acffd73efa9e8d5fc4d4154cc8bbef",
+    "anc/counts.json": "fb4eb1bd3bee777e58d8d50afa0c7a8102788ebb0cceaadc42885c93a295b7e5",
+    "anc/coupling.py": "88f24c28a7259d73d6406fa57c0eb89f7a6f39beb21ed541a1327d8607e8ba3f",
+    "anc/data.json": "2ced1557933a87c3a5eee4e2cc3de4a2960f088e100e6babde6e7cc10a0a79d0",
+    "anc/dual.py": "d4293bdc682efd74a46e80abde7532133349844a4e25d597937b75d2d2fca0ca",
+    "anc/guide.json": "69153544a24bf7850793f3777098874b59bc37834aee64e8f33b9baa87a5126b",
+    "anc/lean-report.json": "b46d64734b24eb87d6f37ef18e3aaf7863483eba13e90d565adac3b920175ec7",
+    "anc/make_profile.py": "17d40b492b9195ec018581838a817e08d9f198200131495fa796833b2658610c",
+    "anc/square.py": "0b2915304ba5c814b2dafc53b6bc6947392f1a0a70623e5a6179b6bad19bf67f",
+    "anc/supported.json": "afc9ace32a7a3035a73eb5ce7de2fbae3045258ee75ee3fe8de8021228eea9a8",
+    "anc/supported.py": "0b0c39ae00d0c4f6f71ef6563e9876636630a2857c36a9c6e63c8aaa10838e21",
+    "anc/tests/challenge.py": "ea1975a8f59ce119b6f821f261a6dd21811a9a64b09e177919811f8db73870fd",
+    "anc/tests/column.py": "87fc6d7374ff79c67e1fb12a543dbed4905143d693978ef980ffa3005641365d",
+    "anc/upper.py": "3763758bbf2a9e0ac6e649f211f55fbc94efaba739083900ebaa97429ca38df0",
+    "anc/verify.py": "aefcb52d54fbca0d1a54175aba1cf0dc903ef56046ca58c3a45148b1118f85a4",
+    "estilo.tex": "cb3e8484aea1c35884e62522c2c5f15f3ed45c50444b78f8686bf688e4f036ca",
+    "main.tex": "674c0ee0854659c689fa027a781c073d704f3788dd28311d49a558a5b39b8aca"
+  }
+}

@@ -1,0 +1,30 @@
+k 0 designs 1 score pairs 1 efficient [(442, 442, 1)] branch envelope [(442, 442)]
+k 1 designs 292 score pairs 32 efficient [(378, 442, 1)] branch envelope [(378, 442)]
+k 2 designs 42486 score pairs 634 efficient [(320, 384, 1), (378, 379, 1)] branch envelope [(320, 384), (378, 378)]
+k 3 designs 4106980 score pairs 2347 efficient [(303, 367, 1)] branch envelope [(303, 367)]
+  branches by d [(303, 367), (320, 378)]
+  all best-normal ties (failure,count) [(367, 1)]
+  all best-failure ties (normal,count) [(303, 1), (304, 1), (305, 1), (307, 1)]
+  attained by direct sort d 0 both caps 303 367 minimum meters 3
+  single-cap tree check, minimum cuts for A-1 4 for A 3 score (303, 367)
+k 4 designs 296729305 score pairs 4108 efficient [(292, 356, 1), (320, 324, 3)] branch envelope [(292, 356), (320, 320)]
+k 5 designs 17091607968 score pairs 5875 efficient [(282, 346, 1), (303, 320, 21)] branch envelope [(282, 346), (303, 320)]
+  branches by d [(282, 346), (292, 350), (303, 320)]
+  all best-normal ties (failure,count) [(346, 1)]
+  all best-failure ties (normal,count) [(303, 21), (304, 21), (305, 21), (307, 21), (309, 21), (310, 42), (311, 72), (312, 45), (313, 36), (314, 45), (315, 30), (316, 39)]
+  attained by direct sort d 0 both caps 282 346 minimum meters 5
+  attained by direct sort d 2 both caps 303 320 minimum meters 5
+  single-cap tree check, minimum cuts for A-1 6 for A 5 score (282, 346)
+k 6 designs 817548581136 score pairs 6945 efficient [(273, 337, 1), (292, 309, 21), (303, 307, 9)] branch envelope [(273, 337), (292, 309), (303, 303)]
+k 7 designs 33402699172128 score pairs 7559 efficient [(267, 331, 4), (282, 299, 21)] branch envelope [(267, 331), (282, 299)]
+k 8 designs 1189971158007060 score pairs 8049 efficient [(261, 325, 6), (273, 290, 21)] branch envelope [(261, 325), (273, 290)]
+k 9 designs 37550200986000560 score pairs 8402 efficient [(255, 319, 4), (267, 284, 84)] branch envelope [(255, 319), (267, 284)]
+  branches by d [(255, 319), (261, 319), (267, 284), (273, 284), (282, 292)]
+k 10 designs 1062670687903815848 score pairs 8726 efficient [(249, 313, 1), (261, 278, 126)] branch envelope [(249, 313), (261, 278)]
+  branches by d [(249, 313), (255, 313), (261, 278), (267, 278), (273, 283), (282, 282)]
+  all best-normal ties (failure,count) [(313, 1)]
+  all best-failure ties (normal,count) [(261, 126), (262, 126), (263, 126), (265, 126), (267, 420), (268, 420)]
+  attained by direct sort d 0 both caps 249 313 minimum meters 10
+  attained by direct sort d 2 both caps 261 278 minimum meters 10
+  single-cap tree check, minimum cuts for A-1 11 for A 10 score (249, 313)
+All endpoint ties counted, graph signatures and sorted witnesses agree.

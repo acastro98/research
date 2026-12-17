@@ -1,0 +1,218 @@
+\clearpage
+\section{An irrigation example and its limits}\label{sec:water}
+
+Rajeswaran et al.~\cite[pp.~5--7]{raj} use flow balances to narrow a
+leak search in stages. Here the meters are fixed. We first use
+individual branch tests, then combine signed readings on the same
+network. A lower bound in the first model can fail in the second.
+
+\subsection{When a branch gives a bit}
+
+Assume one independently reported excess of size $\Delta\ge d>0$
+at a demand point in a fixed time interval. Flow and demand here
+use the same units, for instance their mean rates over that interval.
+For a region $C$ without an unmeasured supply, subtract the expected
+balance from the observed signed boundary inflow. Internal flows
+cancel in the sum of the nodal continuity equations
+\cite[\S12.1]{epa}. The residual has the form
+\begin{equation}\label{eq:resid}
+ Z_C=\Delta\,\mathbf{1}_{\{v\in C\}}+e_C,\qquad
+ |e_C|\le h_C=\sum_{i\in C}u_i+\sum_{a\in\partial C}\eta_a+\sigma_C .
+\end{equation}
+Here $u_i$ bounds ordinary demand deviations, $\eta_a$ bounds
+measurement and reference errors, and $\sigma_C$ bounds unaccounted
+storage and other changes. These are simultaneous absolute bounds.
+The two possible intervals are disjoint if $d>2h_C$. This is
+necessary as well for a uniform scalar test when both full error
+intervals and the smallest excess are possible. They touch at equality.
+
+A single meter suffices for this test on a source-free branch
+with one boundary edge. Loops inside it do not affect the balance.
+One can exclude unreliable tests before building the tree.
+An arbitrary pipe on a loop generally carries only part of the change.
+Even perfect instruments cannot resolve every ordinary schedule.
+If the ordinary vector can be either $(1,0)$ or $(0,1)$, a unit
+event at the other point gives the same realized demand $(1,1)$.
+A second simultaneous event, an unknown wrong reading, or a leak
+along a pipe need not obey the single-vertex model.
+
+\subsection{The branch certificate for Balerma}\label{sec:case}
+
+Reca and Mart\'inez~\cite[\S3.3]{reca} describe an academic
+irrigation network with 443 hydrant nodes and four supplies.
+Di Menna et al.~\cite[\S3.3]{dm} study pressure sensor placement
+there. For flow tests we use the static KIOS input~\cite{kios}. Of its
+443 junctions, 442 have positive base demand, each 5.55 litres per
+second before a common multiplier of 0.45. They receive unit weights.
+The remaining junction and the four reservoirs receive weight zero.
+The connected graph has 454 pipes and cycle rank $454-447+1=8$.
+
+Join a virtual vertex to each supply by an unmeasured edge.
+A physical bridge of this augmented graph separates a source-free
+side from all supplies. Of the 308 bridges before augmentation,
+16 have supplies on both sides. Each of the remaining 292 cuts
+off positive weight. Contract all other edges for the individual
+tests. The resulting tree has 293 vertices and the supply block
+weighs 120. Reachability from all four supplies after each single
+physical edge deletion independently gives the same tests.
+
+At this root the 11 heaviest of 68 branches have weights
+\[
+ 64,\ 58,\ 17,\ 11,\ 10,\ 9,\ 6,\ 6,\ 6,\ 6,\ 5.
+\]
+Assume every retained branch gives an accurate bit.
+The two largest have immediate child subtrees of weights $(63)$
+and $(54,3)$, respectively. Since $120>64$, the root determines
+both scores. Table~\ref{tab:front} gives the complete efficient
+sets and two simple searches. Counts are points to inspect in the
+worst case. They measure neither area nor water lost.
+
+\begin{table}[ht]
+\centering
+\caption{Individual branch tests on the 442 positive demand points.
+Each pair gives the intact and one-loss maxima in that order.
+Greedy minimizes $(R,N)$ at each addition. The last column allows
+one best strictly improving exchange, retaining the design if none
+exists.}\label{tab:front}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Meters & All efficient pairs & Greedy & After exchange\\
+\midrule
+3  & $(303,367)$              & $(320,378)$ & $(303,367)$\\
+5  & $(282,346),\ (303,320)$  & $(303,320)$ & $(303,320)$\\
+10 & $(249,313),\ (261,278)$  & $(267,278)$ & $(261,278)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Certificate by inspection.}
+At ten cuts Lemma~\ref{lem:branches} gives, for $f=0,\ldots,5$,
+\[
+\begin{gathered}
+ (249,313),\quad (255,313),\quad (261,278),\\
+ (267,278),\quad (273,283),\quad (282,282).
+\end{gathered}
+\]
+Cut the ten heaviest branches at their tops to attain the first pair.
+For the third take the eight heaviest and split off $63,54$ inside
+the first two. The root weighs $442-181=261$. Those two branches
+can now return only one and four, so the largest return is 17.
+These witnesses dominate all six bounds. At nine cuts the bounds
+on $R$ are $319,319,284,284,292$. Taking the seven largest branches
+and the same two internal cuts attains 284. Thus the minimum
+for caps $(261,278)$ is ten meters in this model. For three and five cuts,
+the tight pairs use $f=0$ in both cases and also $f=2$ at five.
+At two cuts the bound allows $R=378$. Two separate branches guarantee
+at most 58 detached. In a single branch restore its top cut if
+present or either cut otherwise. At most 63 stay detached.
+Cutting above the 64-point branch and its 63-point child attains $R=379$.
+
+Two levels suffice to optimize the root scores. For $m>0$ cuts in
+a branch take its top and the $m-1$ heaviest immediate child
+subtrees, or all if fewer exist. The whole branch detaches normally
+and the selected subtrees stay detached after any loss. To bound any
+alternative, restore its top cut if present, or any of its cuts
+otherwise. The remaining $m-1$ cuts touch at most $m-1$ child
+subtrees. Spare cuts may be placed arbitrarily.
+
+\paragraph{What a simple search achieves.}
+Greedy selects subtrees of weights $64,63,58,54,17$ in that order.
+The second and fourth cuts are internal. Taking the 11-point branch
+next gives $(292,309)$. Inside the 17-point branch a subtree of
+weight $c$ gives \mbox{$(303,303+\max\{4,17-c\})$}. Three choices
+attain the best pair $(303,307)$, one each at $c=13,15,16$. Next come
+$11,10,9$ and one of four six-point branches. All $3\cdot4=12$ sets
+give $(267,278)$. Swapping the internal cut in the 17-point branch
+for the top cut of a second six-point branch gives $(261,278)$.
+
+Our adaptation of Soldevila et al.~\cite[Algorithm 1]{sol} also
+reaches $(261,278)$. Floating search considers all positions and
+ties. After each addition, try deleting a meter while more than
+two remain. Accept a best deletion only for a strict improvement
+in $(R,N)$ at the preceding size. Update that record and discard
+the larger one. No single exchange from
+$(249,313)$ strictly improves $(R,N)$.
+
+For a separate count keep every row indexed by cut count, weight
+$D$ detached from the root and largest adjacent weight $y$.
+A kept join adds detached weights and takes the larger $y$.
+Cutting off a subtree of weight $S$ with detached weight $D'$
+gives $(D+S,\max\{y,S-D'\})$. Multiply counts across independent
+choices and add over disjoint cases. At the root the scores are
+$(442-D,442-D+y)$. Counts sum to $\binom{292}{k}$ through $k=10$.
+Exactly 126 of the 1,344 ten-edge sets attaining $R=278$ also attain
+$N=261$. This count uses small integers.
+
+\subsection{Combining readings changes the answer}\label{sec:joint}
+
+Keep all pipes, all supplies and the virtual links. Allow arbitrary
+signed increments subject only to continuity, with free changes in
+supply. Use exact meter readings and first assume known ordinary
+demand. Delete the measured edges for inference. Every component
+away from the virtual vertex has a known net increment by summing
+its observed boundary flows. This identifies the event component,
+including the supply component by exclusion. Conversely, moving
+the event within a component can be offset by sending its increment
+along an unobserved path. More generally, route residual imbalances
+along a spanning tree of each component, absorbing the remaining
+imbalance at the virtual vertex. This realizes any demand changes
+consistent with the observed component totals. The assertion is
+about continuity alone. Head-loss equations may restrict the flows.
+
+Table~\ref{tab:contacts} gives two existence witnesses. Deleting a
+reading restores its edge for inference. Two components then merge
+if the endpoints differ, even if another measured edge also joins
+them. For example, in the first row, losing either of the
+two contacts between 190 and 88 permits those two blocks to merge.
+Hence the worst load is 278. In the second row, the largest merger
+has weight $190+71=261$. A ten-meter lower bound does not
+extend to this observation model.
+
+\begin{table}[ht]
+\centering
+\caption{Quotient multigraphs of two joint designs. A number names
+a block by its distinct intact mass. The supply block is 190.
+Repeated edges denote separate readings. The scores use exact
+ordinary demand.}\label{tab:contacts}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+Meters & Measured contacts & $\score$\\
+\midrule
+6 & $190$ to $42,58,64,88,88$ and $42$ to $88$ & $(190,278)$\\
+7 & $190$ to $42,58,64,71,71$ and $71$ to $42,17$ & $(190,261)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To locate the contacts in Table~\ref{tab:contacts}, run the third
+command in Section~\ref{sec:checks} on the cited input. It lists the
+pipe identifiers and checks that each loss joins exactly the two
+labelled blocks at the endpoints of that pipe.
+
+For a stress test, fix an excess of one nominal withdrawal and
+allow an independent ordinary deviation of at most $\epsilon$
+in these units at each positive point. A non-supply block of
+size $m$ has residual interval $[-m\epsilon,m\epsilon]$ translated
+by one if it contains the event. When $2m\epsilon<1$ the block is
+resolved by its balance. Otherwise it can share residual $1/2$
+under either hypothesis. Set that value in every such unresolved
+block and zero in all other non-supply blocks. The routing argument
+gives the same meter vector for any event in their union or the
+supply block. Thus the exact maximum list is the larger of the
+largest resolved mass (zero if absent) and the supply mass plus all
+unresolved masses. Apply this rule to each loss separately.
+
+At $\epsilon=0.004$, restoring the $42$--$88$ contact gives a
+non-supply mass 130 in the six-meter example. The worst list becomes
+$190+130=320$. For the seven-meter example the largest non-supply
+mass under any one loss is 113, so its score stays $(190,261)$.
+These are witnesses, with no minimality assertion for the joint
+model. The caps were chosen from the branch optimum. Neither the
+caps nor the assumed error bound are field estimates.
+
+Deployment would require synchronized readings, an independent
+alarm, verified supply and valve states, calibrated meter and
+baseline errors, and bounds on pressure response, storage and
+concurrent demand. A shared meter error enters two balances with
+opposite signs. The benchmark gives no measured detection rate,
+inspection time or water savings.

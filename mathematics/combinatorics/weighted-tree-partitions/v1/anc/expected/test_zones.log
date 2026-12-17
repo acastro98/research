@@ -1,0 +1,6 @@
+scalar mutation rejected {(1, 2): (3, 5), (1, 3): (4, 5), (2, 3): (3, 5), (1, 4): (3, 5), (2, 4): (3, 4), (3, 4): (3, 5)}
+light root projection strict for unit P5 k=1: (1,5) vs (3,5)
+same component multiset, local obstruction, parallel edges, zero and invalid budget checks passed
+all rooted shapes by order [1, 1, 2, 4, 9, 20, 48, 115, 286] assignments through n=5 over {0,1,3}, larger orders all unit
+Intact and each identified loss: all vertex sets and masses agree.
+validated [('designs', 161981), ('erased signatures', 592753), ('extra big integer or rational frontiers', 48), ('heavy-root spectra', 525), ('max observed width', 8), ('parametric frontiers', 5933), ('strict projection gaps', 9769), ('supported labels', 163297), ('tree budgets', 16868), ('weighted trees', 3102)]

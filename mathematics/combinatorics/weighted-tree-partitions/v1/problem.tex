@@ -1,0 +1,206 @@
+\section{How large a region can one loss create?}\label{sec:question}
+
+A path is split into four consecutive pieces of weights $4,4,1,1$.
+Restoring the edge between the first two pieces gives weight eight.
+In the order $4,1,4,1$ every adjacent pair sums to five. Both lists
+have the same multiset of weights. What matters is which pieces can join.
+
+One interpretation is a search after a single abnormal withdrawal has
+been reported. A meter on a branch tells us whether the event lies
+below it. With one reading missing we know which boundary has
+disappeared. The weight of a region can then count the demand points
+still to inspect. This interpretation needs an accurate binary test.
+Section~\ref{sec:water} examines that assumption on a network with
+loops and several supplies.
+
+Let $T=(V,E)$ be a tree on $n\ge1$ vertices with weights $w_v\ge0$,
+total weight $W$, and $w(C)=\sum_{v\in C}w_v$. Choose a set
+$F\subseteq E$ of $k$ distinct edges, $0\le k<n$. Write $\cuts(F)$
+for the components of $T-F$ and define
+\begin{equation}\label{eq:objectives}
+ N(F)=\max_{C\in\cuts(F)} w(C),\qquad
+ R(F)=\max_{\substack{H\subseteq F\\ |H|\le1}} N(F\setminus H).
+\end{equation}
+We ask whether $N(F)\le A$ and $R(F)\le B$ for given nonnegative
+caps. We also seek all \emph{efficient} pairs $\score$ at fixed $k$.
+A pair is efficient if no attainable pair is at most as large in both
+coordinates and smaller in at least one. All cuts cost one. Forbidden
+edges can first be contracted, adding endpoint weights.
+
+\paragraph{Results.}
+Our decision algorithm uses $O(n^2(k+1)^2\log(2n))$ additions,
+comparisons and elementary bookkeeping operations. The central step
+is to bound the number of possible neighbour weights shared by
+different cut counts (Theorem~\ref{thm:support}). This gives polynomial
+delay for reporting efficient pairs even when $W$ is large.
+Theorem~\ref{thm:substitution} characterizes replacement for fixed
+extensions. Corollary~\ref{cor:minimal} gives the smallest number of
+representatives. Theorem~\ref{thm:force} forces distinct internal
+score pairs even when cuts may move between the tree and its extension.
+
+In the individual branch model for the Balerma benchmark, the two
+efficient score pairs with ten meters are $(249,313)$ and $(261,278)$.
+Accepting twelve more candidates in normal operation can therefore
+remove 35 from the worst list after a loss. A single exchange from
+a greedy solution already achieves the second pair. The mathematical
+gain is to exclude every better compromise.
+
+\subsection{Components and readings}\label{sec:bits}
+
+Wood et al.~\cite[\S2.1]{wood} identify the largest indistinguishable
+population in a rooted tree with the heaviest component left by
+cutting the sensor edges. Reversing their single-sink tree gives
+the same tests with a single source. We require one design to
+work across all one-edge losses. On a path of four unit vertices,
+a cap of two needs one cut normally and all three with this guarantee.
+
+For a root of $T$, test whether $v$ is below each $e\in F$.
+Two signatures differ in $|F\cap P(u,v)|$ bits, where $P(u,v)$
+is the path between the locations. The common part of their root
+paths cancels. The same holds after deleting any known coordinate.
+Thus the classes are components restricted to candidate vertices.
+Several candidates may share a vertex. A zero-weight block can
+still separate two positive blocks. A cut models information,
+without closing a pipe.
+
+Contract the components of $T-F$ and write $C\sim D$ for adjacency
+in the quotient tree. Restoring a cut joins precisely its two
+incident components. Hence
+\begin{equation}\label{eq:adjacent}
+ R(F)=\max\bigl(\{N(F)\}\cup
+      \{w(C)+w(D):C\sim D\}\bigr).
+\end{equation}
+For $k>0$ any restoration leaves a maximum at least $N(F)$.
+For $k=0$ both scores equal $W$. Rerooting can reverse bits
+without changing any class. Adding cuts cannot increase either
+score, since after a loss at most one original test is absent.
+Thus at most $k$ and exactly $k$ give the same efficient pairs
+when $k$ edges are available.
+
+\subsection{What can be obtained by shifting cuts?}\label{sec:prior}
+
+Kundu and Misra~\cite[Lemmas 1--2]{km} minimize the number of cuts
+in linear time for one weight cap on positive-weight trees.
+Becker, Schach and Perl~\cite[Theorem 1]{bsp} minimize $N$ for a
+given positive number of cuts. The interval partition of Ito et
+al.~\cite[Theorem 1]{ito} with interval $[0,A]$ and $k+1$ parts also
+handles the normal condition for nonnegative integers. This settles
+both caps if $B\ge2A$. For smaller $B$, requiring weight at most
+$B/2$ in each part can be wasteful. The consecutive weights $3,1,3$
+work at $(A,B)=(3,4)$.
+
+Could one simply score every partition visited by the min--max
+shifting algorithm~\cite[p.~60]{bsp} using $R$? On a path of seven
+unit vertices with two cuts, the weights $(a,b,c)$ give
+$R=7-\min(a,c)$. Only $(3,1,3)$ meets the above caps. Start at
+either end, writing zero for the empty part between coincident cuts.
+A shift moves one vertex from a heaviest non-root part to its
+predecessor. There are no side shifts on a path. The first four
+positions are
+\[
+  (1,0,6)\ \longrightarrow\ (1,1,5)\ \longrightarrow\
+  (1,2,4)\ \longrightarrow\ (1,3,3).
+\]
+The two possible choices at the tie give the following endings.
+\[
+ \begin{aligned}
+  (2,2,3)&\ \longrightarrow\ (2,3,2)\ \longrightarrow\ (3,2,2),\\
+  (1,4,2)&\ \longrightarrow\ (2,3,2)\ \longrightarrow\ (3,2,2).
+ \end{aligned}
+\]
+The root part is then heaviest and the algorithm stops. The best
+normal score of three is attained. The least $R$ visited is five,
+one more than the optimum.
+
+More generally, Becker and Perl~\cite[Theorem 4.1]{bp83} allow
+invariant weights. Once a subtree is fixed, its weight is independent
+of the other components~\cite[p.~103 and Lemma 4.2]{bp83}.
+Their survey~\cite[pp.~15--16, 24--28]{bp95} also describes
+diameter and constrained variants. The size and height restrictions
+of Agasi, Becker and Perl~\cite{abp} apply to individual components.
+
+\clearpage
+\subsection{Information at a boundary}\label{sec:boundary}
+
+On a path of eight unit vertices, consider the three partitions
+below. Each box gives a block weight. The last row joins the left
+half of the first row to the right half of the second. The two
+highlighted blocks then touch.
+
+\begin{center}
+\begingroup
+\setlength{\unitlength}{1pt}
+\small
+\newcommand{\partbox}[4]{\put(#1,#2){\framebox(#3,17){#4}}}
+\newcommand{\heavy}{\textcolor{teal}{\textbf{3}}}
+\newcommand{\pathrow}[3]{\put(0,#1){\makebox(45,17)[l]{#2}}%
+  \put(298,#1){\makebox(22,17){3}}\put(326,#1){\makebox(22,17){#3}}}
+\begin{picture}(348,83)
+  \put(0,66){\makebox(45,17)[l]{Vertex}}
+  \put(298,66){\makebox(22,17){$N$}}\put(326,66){\makebox(22,17){$R$}}
+  \put(52,66){\makebox(28,17){1}}\put(80,66){\makebox(28,17){2}}
+  \put(108,66){\makebox(28,17){3}}\put(136,66){\makebox(28,17){4}}
+  \put(164,66){\makebox(28,17){5}}\put(192,66){\makebox(28,17){6}}
+  \put(220,66){\makebox(28,17){7}}\put(248,66){\makebox(28,17){8}}
+  \pathrow{45}{First}{4}
+  \partbox{52}{45}{28}{1}\partbox{80}{45}{84}{\heavy}
+  \partbox{164}{45}{28}{1}\partbox{192}{45}{84}{3}
+  \pathrow{23}{Second}{4}
+  \partbox{52}{23}{84}{3}\partbox{136}{23}{28}{1}
+  \partbox{164}{23}{84}{\heavy}\partbox{248}{23}{28}{1}
+  \pathrow{1}{Splice}{\textbf{6}}
+  \partbox{52}{1}{28}{1}\partbox{80}{1}{84}{\heavy}
+  \partbox{164}{1}{84}{\heavy}\partbox{248}{1}{28}{1}
+\end{picture}
+\endgroup
+\end{center}
+
+The first two rows meet $(A,B)=(3,4)$. Each interval of the last
+row occurs in the same position in a passing row. Restoring the
+cut between vertices four and five in the last row gives six.
+Hence a conjunction of independent block tests cannot express both
+caps. Even the set of minimizers of $R$ cannot be reproduced by a
+min--max cost on these same blocks. Two disjoint adjacent pairs
+cover the path, so four is optimal. If both passing rows minimized
+a maximum of individual costs, every block of the last row would
+also meet the optimum threshold.
+
+This rules out a direct substitution of a cost per part, as used
+with assigned sinks by Mamada et al.~\cite{mamada}. It leaves open
+a different shifting rule or a transformation with extra states.
+Perl and Snir~\cite{ps} and Buchin and Selbach~\cite[Theorem 7]{bs}
+bound sums of fixed boundary capacities. In our setting, keep a cut in place but
+move the next one. This can change the weight across the first
+boundary without changing either of its endpoints.
+
+Kov\'acs and Kis~\cite[\S3]{kk} already combine Pareto lists indexed
+by quotient height, number of parts and root-component weight.
+Their dominance argument is a close precedent. Even after checking
+the two bounds internally, identifying ties on those three quantities
+would lose information. On a seven-vertex unit path rooted at an end,
+both $(1,3,1,2)$ and $(1,1,3,2)$ pass at $(3,5)$. They have height
+three, four parts and root weight one. Attaching weight two to the root
+by an uncut edge gives a largest adjacent sum of six in the first
+case and five in the second.
+
+Safe-set algorithms also track adjacent components.
+Ehard and Rautenbach~\cite[proof of Theorem 2]{er} record a bound
+on an outside neighbour at a given inside weight. Belmonte et al.~\cite[Theorem 14]{bel} use adjacent extrema and differences. Alternately
+colouring the quotient tree represents our blocks by monochromatic
+components, but the safe-set comparison allows the outside weight to
+rise with the inside weight. Here its allowance $B-x$ decreases with
+inside weight $x$. Using $B-x$ as a weight would double-count
+$B$ when two blocks join.
+
+\paragraph{Measurement loss.}
+Jung and Kim~\cite[\S2.2]{jk} already evaluate single-meter failures.
+Their robustness criterion uses the variation in detection probability
+when each meter in turn is lost. We bound the largest remaining
+group of candidates.
+Shiddiqi et al.~\cite[\S3.5]{sh} give three junctions with identical
+flow signatures after one reading disappears. For perfect identification
+one identified erasure requires two separating tests per pair. One unknown wrong
+symbol requires three~\cite[Proposition 3.2]{abbas}. Minimizing the number
+of unresolved pairs can favour a larger worst group. On a unit
+path, $(5,5,1,1)$ leaves 20 pairs unresolved against 18 for
+$(6,2,2,2)$, but its largest group has size five instead of six.

@@ -1,0 +1,57 @@
+\clearpage
+\section{Reproducibility and scope}\label{sec:checks}
+
+The general proofs require no network file. See \texttt{anc/index.json}
+for the checks. Run from the extracted root with CPython 3.11,
+standard library and assertions enabled.
+\begin{quote}\small\ttfamily
+python3 -E -B anc/verify.py -{}-quick\\
+python3 -E -B anc/verify.py\\
+python3 -E -B anc/verify.py -{}-witnesses Balerma.inp\\
+python3 -E -B anc/verify.py -{}-input Balerma.inp
+\end{quote}
+The first command checks small examples and certificate arithmetic.
+The second adds synthetic tests. Neither verifies the network.
+The last two require the separate input~\cite{kios}, checked against
+the byte count, Git object and SHA-256 in the index.
+
+The third command prints pipe identifiers for the branch and joint
+designs and traces each joint loss. It checks all 454 source-reachability
+sets against tree descendants, compares the actual greedy sets, and
+checks the candidate groups under all 13,440 losses of the 1,344 tied
+designs. The fourth runs the full suite, including these checks,
+and compares outputs with the archived logs.
+
+\paragraph{Finite checks.}
+The code uses witness masks of up to $n$ bits in place of the
+pointers in Theorem~\ref{thm:time}. On 3,102 weighted trees, signature
+classes and components agreed in membership and weight for 161,981
+placements and separately for each of 592,753 identified losses.
+We tested all rooted unlabelled shapes through order nine, with all
+assignments from $\{0,1,3\}$ through order five and unit weights
+above, plus seeded cases. Other checks used large integers and rationals.
+For Theorem~\ref{thm:force} at $h=1,2$ we tested all 135,245
+placements within the respective augmented budgets.
+
+\paragraph{Formal checks.}
+In Lean 4.8.0, \texttt{Support.lean} models naturally weighted trees
+by binary attachments and restores at most one marked edge.
+Its theorems \texttt{solves}, \texttt{support} and \texttt{uniqueAtY}
+verify the reduced feasibility relation and common-support bound.
+In \texttt{Context.lean}, \texttt{contextIff} and \texttt{representatives}
+verify replacement for marked continuations. The verification of
+\texttt{forcedAllocation} assumes the counting inequalities of
+Theorem~\ref{thm:force}. Their derivation and the construction remain
+ordinary proofs. Graph encoding, complexity, Python and the physical
+model remain outside Lean. The index identifies the two local files
+by digest. They are separate from the archive.
+
+\section*{Contributions and use of AI}
+The brief specified the application, loss criterion and comparison.
+An earlier computation suggested the row coordinates. OpenAI Codex
+(GPT-6) developed the proofs, searched the literature, wrote the
+text and programs, and ran the numerical and Lean checks.
+ChatGPT Pro reviewed two earlier drafts, suggested the three-vertex
+example and ran checks that need no external data. It did not
+receive the network file or run Lean. The text is primarily AI-generated.
+No human mathematical review or field validation is reported.

@@ -1,0 +1,184 @@
+\clearpage
+\section{A finite set of neighbour weights}\label{sec:algorithm}
+
+Start with one-vertex rooted trees. A join connects two roots by
+a new edge and retains the left root. Every rooted tree has such an
+expression, obtained by attaching completed child subtrees one at a
+time. In a partial partition only the root component can acquire
+new vertices directly. Call this component \emph{open}. For a partition
+meeting both caps internally, record its cut count $i$ and
+\[
+  x=w(\text{open component}),\qquad
+  y=\max\bigl(\{0\}\cup\{w(C): C\text{ is adjacent to it}\}\bigr).
+\]
+Its largest possible root weight after at most one restoration is
+$s=x+y$. The partition is a \emph{witness} for the row $(i,x,y)$.
+All tables below use the same fixed caps.
+
+\subsection{Joining and discarding rows}
+
+At a vertex of weight $w$ use $(0,w,0)$ if $w\le\min(A,B)$.
+Given rows $(i,x,y)$ and $(j,z,t)$ on the left and right, use
+Table~\ref{tab:joins}. Reject counts greater than $k$. For the new
+coordinates $x',y'$ require $x'\le A$ and $x'+y'\le B$.
+
+\begin{table}[ht]
+\centering
+\caption{A join seen from the left root. The last column is the
+largest weight that can reach that root with at most one edge restored.}
+\label{tab:joins}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Joining edge & Cuts & $x'$ & $y'$ & $x'+y'$\\
+\midrule
+Keep & $i+j$ & $x+z$ & $\max(y,t)$ & $\max(x+y+z,x+z+t)$\\
+Cut & $i+j+1$ & $x$ & $\max(y,z)$ & $\max(x+y,x+z)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:join}
+The unpruned recurrence gives exactly the feasible rows. At a fixed
+count, one row can replace another if both its coordinates are no larger. For a cut
+join at given $i,j$, it suffices to use one feasible right row of
+minimum $z$.
+\end{lemma}
+
+\begin{proof}
+Keeping the edge joins the two open components. A restoration can
+add a neighbour from either side. Cutting the edge closes the right
+component. If the joining edge returns, the right side contributes
+its intact $z$. Adding its own neighbour at the same time would
+require another restoration. All other components have already passed
+their tests. Conversely, restricting a feasible partition to either
+side can only shrink components in every internal restoration scenario,
+by nonnegativity. This proves the recurrence by induction.
+
+Both updates are nondecreasing in the displayed input coordinates.
+A smaller row therefore preserves feasibility in every subsequent
+join. When the edge is cut the right coordinate $t$ disappears
+entirely. Only $z$ can affect a later test, and decreasing it is safe.
+\end{proof}
+
+Apply Pareto pruning~\cite[Theorem 3.3]{sg} at each count after
+each join. Keep one witness per nondominated $(x,y)$, minimizing
+both coordinates. This preserves feasibility and the least open
+weight, but can change the number of solutions.
+
+Counting all possible sums of vertex weights would give a poor
+bound for binary inputs. Instead, consider the first join at which
+a given $y$ appears. Keeping an edge can only pass on a value already
+present. At a cut, it is enough to count the distinct minima
+supplied by the right operand.
+
+\clearpage
+\begin{theorem}[Common support]\label{thm:support}
+In a rooted subexpression with $e$ edges there is a set of at most
+$1+ek$ numbers containing every $y$ of every nondominated pair
+at each exact count $0,\ldots,k$. In particular no count needs more
+than $1+ek$ rows. The bound is independent of the weight magnitudes.
+\end{theorem}
+
+\begin{proof}
+For each joining edge list the least feasible open weight of its
+right operand for each count $0\le j<k$ for which a row exists.
+Form the union of these lists in the expression and add zero.
+
+At a leaf the only possible $y$ is zero. On a kept join the new
+$y$ is one of the two inherited values. On a cut join, by
+Lemma~\ref{lem:join}, it is inherited from the left or belongs to
+the new list. Pruning creates no values. Every feasible pair is
+weakly dominated by a retained pair of the same count, and every
+retained pair is feasible. A nondominated pair of the original
+recurrence must therefore survive with its exact coordinates.
+There are $e$ lists of length at most $k$. At any fixed $y$ and
+count only the smallest $x$ can survive.
+\end{proof}
+
+\subsection{Computing the table}\label{sec:sweep}
+
+At each count store rows in increasing $y$. Their $x$ values then
+strictly decrease. For a fixed split of the count, a kept join can
+be processed by a single sweep through the sorted union of the two
+lists of neighbour weights. At each distinct threshold $u$ advance
+both lists through $u$. If both have contributed, combine the last
+row from each. This minimizes $x+z$ subject to $y,t\le u$.
+Any omitted combination is weakly dominated by the one produced at
+$u=\max(y,t)$. A cut join uses the last row of the right list and
+one scan of the left. Pool the candidates by output count, sort
+by $(y',x')$, and after the cap tests retain strict decreases of
+$x'$. One pair of pointers and the joining decision suffice to
+recover a witness from its two predecessors.
+
+\begin{theorem}[Decision and construction]\label{thm:time}
+With $q=k+1$, one can decide all counts through $k$ and recover
+a feasible cut set for any feasible count in
+$D=O(n^2q^2\log(2n))$ elementary operations and $O(n^2q^2)$
+records. The decision problem is polynomial in the binary input
+length for nonnegative integers or rationals.
+\end{theorem}
+
+\begin{proof}
+At a join of operands of orders $a,b$, there are at most
+$\min(a,q)\min(b,q)$ count splits across all output counts.
+Theorem~\ref{thm:support} bounds the sum of the two input lengths
+in a split by $O(q(a+b))$. Both scans and their output fit this bound.
+Now
+\[
+ (a+b)\min(a,q)\min(b,q)\le 2qab,\qquad
+ \sum_{\text{joins}}ab=\binom n2 .
+\]
+For the term containing $a$ use $\min(a,q)\le q$ and
+$\min(b,q)\le b$, and symmetrically for the term containing $b$. The identity counts each pair
+of vertices at the join where they first share an expression. Thus
+there are $O(n^2q^2)$ candidates altogether. Sorting costs at most
+an additional factor $O(\log(2n))$ since $q\le n$. Even keeping all
+candidate and predecessor records fits the space bound.
+
+Each sum represents disjoint vertex sets and is at most $W$.
+For integer weights of at most $b_0$ bits it needs at most
+$b_0+\lceil\log_2 n\rceil+1$ bits. Caps can be clipped at $W$
+after reading them. Rational inputs can all be scaled by the product
+of their denominators, whose bit length is at most the sum of the
+denominator lengths. The resulting integer operations and indices
+have polynomial bit length. In particular there is no array indexed
+by $W$.
+\end{proof}
+
+\subsection{From caps to optimal designs}\label{sec:opt}
+
+The smallest feasible count in the final table is the minimum
+number of cuts meeting the caps, if one exists within budget.
+For a fixed count first minimize $N$, then $R$ subject to that
+minimum. After reporting $(a,b)$ repeat under $R<b$. Every remaining
+efficient pair must improve the second coordinate strictly. Taking
+the least first coordinate and breaking ties on the second therefore
+reports precisely the efficient pairs, in increasing order of $N$.
+Both tests can use strict or weak upper bounds since discarding a
+dominated row remains safe under either convention.
+
+For integer weights, bisection requires $O(\log(W+2))$ decision
+calls per reported pair. Alternatively, the comparison principle
+of Megiddo~\cite[\S2]{meg} gives an operation bound independent of
+the magnitudes. Fix a nonempty feasible range for the other
+coordinate and let $\theta$ be the minimum value of the coordinate
+being optimized. Simulate the weak-cap decision at $\theta$.
+A comparison $c\le\theta$ in a cap test is true exactly when a
+decision with strict cap $c$ and the same other restrictions fails.
+The computed $c$ is already known when this test is made. Sorting
+and adding candidate loads do not otherwise use $\theta$. The
+simulation yields a feasible witness whose score is the attained
+minimum. Repeating for the second objective costs $O(D^2)$ operations
+per output in total, with an ordinary feasibility test for termination.
+This is a delay bound. It does not bound the number of outputs by
+a polynomial in the binary input length.
+
+\paragraph{Why equal costs matter.}
+Bertolazzi et al.~\cite[Theorem 1]{blm} establish hardness on a star.
+For the same reduction with a general target, let the positive
+integers $d_i$ sum to $S$ and take $0<T\le S$. Give the centre
+weight $S$. Leaf $i$ weighs $d_i$ and its edge costs $d_i$.
+Set $(A,B)=(2S-T,2S)$ and the price budget to $T$.
+All leaves fit. The centre fits precisely when the selected sum is at
+least $T$, and the budget requires at most $T$. Thus arbitrary binary
+prices already encode subset sum with the restoration cap redundant.

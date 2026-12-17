@@ -1,0 +1,8 @@
+interlacing fails, feasible global and two-cut relative subtree designs [(2, 3, 4)] [((2, 4), (3, 4))]
+literal tests of dominance {'fixed probe comparisons': 494399, 'free probe comparisons at fixed internal count': 494399, 'strict rejections': 93590}
+h 1 vertices 7 common cap 12 k between 2 and 3 exact sizes 2
+h 2 vertices 13 common cap 20 k between 4 and 6 exact sizes 3
+h 3 vertices 19 common cap 28 k between 6 and 9 exact sizes 4
+h 5 vertices 31 common cap 44 k between 10 and 15 exact sizes 6
+h 8 vertices 49 common cap 68 k between 16 and 24 exact sizes 9
+independent counters {'layers': 24, 'efficient outcomes': 146, 'forced completions': 122, 'full placements at or below budget': 135245, 'feasible checked placements': 28}

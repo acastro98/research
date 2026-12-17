@@ -1,0 +1,144 @@
+\section{Exactly which partial designs can be discarded?}\label{sec:rep}
+
+The smallest open weight can be used when the joining edge is cut.
+Using this rule everywhere fails on five vertices. In
+Figure~\ref{fig:five}, postpone the bottom leaf and use both cuts
+on the four vertices in the top row. The displayed choices have
+$(x,y)=(1,3)$ and $(2,1)$. Both meet $(A,B)=(3,4)$. Attaching the
+last unit without a cut makes the first choice fail and the second
+succeed. If $d$ is kept, the cap of three forces $b$ to be cut.
+The other cut must then be $a$ or $c$, leaving two units at the
+root. Restoring $b$ joins those two to three more. The table
+exhausts the six possibilities.
+
+\begin{figure}[ht]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\wvertex}[3]{\put(#1,#2){\circle{17}}\put(#1,#2){\makebox(0,0){\small #3}}}
+\newcommand{\tickcut}[1]{\put(#1,42){\line(0,1){10}}\put(\numexpr#1+3\relax,42){\line(0,1){10}}}
+\newcommand{\skeleton}{%
+  \put(22,47){\line(1,0){26}}\put(66,47){\line(1,0){26}}\put(110,47){\line(1,0){26}}
+  \put(57,21){\line(0,1){17}}
+  \wvertex{13}{47}{1}\wvertex{57}{47}{1}\wvertex{101}{47}{1}\wvertex{145}{47}{2}
+  \wvertex{57}{12}{1}
+  \put(57,63){\makebox(0,0){\scriptsize root}}
+  \put(35,58){\makebox(0,0){\small $a$}}
+  \put(79,58){\makebox(0,0){\small $b$}}
+  \put(123,58){\makebox(0,0){\small $d$}}
+  \put(47,29){\makebox(0,0){\small $c$}}}
+\begin{picture}(158,73)
+\skeleton\tickcut{33}\tickcut{77}
+\put(111,13){\makebox(0,0){\small $(N,R)=(3,5)$}}
+\end{picture}
+\hspace{22pt}
+\begin{picture}(158,73)
+\skeleton\tickcut{77}\tickcut{121}
+\put(111,13){\makebox(0,0){\small $(N,R)=(3,4)$}}
+\end{picture}
+\par\smallskip
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Cut set & $ab$ & $ac$ & $ad$ & $bc$ & $bd$ & $cd$\\
+\midrule
+$\score$ & $(3,5)$ & $(4,5)$ & $(3,5)$ & $(3,5)$ & $(3,4)$ & $(3,5)$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{Why open weight alone is insufficient. Circles give vertex weights
+and double ticks mark cuts. Before adding edge $c$ the root on the
+left weighs one, but losing $b$ can return three. The two cuts on
+the right limit the return to one.}\label{fig:five}
+\end{figure}
+
+\clearpage
+\subsection{The extension test}
+
+Fix $A,B$ and an exact cut count on a given rooted subproblem.
+A \emph{continuation} is a sequence of joins with other fully
+specified rooted partitions of arbitrary nonnegative weights. The current tree may be the left or
+right operand. All new choices of cut edges are specified, and each
+join touches the partial tree only at its current root. The empty
+continuation is allowed. A continuation accepts a row if it yields
+a feasible partition. Counts are preserved under substitution of
+equal-count rows.
+
+The use of an attachment to distinguish states has precedents in
+graph replacement, for example Jansen and Wulms~\cite{jw} for
+Independent Set. Here the objects being compared are marked
+solutions on a common tree. For a feasible row $p$, define its \emph{slack}
+\[
+ L_p=\min\{A-x_p,\ B-x_p-y_p\}.
+\]
+It is the extra weight the root can absorb without acquiring another
+neighbour. Write $s_p=x_p+y_p$ as before.
+
+\begin{theorem}[Exact replacement]\label{thm:substitution}
+Let $q$ be a feasible row and $\mathcal P$ a set of feasible rows
+at the same count. Every continuation accepting $q$ accepts some
+member of $\mathcal P$ if and only if there is a single
+$p\in\mathcal P$ with
+\begin{equation}\label{eq:better}
+ x_p\le x_q,\qquad L_p\ge L_q .
+\end{equation}
+One continuation on two additional vertices suffices to test
+all proposed replacements for $q$ simultaneously.
+\end{theorem}
+
+\begin{proof}
+Suppose \eqref{eq:better} holds. Join an operand with coordinates
+$(z,t)$. Keeping the joining edge gives $p$ new load $x_p+z$ and
+new slack
+\[
+  \min\{L_p-z,\ B-x_p-z-t\}.
+\]
+Cutting the edge while $p$ stays open leaves load $x_p$ and gives
+slack $\min\{L_p,B-x_p-z\}$. In each case nonnegative slack is exactly
+the new feasibility test, and the inequalities persist. When $p$
+closes, the other root sees only $x_p$ as an additional neighbour.
+Its new load is independent of $p$ and its slack cannot be smaller
+than for $q$. Induction proves sufficiency.
+
+For necessity take $u=L_q$. Attach weight $u$ to the root by an
+uncut edge, and to that new vertex attach a leaf of weight $y_q$
+by a cut edge. The new leaf fits since $y_q$ is zero or the weight of
+a component already satisfying both caps. This continuation accepts
+$q$. For it to accept $p$ one needs
+\begin{equation}\label{eq:probe}
+ x_p+u\le A,\qquad s_p+u\le B,\qquad x_p+u+y_q\le B.
+\end{equation}
+The first two inequalities force $L_p\ge u$. With $q$ in place of
+$p$, either the first or the last inequality is tight by the
+definition of $u$. Hence $x_p\le x_q$. The proposed family must
+supply a member passing this very continuation. This also covers
+zero weights and zero slack.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+A smallest universal list of witnesses at a fixed count contains
+one witness for each distinct nondominated pair $(x,-L)$.
+\end{corollary}
+
+\begin{proof}
+Every pair in the finite set is weakly dominated by a nondominated
+one. Conversely a nondominated pair can pass its own test only
+through a representative with the same pair.
+\end{proof}
+
+The algorithm can keep extra rows. Root a path of three unit
+vertices at one end. With one cut and $(A,B)=(3,4)$ the rows
+$(x,y)=(1,2)$ and $(2,1)$ are incomparable in the coordinatewise
+order. Both have $L=1$. By \eqref{eq:better} the first replaces the
+second in every continuation, but the reverse fails.
+
+\paragraph{Free exterior with a fixed internal count.}
+The same two inequalities can be forced when exterior edges may be
+chosen freely. If $y_q=0$, append weight $u$ with no extra cut.
+Otherwise attach a leaf of weight $y_q$ directly to the root and
+split $u$ among additional leaves, each of weight at most $y_q$.
+Allow at most one exterior cut. Cutting the distinguished leaf works
+for $q$. Any choice leaves at least $u$ extra weight attached.
+Restoring the exterior cut, if any, attaches all $u+y_q$.
+Thus \eqref{eq:probe} is necessary. A further question is whether a
+solver can avoid keeping many representatives by \emph{moving} a
+cut between the interior and exterior. We next allow exactly that.

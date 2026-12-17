@@ -1,0 +1,43 @@
+{
+  "article": "Weighted tree partitions with one edge restored",
+  "entry": "main.tex",
+  "compile": "Use pdfLaTeX with -no-shell-escape -halt-on-error main.tex from the extracted root. Repeat until references settle, normally three runs. No ancillary code runs during compilation.",
+  "reader": "Run from the same root. CPython 3.11.14 is the reference version. Standard library only, assertions enabled, temporary space writable. Logs use LF. See levels in command order. Hash comparison detects changes, not authenticity. A formatting/version difference deserves inspection.",
+  "commands": [
+    "python3 -E -B anc/verify.py --quick",
+    "python3 -E -B anc/verify.py",
+    "python3 -E -B anc/verify.py --witnesses Balerma.inp",
+    "python3 -E -B anc/verify.py --input Balerma.inp"
+  ],
+  "levels": [
+    "PASS quick only. Tests arithmetic and the counterexamples using the printed numbers.",
+    "PASS aggregate and synthetic checks. Adds trees, continuation comparisons and free completions. No external file.",
+    "PASS labeled design check only. Reconstructs Section 5 with the exact input and prints the resulting pipe IDs, losses, exchanges and floating trajectories.",
+    "PASS all eleven checks. Includes the preceding checks, without printing individual IDs. Runs all eight data-dependent programs and compares their aggregate logs. Both network commands reject an altered input."
+  ],
+  "source": {
+    "credit": "J. Reca and J. Martinez, Water Resources Research (2006), section 3.3, https://doi.org/10.1029/2005WR004383. KIOS Research and Innovation Center, EPANET-Benchmarks mirror, asce-tf-wdst/Balerma/Balerma.inp.",
+    "read": "https://github.com/KIOS-Research/EPANET-Benchmarks/blob/master/asce-tf-wdst/Balerma/Balerma.inp",
+    "raw": "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/master/asce-tf-wdst/Balerma/Balerma.inp",
+    "git_blob_api": "https://api.github.com/repos/KIOS-Research/EPANET-Benchmarks/git/blobs/bb79ba9ec790a61ec3d158585f9be154f75b9ee4",
+    "git_blob": "bb79ba9ec790a61ec3d158585f9be154f75b9ee4",
+    "bytes": 135732,
+    "sha256": "f18248aa7b1deff7646018a1081fcb98554e634dd9135259c86518f4eac99743",
+    "access": "Read 17 December 2026. Obtain raw bytes under applicable terms, preserve line endings and check SHA-256. If master changes, the blob endpoint identifies the Git object. Use its decoded content, not the JSON response. No automated download. No redistribution of the input. G. Dandy's UKY record https://uknowledge.uky.edu/wdst_international/2/ has separate attribution and noncommercial terms, with no assertion of byte identity.",
+    "transform": "Parse the steady input. Use unit weight per strictly positive demand, zero otherwise. Retain all pipes and supplies. Add virtual supply links for inference. Contract all but the eligible physical bridges only for individual tests. No coordinates, telemetry, calibrated leak models or personal data."
+  },
+  "evidence": {
+    "model": "reductions.py and quick.py test the path and scalar counterexamples, the two distinct rows after Corollary 5 and the two realizations in the smallest forced example. quick.py checks that swapped edge labels are rejected even with zero weights. certificates.json contains aggregate mathematical examples. Arithmetic checks alone cannot validate a network.",
+    "algorithm": "zones.py supplies the two-cap solver, literal deletions, bisection and exact comparison simulation. test_zones.py compares signature groups with graph traversal for the intact placement and each identified loss, retaining all zero-weight vertices. It also checks aggregate scores, frontiers and rejection corners. Python masks can require n bits.",
+    "representatives": "contexts.py tests both separating probes and counts all placements up to the global budget in the augmented families h=1,2. Larger members use solver comparisons, not exhaustive enumeration. General necessity is proved on paper.",
+    "tree_case": "benchmark.py reconstructs the bridge tree. certify.py counts all budgets through ten by multiplicity without pruning, checking the combinatorial totals. hub.py implements an auxiliary pivot projection. crosscheck.py compares the exact results, rejection corners and two rerootings, and rejects one-byte drift.",
+    "comparison": "baselines.py compares greedy, exchange, pair coverage and a floating-search adaptation of Soldevila et al., Algorithm 1. independent.py derives the branch certificate and all failure-first greedy endpoints and their best exchanges from raw source reachability.",
+    "tie_counts": "ties.py independently proves exhaustiveness via equality in Lemma 6, counts the 1344 failure-first placements in Section 5.2 by a product of local choices, reconstructs all of them and checks 13440 erasures by explicit signatures. The proof and usage are in its module documentation.",
+    "joint": "joint.py reconstructs both contact multigraphs, checks each loss and enumerates exact residual interval intersections. Scores are witnesses under conservation, not count minima or field measurements.",
+    "formal_scope": "The written proofs stand alone. Local Lean 4.8.0 checks for natural weights are described in the article. The formal source files and compiler are not in this archive. SHA-256 of Support.lean is 22751348feb6c7e93fbcc3e44edcffb49cca9026d56ed602e7ecd0a937673968 and of Context.lean is 67b78b48cb8c203d9404096a825dc69227131cd17415c9583827e4ef222f0e03.",
+    "witnesses": "witnesses.py compares complete label sets for each single-pipe deletion with the contracted tree. It reconstructs a design for each branch pair in Table 2 and for nine meters, then both joint examples and all identified losses. It also checks the twelve greedy sets, all single exchanges, floating trajectories and the 1344 placements at R=278, including candidate membership under all 13440 erasures. It uses two implementations in this archive and a separate coverage calculation. See ties.py for the counting argument."
+  },
+  "limits": "The printed branch envelope only certifies a frontier with matching witnesses. The solver is for unit-cost distinct cuts and one identified loss. The controls are finite mathematical tests. The repository hosting the manuscript is not expected to run any checks.",
+  "witness_listing": "Pipes use their identifiers from the PIPES section of the supplied file. Branch entries map each selected pipe to the maximum after losing it. Joint entries map each selected pipe to the two intact block weights and list the block sizes after each loss. None means intact. For each greedy endpoint [out,in] denotes one best swap. A floating trace uses + for insertion and - for deletion, followed by pipe ID and the pair (R,N). All reported positions are mathematical witnesses on the academic input. They are computed locally and are absent from this archive.",
+  "integrity": "Each run checks anc/sha256.log over all other source members. For the witness command the aggregate log includes a SHA-256 over canonical reconstructed labels and results, with sorted JSON keys and separators comma and colon. The human-readable listing is generated after the check. Input digests identify exact bytes. None certifies mathematical validity."
+}

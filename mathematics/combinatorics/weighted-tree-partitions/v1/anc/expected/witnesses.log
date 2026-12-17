@@ -1,0 +1,36 @@
+Input bytes, SHA-256, Git blob 135732 f18248aa7b1deff7646018a1081fcb98554e634dd9135259c86518f4eac99743 bb79ba9ec790a61ec3d158585f9be154f75b9ee4
+PASS 454 full demand sets match all descendants, 292 nonempty, 162 empty. All 293 full labeled blocks match.
+PASS 6 meter IDs, exact physical component labels, contacts and all 7 scenarios
+PASS 7 meter IDs, exact physical component labels, contacts and all 8 scenarios
+Branch witnesses verified 3 [[303, 367]]
+Branch witnesses verified 5 [[282, 346], [303, 320]]
+Branch witnesses verified 9 [[255, 319], [267, 284]]
+Branch witnesses verified 10 [[249, 313], [261, 278]]
+Unique first five additions by subtree weight [64, 63, 58, 54, 17]
+Sixth additions inside 17: [13, 15, 16] (N,R) = (303,307)
+Independent source-reachability reconstruction agrees on mass, top branches and children.
+All 12 failure-first terminal sets and each one-exchange optimum agree.
+All 12 physical greedy sets agree by identity.
+PASS 12 x 2820 swaps and 6 distinct best physical outcomes.
+PASS no improving exchange from (249,313) among 2820 neighbours.
+floating R 10 [((261, 278), 6)]
+PASS exact match of 6 physical floating terminals, tied paths 36 distinct lengths [12]
+One objective trajectory [('add', 442, 378), ('add', 379, 378), ('add', 378, 320), ('add', 324, 320), ('add', 320, 303), ('add', 307, 303), ('add', 303, 292), ('add', 293, 282), ('drop', 299, 282), ('add', 290, 273), ('add', 284, 267), ('add', 278, 261)]
+guaranteed-detachment upper bounds by f [129, 129, 164, 164, 159, 160]
+f 2 q 11 N 267 factors [6, 0, 3, 7] product 0
+f 2 q 12 N 266 factors [6, 0, 3, 7] product 0
+f 2 q 13 N 265 factors [6, 1, 3, 7] product 126
+f 2 q 14 N 264 factors [6, 0, 3, 7] product 0
+f 2 q 15 N 263 factors [6, 1, 3, 7] product 126
+f 2 q 16 N 262 factors [6, 1, 3, 7] product 126
+f 2 q 17 N 261 factors [6, 1, 3, 7] product 126
+f 3 q 10 N 268 factors [4, 1, 3, 7, 5] product 420
+f 3 q 11 N 267 factors [4, 1, 3, 7, 5] product 420
+failure-optimal multiplicity by N [(261, 126), (262, 126), (263, 126), (265, 126), (267, 420), (268, 420)]
+PASS 1344 distinct designs, 13440 one-loss checks and 126 at the efficient endpoint.
+Branch 64 proper test histogram [(1, 17), (2, 8), (3, 3), (4, 1), (5, 1), (60, 1), (62, 1), (63, 1)]
+Branch 58 proper test histogram [(1, 14), (2, 10), (3, 8), (4, 5), (5, 1), (6, 1), (8, 1), (9, 2), (10, 1), (11, 1), (12, 1), (17, 1), (18, 1), (20, 1), (25, 1), (36, 1), (48, 1), (49, 1), (50, 1), (51, 1), (52, 1), (53, 1), (54, 1)]
+Branch 17 proper test histogram [(1, 6), (2, 2), (3, 2), (5, 1), (8, 1), (9, 1), (13, 1), (15, 1), (16, 1)]
+Branch 11 proper test histogram [(1, 4), (3, 1), (4, 1), (7, 1), (8, 1), (9, 1), (10, 1)]
+PASS exact underlying pipe sets for all 1344 placements. Physical BFS against tree signatures for 13440 losses and every intact placement.
+Reconstruction SHA-256 c9921298adc12a7cd16963368d48b0e4ff7074c98f4adee30bf29c46096321fe

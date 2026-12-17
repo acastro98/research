@@ -1,0 +1,78 @@
+{
+  "title": "Fourier zeros and the restricted sparse ruler constant",
+  "author": "Adrián Castro Puertas",
+  "orcid": "0009-0002-2789-4772",
+  "reading_order": [
+    "Use the conventional proof in main.tex together with the integer calculation. The restriction is A contained in the integers from 0 to N inclusive. The lower bound covers every positive integer N and a separate class of measures on the unit interval. The exact limiting constant is open in this work.",
+    "Run commands from the extracted source root. The full command includes the short checks and all 217 lower-bound rectangles. A short run alone is insufficient.",
+    "Neither the second numerical implementation nor the formal development is a premise of the proof. All inputs to the main calculation are included. The separate continuous upper comparison can also be checked offline."
+  ],
+  "source": {
+    "engine": "pdfLaTeX",
+    "entrypoint": "main.tex",
+    "style": "estilo.tex",
+    "command": "pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode main.tex",
+    "passes": 3,
+    "notes": "No scripts are invoked when typesetting. Use the original source files to check the manifest."
+  },
+  "primary": {
+    "environment": "CPython 3.11, standard library only, no network. Use a fresh extraction. Allow tens of minutes for the single-core integer calculation.",
+    "short_command": "python3.11 -IBS anc/verify.py",
+    "full_command": "python3.11 -IBS anc/verify.py --full",
+    "standalone_command": "python3.11 -EBS -u anc/check.py anc/data.json",
+    "required_files": [
+      "anc/check.py",
+      "anc/balls.py",
+      "anc/dual.py",
+      "anc/data.json"
+    ],
+    "input_bytes": 1306094,
+    "input_sha256": "2ced1557933a87c3a5eee4e2cc3de4a2960f088e100e6babde6e7cc10a0a79d0",
+    "acceptance": "Require successful exit, 217 ordered rectangle lines and the exact final line. The four-file standalone command does the complete primary calculation. The wrapper also verifies hashes, compares counts and runs the supplementary checks.",
+    "last_line": "PASS R=2.4361, boxes, roots, leaves, coupled rows 217 3323 4509 598223",
+    "proof_map": {
+      "Sections 2 and 3": "A common law for all first-order displacement terms. Control the two means, the nonlinear errors and the binary choices.",
+      "Section 4": "balls.py supplies integer disk and elementary-function enclosures. dual.py checks corrected affine inequalities on controls, including slack. check.py certifies the cover, disks, words and separators. The proposed inputs have no authority without the inequalities.",
+      "Section 5": "The paper proves the short-span estimate, the finite reduction, the supported obstruction and a strict uniform gap. No upper transfer is used here."
+    },
+    "references": "anc/counts.json records the two sets of per-rectangle counts. Its counts are checksums of the computation, never substitutes for the inequalities. anc/manifest.json records SHA-256 for all source files except itself."
+  },
+  "short_checks": [
+    "anc/square.py with anc/data.json verifies the larger closed square, scalar and decimal comparisons.",
+    "anc/coupling.py verifies the sign change in Section 3.3.",
+    "anc/tests/column.py shows why a bound on a mean does not bound each lag column.",
+    "anc/tests/challenge.py checks 343 digit triples, rejects 11 deliberately corrupted examples in memory, confirms prefix coverage and decodes a complete rectangle directly.",
+    "anc/supported.py checks the upper comparison on 16 lag cells by exact rational integration and interpolation."
+  ],
+  "alternative": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3.11 -B -u anc/audit/review.py anc/data.json",
+    "tested_environment": [
+      "Python 3.11",
+      "python-flint 0.9.0",
+      "NumPy 2.4.6",
+      "SciPy 1.17.1"
+    ],
+    "acceptance": "Use a provisioned environment with site packages enabled, indices 0 through 216 and no stride arguments. Require successful exit and the displayed final line. The last number on each rectangle line is elapsed seconds.",
+    "last_line": "PASS index progression 0 1 217",
+    "method": [
+      "Section 7. Arb/Acb at 128 bits, two-sided Hermite interpolation and independent arrays. The implementation uses the same witness and mathematical argument as the primary calculation. Both programs originated with the same agent.",
+      "In charts.py the 336 mark cells use degree 9 and the 288 lag cells degree 11. The respective column counts are 3360 and 3455 including slack. With Q = 2^27, component rounding at most 0.7/Q costs less than 1/Q in complex modulus. The 64 rotated directions use a cosine allowance of 1/512.",
+      "In support.py signed integer products are bounded before evaluation. Products at risk of overflow use Python integers or are rejected. The floating-point LP in propose.py only suggests slopes. Every selected affine correction must subsequently satisfy the integer inequalities. Library differences can affect the search. Investigate any failure.",
+      "In review.py every slab of the fixed containing square is tested with closed ends. Prefix disjointness and total branch count give a separate check of word coverage."
+    ]
+  },
+  "comparison": {
+    "scope": "Section 6 reproduces an existing upper benchmark. The continuous check is unconditional. The statement about the discrete limit uses the cited upper transfer.",
+    "offline_command": "python3.11 -IBS anc/supported.py",
+    "input": "anc/supported.json",
+    "format": "Add a unit atom at 0. Each triple [a,b,p] describes a density on (a,b) in increasing powers of x-a. It vanishes off the listed pieces. Divide the entire measure by the square root of the positive floor.",
+    "calculation": "Control positivity, the exact mass and 30 rational interior samples of a polynomial of degree at most 29 on each open lag cell. A Bernstein bound on its closed extension covers the interval. Endpoint values of the density are immaterial. The squared mass after scaling is less than 2.436776637802093.",
+    "optional_generator": "python3.11 -IBS anc/make_profile.py regenerated.json",
+    "provenance": "The family and approximate cut follow SeanSagait, as cited in the paper. The rational data here were computed afresh by collocation. The generator needs a new output path and is not part of proof verification. Its approximate choices have no authority.",
+    "optional_external_check": "python3.11 -EBS anc/upper.py pwcert_p20_dps40_S120.json",
+    "external_input": "https://github.com/SeanSagait/c1c-autocorrelation-certificate/blob/308005a40a6df640b4f2124ef7d812522b792f42/pwcert_p20_dps40_S120.json",
+    "external_sha256": "8aa13b614c8a4751dca0a2dde7ad556b09d9b9f225e824b0774ee22d7518340f",
+    "distinction": "Only the optional truncated-power replay of the original published degree-20 file needs that third-party file. It is not redistributed. The degree-14 supported example above proves the same comparison offline."
+  },
+  "formal": "anc/lean-report.json records the separate module checks and their hypotheses. The sources are separate. No end-to-end kernel verification of the numerical input is claimed."
+}

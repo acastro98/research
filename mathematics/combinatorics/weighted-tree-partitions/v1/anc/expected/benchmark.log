@@ -1,0 +1,7 @@
+physical V E cycle_rank reservoirs positive demand 447 454 8 4 442
+augmented V E cycle_rank 448 458 11
+physical bridges / eligible / removed by source condition 308 292 16
+blocks 293 root weight 120 weights histogram [(1, 291), (31, 1), (120, 1)]
+branches 68 weights [64, 58, 17, 11, 10, 9, 6, 6, 6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+two largest branches and immediate subbranch weights [(64, [63]), (58, [54, 3])]
+all physical single removals agree with augmented lowlink tree

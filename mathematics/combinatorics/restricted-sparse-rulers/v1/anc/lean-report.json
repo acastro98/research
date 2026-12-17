@@ -1,0 +1,344 @@
+{
+  "component": "v07",
+  "date": "2026-12-17",
+  "lean": "4.8.0 (df668f00e6c0)",
+  "mathlib": "v4.8.0",
+  "scope": "Metadata of a separate formal check. These records are not a proof object. See Section 7 for the conventional interface.",
+  "external_inputs": {
+    "Cert.PointTest": [
+      "Cert.discrete",
+      "Cert.supported",
+      "Asym.uniform_ratio",
+      "Asym.strict_limit"
+    ],
+    "Cert.ProjectedTest": [
+      "Cert.projected_uniform"
+    ]
+  },
+  "limitations": "Input enclosures, translation from integer tests to control rows and satisfaction of the projected numerical hypotheses are outside Lean. The kernel does not evaluate data.json.",
+  "module_count": 37,
+  "axiom_reports": 94,
+  "axioms_in_each_report": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    {
+      "module": "Foundation",
+      "source_sha256": "2e4a565155369cae0b14aaa23e0f5a8ee33a8d19d262ddb501acebc85264d77a",
+      "declarations": [
+        "ER01.expTail",
+        "ER01.displacement"
+      ]
+    },
+    {
+      "module": "Disk",
+      "source_sha256": "03172d0c4e64f7037d36c986471f98c879399abe5a4fca7a4b7c081c82b703c3",
+      "declarations": [
+        "ER01.motion",
+        "ER01.diskRoot"
+      ]
+    },
+    {
+      "module": "Obstruction",
+      "source_sha256": "d51bbdcd85efc9c9321cf6dbe684394eab33de1636590403d6064e2dd2218490",
+      "declarations": [
+        "ER01.modeError",
+        "ER01.impossibility",
+        "ER01.obstruction"
+      ]
+    },
+    {
+      "module": "Fourier",
+      "source_sha256": "c6814d61a0beb22c2507c90c45a38accb9e4f9411de82e2a51e40c61926f9350",
+      "declarations": [
+        "ER01.orientation",
+        "ER01.fourierObstruction"
+      ]
+    },
+    {
+      "module": "Smoothing",
+      "source_sha256": "aca79ff7f59b33d94d98efcd541d33f3d669762e3d673984f49c286e515d1c66",
+      "declarations": [
+        "ER01.sin_ne_off_real",
+        "ER01.kernel_nonzero",
+        "ER01.sinc_min",
+        "ER01.lift_theta",
+        "ER01.smoothedObstruction"
+      ]
+    },
+    {
+      "module": "Ruler",
+      "source_sha256": "6f6065891cbbb35caa144f4aa42a0c659fec6a620adcab917ca4573d41d0e506",
+      "declarations": [
+        "ER01.minimizer",
+        "ER01.leech"
+      ]
+    },
+    {
+      "module": "Small",
+      "source_sha256": "3479e19d347ba80b288194b3c39dc70fc3c13d796ca43649a1971dd11717020e",
+      "declarations": [
+        "ER01.angle_bounds",
+        "ER01.telescope",
+        "ER01.short_trig",
+        "ER01.short_ruler",
+        "ER01.short_F"
+      ]
+    },
+    {
+      "module": "Grid",
+      "source_sha256": "d22f5c7bda2d4308a798f135abdf92ef7df90bc91f21f7e1d125bf3d40806544",
+      "declarations": [
+        "ER01.grid_cover",
+        "ER01.density_cover",
+        "ER01.density_outside"
+      ]
+    },
+    {
+      "module": "Tent",
+      "source_sha256": "b40e176fe00146eb7d5dff3f47850f8a8b17a7062d3cc748c354f83b678bb4ad",
+      "declarations": [
+        "ER01.kernel_tent"
+      ]
+    },
+    {
+      "module": "LagFT",
+      "source_sha256": "327107113597e41a7ce3d52af0dc80f80c301c43af44ef7ea0d02c3e19da3ab7",
+      "declarations": [
+        "ER01.finite_transform"
+      ]
+    },
+    {
+      "module": "Empirical",
+      "source_sha256": "a8aa62f154ff2c6501f469ad53119ea17a6340e75f9f5f4e8208dc49727de0b5",
+      "declarations": [
+        "ER01.marks_transform"
+      ]
+    },
+    {
+      "module": "LagTest",
+      "source_sha256": "ea65cd390f86717e86d82083301150843cf7c630156bb1b71e4dc330cceab475",
+      "declarations": [
+        "ER01.phi_neg",
+        "ER01.gain",
+        "ER01.exclude_factor"
+      ]
+    },
+    {
+      "module": "Application",
+      "source_sha256": "5e4152df048860f49b2dd914ca3ec76ff32ac752603ba5775e6fb600374f9034",
+      "declarations": [
+        "ER01.finite_ruler",
+        "ER01.supported_bound"
+      ]
+    },
+    {
+      "module": "Reflection",
+      "source_sha256": "5a9e41faa5539f30623710d66567d039e25aaa20b0316007a096cd624a2209a4",
+      "declarations": [
+        "ER01.reflect_separator"
+      ]
+    },
+    {
+      "module": "LagDerivative",
+      "source_sha256": "a57f6a8f97f590c1409cba6ad364ee57728841abf63ca7471e97221dfc022bda",
+      "declarations": [
+        "ER01.moment_deriv"
+      ]
+    },
+    {
+      "module": "Reduced",
+      "source_sha256": "e70a2058d1788359f18277b0d78672e1af1af0266d6f6c32dba0ddbbf813b947",
+      "declarations": [
+        "ER01.Window.valid_of_bounds",
+        "ER01.lag_of_integral",
+        "ER01.discrete_from_integral",
+        "ER01.continuous_from_integral"
+      ]
+    },
+    {
+      "module": "Mixture",
+      "source_sha256": "6e04d12a0b6c8dd8dfd4928e1e06cd3828be3b6b5f70105acdfa4d296303fffe",
+      "declarations": [
+        "ER01.Mixture.normalize",
+        "ER01.Mixture.affine",
+        "ER01.Mixture.coupled"
+      ]
+    },
+    {
+      "module": "Bernstein",
+      "source_sha256": "0e4c95f093fb4368f73f00326eb2cf4da82a4e957cf4e69b1fbed593807bfb3f",
+      "declarations": [
+        "ER01.Bernstein.unity",
+        "ER01.Bernstein.nonneg",
+        "ER01.Bernstein.power"
+      ]
+    },
+    {
+      "module": "Residual",
+      "source_sha256": "576faa69c5e7c467705d42b23f82e483ddbce41ea02a9bdd06c55783f6d3db16",
+      "declarations": [
+        "ER01.Cert.excess_positive",
+        "ER01.Cert.excess_one"
+      ]
+    },
+    {
+      "module": "Responses",
+      "source_sha256": "fa91f1b42e55ba7d19c3371491db47c3a5f9caecbb7d8d081dab889e9248c7a8",
+      "declarations": [
+        "ER01.Cert.even_moment",
+        "ER01.Cert.signal_eval"
+      ]
+    },
+    {
+      "module": "Positive",
+      "source_sha256": "6f141ed6599164dda7d4e5c929ad5e1c3c823eace157fafdf09fbee432c6dcfd",
+      "declarations": [
+        "ER01.Cert.cone_sound"
+      ]
+    },
+    {
+      "module": "Slopes",
+      "source_sha256": "d1bb7e5911149ee559ec7b379b6894f30607c9c757698952b01f0933f97dd3cd",
+      "declarations": [
+        "ER01.Cert.Matches.slack_range",
+        "ER01.Cert.supported_sound",
+        "ER01.Cert.strict_sound",
+        "ER01.Cert.cap_sound"
+      ]
+    },
+    {
+      "module": "Pointwise",
+      "source_sha256": "de4f51192b311b84b1ceb41c6d8de35088f6deb2659ed6245b1177b34911dae2",
+      "declarations": [
+        "ER01.Cert.coord_range",
+        "ER01.Cert.disk_sound",
+        "ER01.Cert.words_sound"
+      ]
+    },
+    {
+      "module": "Implications",
+      "source_sha256": "a957b1a79ca6f2cda8718c47eae331af50fe37c71b868e180bf46913050d0882",
+      "declarations": [
+        "ER01.Cert.integral_of_pointwise",
+        "ER01.Cert.discrete",
+        "ER01.Cert.supported"
+      ]
+    },
+    {
+      "module": "Tiles",
+      "source_sha256": "11da63d180bccafc35f64570dace080d10c7f75e69e598cbd589bce207140340",
+      "declarations": [
+        "ER01.Asym.slot_eq",
+        "ER01.Asym.tile_average"
+      ]
+    },
+    {
+      "module": "Quantile",
+      "source_sha256": "7867bcc7c0c0feb93251ba5d6dd5f93882bc4c4066238dbbd12705893a24b22c",
+      "declarations": [
+        "ER01.Asym.mono_quantile",
+        "ER01.Asym.quantile_int",
+        "ER01.Asym.quantile_pairs"
+      ]
+    },
+    {
+      "module": "Selection",
+      "source_sha256": "56da85178ee6a082034f79d20c78e33f3ddba43ba9cb5a85699cf8840a5e96df",
+      "declarations": [
+        "ER01.Asym.select_mono"
+      ]
+    },
+    {
+      "module": "Convergence",
+      "source_sha256": "0bbeb3cd91e5d22337f477f287a82e7662e799232438a7e9582f5288fd5c3fe5",
+      "declarations": [
+        "ER01.Asym.differences_tendsto",
+        "ER01.Asym.right_limit"
+      ]
+    },
+    {
+      "module": "Riemann",
+      "source_sha256": "520f21b947b52a67aadba683f58a43d6f15b4d352fa3d9b531f0f2dae1b27628",
+      "declarations": [
+        "ER01.Asym.grid_limit"
+      ]
+    },
+    {
+      "module": "RulerTest",
+      "source_sha256": "e6a43dc5f820c82eed7a8c7d0e3650ebf141385d618d8082ab45841e8a01e9f8",
+      "declarations": [
+        "ER01.Asym.test_pairs",
+        "ER01.Asym.grid_dominated"
+      ]
+    },
+    {
+      "module": "Limits",
+      "source_sha256": "52fc1b7f6953abb37164e703510e37c9fe7721e4a451201a1b9508ca9101e488",
+      "declarations": [
+        "ER01.Asym.limit_feasible",
+        "ER01.Asym.square_subsequence",
+        "ER01.Asym.strict_limit"
+      ]
+    },
+    {
+      "module": "Uniform",
+      "source_sha256": "9c235839b0b8aa5dcfedb9327455b4bd8af2cb2663cc34940f6c2b03ed78afb2",
+      "declarations": [
+        "ER01.Asym.discrete_step",
+        "ER01.Asym.uniform_square",
+        "ER01.Asym.uniform_ratio"
+      ]
+    },
+    {
+      "module": "Correction",
+      "source_sha256": "e58b30e72193bcea0a6977f15964704d45f05b8bab7a4a1198400bbdc45b061c",
+      "declarations": [
+        "ER01.Cert.supported_add",
+        "ER01.Cert.strict_add",
+        "ER01.Cert.coefficient_error",
+        "ER01.Cert.recover_products"
+      ]
+    },
+    {
+      "module": "Recombine",
+      "source_sha256": "22e2107631744b8488f77b90c7df7a029680c6681780857748557eddce6c2181",
+      "declarations": [
+        "ER01.Cert.supported_scale",
+        "ER01.Cert.strict_mix",
+        "ER01.Cert.recover_price"
+      ]
+    },
+    {
+      "module": "MarkGrid",
+      "source_sha256": "b9b93a17223fe4d79ceb133e05a57cdcb5c608debd665e70576a9fc44902134d",
+      "declarations": [
+        "ER01.Cert.mark_sound",
+        "ER01.Cert.hull_sound",
+        "ER01.Cert.point_of_controls",
+        "ER01.Cert.controls_uniform"
+      ]
+    },
+    {
+      "module": "Net",
+      "source_sha256": "87195c98324301a7a8cdeff47804d456528ebf1981f1a40424b3e5185c638904",
+      "declarations": [
+        "ER01.Net.span",
+        "ER01.Net.chord",
+        "ER01.Net.decompose"
+      ]
+    },
+    {
+      "module": "Project",
+      "source_sha256": "312eb945966131a2bcad7a6327a19591c14760caabe7fb717d11ecf1f02263d4",
+      "declarations": [
+        "ER01.Cert.endpoint",
+        "ER01.Cert.cap_of_grid",
+        "ER01.Cert.point_of_projected",
+        "ER01.Cert.projected_uniform"
+      ]
+    }
+  ]
+}

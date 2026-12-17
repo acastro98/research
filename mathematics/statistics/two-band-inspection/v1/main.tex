@@ -1,0 +1,1146 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\newcommand{\ResearchORCID}{0009-0002-2789-4772}
+\ResearchSetup{Adaptive two-band inspection with one correction}{\ResearchAdrian}{Two-band inspection with one correction}{Statistics}{Preprint}
+\hypersetup{pdfinfo={ORCID={\ResearchORCID}},pdfkeywords={ORCID \ResearchORCID}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathrm A}
+\newcommand{\HH}{\mathrm H}
+\DeclareMathOperator{\atanh}{atanh}
+\begin{document}
+\AddToHookNext{env/center/end}{%
+  {\small\sffamily\href{https://orcid.org/\ResearchORCID}{ORCID \ResearchORCID}\par}}
+\ResearchOpening
+\begin{abstract}
+A lot must be released if inspection finds at most one error, which is
+then corrected. We bound the probability of release with too many errors
+remaining or too much nominal value attached to them. We assume two
+value bands, arbitrary fixed error placements and perfect binary inspection.
+For a family with vanishing tolerance fractions we determine the limiting
+minimax risk over a budget range containing the 5\% crossing. A single pair of rates in unknown
+order is least favourable across all mixtures on the danger boundary.
+The optimal response shifts a bounded fraction of the budget towards the
+band of the first finding. It improves strictly on preselection if
+the limiting ratio of smaller to larger band size is below one. For a designed lot of 20,000 records, separate
+exact certificates give minimum initial caps of 730 for preselection,
+628 for one planned reallocation and 617 for unrestricted feedback at
+5\% joint risk. Allowing a 1\% chance of holding each lot with at most
+one error reduces the preselection minimum to 622. The caps exclude
+follow-up work on held lots.
+\end{abstract}
+
+\section{The inspection decision}\label{sec:question}
+
+Imagine checking a register of proposed invoices before posting it.
+A discrepancy in a date and a discrepancy in a total each make a
+document erroneous. The register contains many small invoices and a
+smaller number of large ones. The first error is repaired on the spot.
+Should the next checks concentrate on invoices of the same size?
+
+Suppose 16,000 records have amount 1 and 4,000 have amount 16.
+The limits are 200 residual errors and 800 units of affected face
+value, each 1\% of its original total. Reaching either limit is
+unacceptable. With 16 small and 49 large errors the affected amount
+is exactly 800. Finding \emph{either} kind of error makes this lot
+acceptable. With 16 small and 50 large errors even repairing a large
+one leaves 800. The probability of seeing a second error now matters.
+
+We show that the first finding can reduce the required inspection cap
+by 113 records in this example. A single planned opportunity to change
+the allocation captures 102 of those 113. Our main theoretical question
+is whether the gain persists in a family of lots when the allocation
+must work against \emph{every} mixture of errors. The key step is to
+identify one least-favourable contrast and prove that its response
+also controls all the others.
+
+\subsection{Risk and service}
+
+Fix a complete frame of \(N\) distinct records, known nonnegative
+amounts \(w_i\), and positive thresholds \(q,M\). The error set \(E\)
+is fixed before the inspector draws an independent random seed.
+Inspection reveals one binary label and corrects that record perfectly,
+without affecting any other label. Each record costs one inspection.
+The original weights and thresholds stay fixed. For a residual set \(F\)
+put
+\begin{equation}\label{eq:danger}
+ D(F)=\one\left\{|F|\ge q \ \text{or}\ \sum_{i\in F}w_i\ge M\right\}.
+\end{equation}
+\newpage
+\begingroup
+\setlength{\parskip}{1pt plus 0.6pt}
+For an initially inspected set \(S\) of at most \(B\) distinct records
+and a release event \(G\), the risk of a policy \(\pi\) is
+\begin{equation}\label{eq:risk}
+ \risk(\pi)=\max_{E\subseteq\{1,\ldots,N\}}
+ \Pr_\pi\bigl(G,\ D(E\setminus S)=1\mid E\bigr).
+\end{equation}
+The probability refers to a single inspection of this frozen lot.
+The nominal amount on an erroneous record can be quite different
+from the size of the discrepancy or the loss it causes.
+
+By \emph{sure service} we mean release with probability one on every
+lot having at most one initial error. This forces release on every
+positive-probability terminal history with at most one finding. Indeed,
+complete all uninspected labels as clean. The same seed choices and
+observations reach that history on a lot covered by the promise.
+Conversely, releasing through one finding fulfils the promise. Holding
+on the second can only reduce risk. Without a service obligation,
+holding every lot would achieve zero risk with no checks.
+
+We can pad short plans to \(B\le N\) by choosing unused records and
+holding if a second finding occurs. Additional corrections cannot
+turn a safe residual into an unsafe one. This argument concerns the
+feasibility of a cap. A hold can end initial inspection immediately.
+
+A \emph{list} commits to all inspected identities before any labels
+are seen. A \emph{two-block} policy chooses the first list, including
+its size, before observing labels and selects the entire second list
+after the first. An \emph{adaptive} policy may use every binary result
+when choosing the next record. All three classes allow randomisation,
+named records and fixed public covariates. Padding preserves these
+classes, using the last block if needed. Choosing the time of the
+interim look from the observed labels is outside the two-block class.
+
+\subsection{What is already known}
+
+Acceptance sampling controls rejection of good lots and acceptance
+of bad ones \cite{truong}. Here the draw changes the lot.
+Hu et al.\ \cite[Proposition~1 and Theorem~1]{hu} already evaluate
+joint unsafe release after corrections in a fixed plan with fallback,
+distinguishing it from conditional quality among releases.
+Kato and Nakagawa \cite[Theorem~3.1]{kato} couple ordered populations
+to check extreme counts for fixed tests. Here the count-only loss
+with \(k\) initial errors and \(X\) hits is \(X\le\min(1,k-q)\).
+Moving from \(q\) to \(q+1\) adds the singleton paths. Ordering the
+hit counts alone cannot locate the worst lot.
+
+Weighted audits \cite{shekhar} give confidence sequences for misstatement.
+For a simple alternative and sampling with replacement, a greedy
+stratified test maximises expected log growth \cite[Proposition~3]{spertus}.
+These guarantees leave open the minimum cap for release through one finding.
+
+Tao \cite[Theorem~4.1, Remark~4.2 and Sec.~5]{tao} studies estimation
+of a common mean from the marks on responses. Consider his two contacts
+with response probabilities \(a,b\) in unknown order. Choose the first
+channel uniformly. Repeating it always and repeating it only after
+a response both give probability \((a^2+b^2)/2\) of two responses.
+Contacting each channel once gives \(ab\). A gain over a balanced
+list can therefore disappear against a randomised list.
+
+When the \emph{first} finding triggers a hold, feeding the rule only
+clean labels produces a list with the same miss event for each seed.
+Huang \cite[Propositions~9.1--9.2]{huang} proves this reduction and the
+associated quota game. Anthony and Salehzadeh Nobari
+\cite[Theorem~13]{anthony} use the clean path to bound the cost of
+certifying coverage. This path leaves the search after a hit unspecified.
+
+For two \emph{known} Bernoulli probabilities in unknown order, Chen,
+Lin and Zhang \cite[Theorem~3.2 and final corollary]{chen} already solve
+the problem of maximising the probability of at least two successes.
+The best response depends on the supplied pair. We ask whether
+the response to one pair attains a worst-case risk over \emph{all}
+pairs equal to its risk on that pair alone. Sections~\ref{sec:limit}--%
+\ref{sec:saddle} answer this question in the limit.
+Sections~\ref{sec:finite}--\ref{sec:service} give separate finite
+certificates and examine service and total work.
+\par\endgroup
+
+\section{A sharp limit for unknown error rates}\label{sec:limit}
+
+For positive integers \(m,q,t\) with \(t\le q\), take \(mq\) records
+of amount \(t^2\) in band \(\A\) and \(mt\) of amount \(q^2\) in band
+\(\HH\). Thresholds \(q\) and \(M=tq^2\) both give a fraction
+\(1/[m(1+t/q)]\) of the respective totals. The opening example has
+\((m,q,t)=(80,200,50)\), with monetary units rescaled by \(1/2500\).
+
+Put \(\rho=t/q\). At counts \(k,h\) the intensities \(u=k/q,\ v=h/t\)
+give error fractions \(u/m,v/m\). For initial or residual counts,
+danger means
+\begin{equation}\label{eq:dangeruv}
+ \max\{u+\rho v,\ \rho u+v\}\ge1 .
+\end{equation}
+On the half of this boundary with \(u\ge v\), the contrast \(K=u-v\) and sum \(L=u+v\) satisfy
+\begin{equation}\label{eq:line}
+ 0\le K\le1,\qquad b=\frac{1-\rho}{1+\rho},\qquad
+ L=1+b-bK,\qquad (u,v)=\tfrac12(L+K,L-K).
+\end{equation}
+Allow \(\rho=0\) as a limit. Write \(s=B/(2m)\) for scaled effort.
+
+\paragraph{The shift policy.}
+Alternate bands using independent uniform permutations until the
+first error. Correct it and aim for \(m(s+d)\) total checks in its band,
+rounding to the nearest integer and clipping to the reachable range.
+Complete the split in any fixed order, holding on a second finding.
+The shift \(d\) depends only on the sizes and budget.
+
+For any \(u,v\ge0\), use \(L=u+v,\ K=u-v\) and define
+\begin{align}
+ g(y)&=u e^{-Ky}+v e^{Ky}=L\cosh(Ky)-K\sinh(Ky),\nonumber\\
+ R_s(u,v;d)&=e^{-sL}\left[1+\int_0^s g(\min\{z,d\})\,dz\right].
+ \label{eq:R}
+\end{align}
+On \eqref{eq:line} denote this function by \(R_s(K,d)\), suppressing
+\(\rho\). The best shift for a given contrast is
+\begin{equation}\label{eq:d}
+ d_K=\frac{\atanh(K/L)}{K}\quad(0<K<1),
+ \qquad d_0=\frac1{1+b},\qquad d_1=+\infty .
+\end{equation}
+For \(0<K<1\), \(g\) decreases to \(d_K\) then increases. It is
+constant at \(K=0\) and decreasing at \(K=1\).
+
+\begin{theorem}[Uniform two-band risk]\label{th:main}
+Let \(7/2\le s\le5\). Set \(Q_K=\sqrt{L^2-K^2}\).
+For \(0\le\rho<1\) there is a unique \(K_*\in(0,1)\) with
+\(d_{K_*}\le8/5\) satisfying, with \(Q=Q_K\) and \(d=d_K\),
+\begin{equation}\label{eq:root}
+ sbQ\{2+(s-d)Q\}-(s-d)(bL+K)-\frac{1+b}{K}
+       +\frac{dQ^2}{K}=0 .
+\end{equation}
+At \(\rho=1\) set \(K_*=0\). Write \(d_*=d_{K_*}\) and use subscripts
+\(*\) for evaluation at \(K_*\). For all \(K\in[0,1]\) and \(d\ge0\),
+\begin{equation}\label{eq:saddle}
+ R_s(K,d_*)\le R_s(K_*,d_*)\le R_s(K_*,d).
+\end{equation}
+Define
+\[
+ V_\rho(s)=R_s(K_*,d_*)=e^{-sL_*}\{2+(s-d_*)Q_*\},
+ \qquad F(s)=e^{-s}(1+s).
+\]
+For these lots let \(r_{\rm list},r_{\rm ad}\) be the infima of
+\eqref{eq:risk} at cap \(B\) over lists and adaptive policies, respectively.
+Both infima are subject to sure service, requiring release with probability
+one on every lot with at most one initial error.
+As \(m,t\) tend to infinity,
+\begin{equation}\label{eq:rate}
+ r_{\rm list}=F(s)+O(m^{-1}+t^{-1}),\qquad
+ r_{\rm ad}=V_{t/q}(s)+O(m^{-1}+t^{-1})
+\end{equation}
+uniformly in \(q\ge t\) and the indicated budgets. A balanced list and
+the shift policy with \(d=d_*\), respectively, attain these bounds to
+the stated order. For \(\rho<1\) we have \(V_\rho(s)<F(s)\). At
+\(\rho=1\) the values agree.
+\end{theorem}
+
+The right inequality of \eqref{eq:saddle} compares shifts. The
+converse in \eqref{eq:rate} covers all adaptive policies, including
+those that never alternate. It uses a pair of fixed error-count vectors
+with the two orientations of \(K_*\), with a small rounding adjustment
+to survive a correction. The left inequality controls the continuum of
+other contrasts, so mixing contrasts cannot give a stronger limiting
+obstruction.
+
+\begin{corollary}[Minimum budget at \(5\%\)]\label{cor:cap}
+Let \(s_F,s_\rho\) be the unique crossings of \(1/20\) by \(F,V_\rho\)
+on \([7/2,5]\). The minimum integer caps are
+\[
+ B_{\rm list}=2m s_F+O(1+m/t),\qquad
+ B_{\rm ad}=2m s_{t/q}+O(1+m/t).
+\]
+In particular, \(4.74386451<s_F<4.74386453\) and
+\(4.00032638<s_{1/4}<4.00032640\).
+\end{corollary}
+
+At ratio \(1/4\) this gives a limiting reduction between \(15.67\%\)
+and \(15.68\%\). Both tolerance fractions vanish in the theorem.
+The constants in the error terms are not intended for staffing a
+particular lot. The finite \(1\%\) example requires its own proof.
+
+\subsection{Why two extreme placements do not suffice}\label{sec:stress}
+
+Figure~\ref{fig:bands} illustrates \(\rho=1/4,\ s=4.1\). For errors
+confined to one band, \(d=s\) puts all remaining checks in the band
+of the first finding. At the two pure endpoints this gives
+\(2e^{-s}-e^{-2s}<0.034\). Take instead
+\((u,v)=(121/125,16/125)\). Here \(u+v/4=1\), but \eqref{eq:R} gives
+\[
+ e^{-sL}\left[1+\frac{u(1-e^{-Ks})+v(e^{Ks}-1)}{K}\right]
+ \in(0.075,0.076).
+\]
+For \(q=4t\), take \(\lceil qu\rceil+1,\lceil tv\rceil+1\)
+errors. Even after one correction the lot remains count-dangerous.
+Thus the displayed limit is realised by actual joint false releases.
+The same construction works at a pure endpoint, where one may leave
+the zero band empty. At this effort the minimax limit is between
+\(0.0456877\) and \(0.0456878\).
+
+\begin{figure}[htbp]
+\centering
+\input{contrast.tex}
+\caption{Limiting probability of at most one finding along
+\eqref{eq:line}, computed from \eqref{eq:R} at \(\rho=1/4,\ s=4.1\).
+The dotted line is the \(5\%\) target. The two dots mark the mixed
+counterexample at \(K=0.84\) and the saddle at \(K_*\simeq0.88238\),
+where \(d_*\simeq1.32575\). The balanced list uses \(d=0\).
+The curves illustrate the proof and use no observations.}
+\label{fig:bands}
+\end{figure}
+
+\section{Comparison with two Bernoulli streams}\label{sec:pair}
+
+We first bound the cost of replacing sampling without replacement by
+independent trials. We then prove the lower bound against all policies
+at a single contrast. Throughout Sections~\ref{sec:pair}
+and~\ref{sec:saddle}, \(m\ge2,\ t\ge20\) suffice for the finite
+comparisons. In particular each band can supply all \(B\) inspections.
+
+\subsection{From frozen placements to rates}
+
+For upper bounds, the independent permutations make the risk depend
+only on the two error counts. For lower bounds we may randomise the
+placements uniformly and independently within each band at given
+counts. The average risk under any such distribution is bounded above
+by the worst risk. After fixing the policy seed and a possible history,
+the labels on the unseen identities remain uniform given their totals.
+Indeed, every completion that agrees on the inspected positions takes
+exactly the same decisions along that history. This argument permits
+identity-dependent choices in the converse.
+
+The sampling comparison below also follows from D\"umbgen, Samworth
+and Wellner \cite[Theorem~2]{dsw}. For \(t\ge20\) and \(r\in\{q,t\}\)
+we have \(B-1\le mr/2\). Their total variation bound for a
+hypergeometric count and its binomial analogue is at most \((B-1)/(mr)\).
+Given the count, the ordered answers are uniform in both experiments.
+Pre-generating \(B\) answers per band and feeding them to the policy
+therefore costs at most the sum of the two bounds. We give a direct
+proof that also accounts for rounding and the choice of probabilities.
+
+\begin{lemma}[Uniform comparison]\label{lem:coupling}
+For bounded \(u+v\), replace the two within-band draws through the
+second hit by independent trials with hit probabilities
+\(1-e^{-u/m},1-e^{-v/m}\). The change in the probability of at most
+one hit by time \(B\) is \(O(1/t+1/m)\), uniformly over policies under
+the uniform placements above. The same holds for prescribed bounded
+rates \(u,v\) if the actual counts are
+\(\lceil qu\rceil+1,\lceil tv\rceil+1\), whenever feasible.
+\end{lemma}
+
+\begin{proof}
+In a band of size \(mr\), \(r\in\{q,t\}\), let the count be \(ra\).
+After \(n\) visits and \(x\le1\) findings, the difference between the
+conditional hazard and \(a/m\) is at most
+\[
+ \left|\frac{ra-x}{mr-n}-\frac a m\right|
+ \le\frac{na/m+1}{mr-n}\le\frac{10a+1}{m(r-10)}.
+\]
+Rounding with the extra error changes the rate per record by at most
+\(2/(mr)\). For any target intensity \(a_0\ge0\), replacing \(a_0/m\)
+by \(1-e^{-a_0/m}\) costs at most \(a_0^2/(2m^2)\).
+Use the same seed and fresh common uniform variables to generate both
+histories until the first disagreement or second hit. Summing the
+bounds for the first disagreement over at most \(10m\) steps proves
+the claim. There is no requirement that \(m\) grow more slowly than
+either count threshold.
+\end{proof}
+
+\subsection{The upper bound for a shift}
+
+In the independent experiment the no-hit split, divided by \(m\),
+is \((s,s)+O(1/m)\). For a sole hit in band \(\A\) at position \(j\)
+set \(z_j=(B-j)/(2m)\). The final split is
+\((s+Y_j,s-Y_j)\), where
+\(Y_j=\min\{z_j,d\}+O(1/m)\). Indeed, just before the response the
+two visit counts differ by at most one. The upper endpoint for the
+final number in the hit band is \(B-j/2+O(1)\), and its lower endpoint
+is \(j/2+O(1)\). Interchanging the bands gives the other orientation.
+
+The probability of that particular singleton history is
+\[
+ e^{-sL-KY_j}(e^{u/m}-1)
+ = e^{-sL-K\min(z_j,d)}\,u/m+O(m^{-2}).
+\]
+For an \(\HH\)-hit replace \(u\) by \(v\) and \(K\) by \(-K\).
+Each band supplies a Riemann sum at spacing \(1/m\). The functions
+are uniformly Lipschitz in \(z\) on bounded intensity sets, including
+the clipping point. Adding the no-hit term gives \eqref{eq:R} with
+error \(O(1/m)\). This calculation holds even at \(d=s\), and for a
+balanced list with \(d=0\) up to the rounding of an odd budget.
+Lemma~\ref{lem:coupling} transfers it to the finite experiment.
+For an initially dangerous lot the event of at most one hit bounds
+joint loss from above. Initially safe lots have zero loss.
+
+For \(0\le d\le8/5\), every release path visits each band at least
+\(m(s-d)-1\ge m\) times. If \(u+v>256\), the first \(m\) entries
+in the permutation of the more error-prone band contain a hypergeometric
+number of errors with mean \(\mu>128\) and variance at most \(\mu\)
+by nonpositive pairwise covariance. A release requires at most one in
+this prefix, so its probability is at most
+\(\mu/(\mu-1)^2\le128/127^2<1/100\).
+Even the pure-pair minimum \(2e^{-s}-e^{-2s}\) exceeds \(1/100\)
+throughout our interval. Thus this tail cannot increase the limiting
+worst risk. The constant 256 only serves to make the uniform split
+explicit.
+
+For the bounded part use symmetry to take \(u\ge v\). Along a ray
+from \eqref{eq:line}, scale both rates by \(c\ge1\). With
+\(y=\min(z,d)\) the two hit terms including the exponential factor
+are proportional to \(c\exp[-c(sL\pm Ky)]\). On the boundary
+\(sL-|K|y\ge(s-d)L>1\), so each term is nonincreasing in \(c\).
+The no-hit term decreases too. Hence the worst upper bound lies on
+\eqref{eq:line}. This ray argument is only used for bounded shifts.
+
+\subsection{A pairwise lower bound for arbitrary feedback}
+
+Fix a boundary pair \(u\ge v\), and give its two orientations equal
+mass. In each orientation use the rounded counts of
+Lemma~\ref{lem:coupling}, with one extra error in each band.
+They fit because the boundary rates are at most one. Any single
+correction leaves both normalised counts at least at their respective
+boundary values. Therefore joint false release coincides with at most
+one hit for the rule that holds on the second. It suffices to bound the
+average probability of this event in the independent experiment.
+
+For fixed \(u>v>0\), Chen, Lin and Zhang's Bernoulli corollary
+\cite[p.~18 of the preprint]{chen} shows that choosing the arm more
+likely to have the larger rate maximises the probability of at least two hits.
+Let \(a,h\) be the visit counts divided by \(m\). On misses alone the
+log odds that \(\A\) has the larger rate are \(-K(a-h)\). Replacing
+one \(\A\)-miss by a hit adds \(2K d_{K,m}\) to these log odds, where
+\[
+ d_{K,m}=\frac{1}{2K}\log\frac{e^{u/m}-1}{e^{v/m}-1}
+ \ \xrightarrow{m\to\infty}\ \frac{\log(u/v)}{2K}=d_K .
+\]
+The rule balances visits on misses. After a single \(\A\)-hit it chooses
+\(\A\) if \((a-h)/2<d_{K,m}\) and \(\HH\) if \((a-h)/2>d_{K,m}\),
+with either choice at equality. Interchange the arms for an \(\HH\)-hit.
+Replacing the exact finite threshold \(d_{K,m}\) by its limit \(d_K\)
+can change the rounded allocation. A fair initial randomisation between
+the rule and its reflection equalises the risks. We prove the required
+lower bound directly.
+
+\newpage
+\begin{lemma}[Two orientations]\label{lem:pair}
+For any adaptive rule making \(B\) trials in the independent
+experiment, the mean probability of at most one hit over the two
+orientations is at least \(R_s(K,d_K)\).
+\end{lemma}
+
+\begin{proof}
+Fix the seed. The no-hit path in scaled visit counts \((a,h)\)
+runs from \((0,0)\) to \((s+w,s-w)\) in axis steps of length \(1/m\).
+Factor out \(e^{-sL}\). The no-hit cost is \(\cosh(Kw)\).
+A sole \(\A\)-hit on this path with terminal split \((s+Y,s-Y)\)
+costs
+\[
+ \tfrac12\big\{(e^{u/m}-1)e^{-KY}+(e^{v/m}-1)e^{KY}\big\}
+ \ \ge\ g(Y)/(2m).
+\]
+Since \(Y\le s-h\), this is at least \(f(h)/m\), where
+\[
+ f(x)=\tfrac12g\bigl(\min\{d_K,s-x\}\bigr).
+\]
+The corresponding cost for an \(\HH\)-hit is at least \(f(a)/m\).
+The function \(f\) is nondecreasing, convex and continuously
+differentiable. The two pieces join at a stationary point of \(g\)
+if there is a join. It is constant at \(K=0\), and the convention
+at \(K=1\) just gives \(g(s-x)/2\).
+
+Summing the costs of all possible first-hit positions gives at least
+the path integral of \(f(h)\,da+f(a)\,dh\). With \(c=\min(a,h)\), set
+\[
+ P(a,h)=2\int_0^c f(x)\,dx+|a-h|f(c).
+\]
+For \(a\ge h\), \(P_a=f(h)\) and
+\(P_h=f(h)+(a-h)f'(h)\le f(a)\) by convexity. The reflected bounds
+hold on the other side and the derivatives match on the diagonal.
+Thus the integral dominates \(P\) at the endpoint.
+
+By symmetry take \(w\ge0\). The derivative with respect to \(w\) of
+\(\cosh(Kw)+P(s+w,s-w)\) is
+\[
+ K\sinh(Kw)-2w f'(s-w)\ge0,
+ \qquad
+ 2f'(s-w)=K\max\{0,u e^{-Kw}-v e^{Kw}\}\le K^2 .
+\]
+The minimum is at \(w=0\). Restoring the exponential factor gives
+exactly \(R_s(K,d_K)\). The bound holds seed by seed, hence under
+arbitrary randomisation.
+\end{proof}
+
+Averaging over the two orientations and their frozen placements and using the comparison
+lemma now gives
+\[
+ r_{\rm ad}\ \ge\ \max_{0\le K\le1} R_s(K,d_K)-O(1/m+1/t).
+\]
+The error term is uniform since the boundary intensities are bounded.
+It remains to show that a single shift reaches this benchmark.
+
+\section{A single shift for all contrasts}\label{sec:saddle}
+
+Keep \(s,\rho\) fixed. Write
+\[
+ J(K,d)=1+\int_0^s g(\min\{z,d\})\,dz,\qquad
+ p=sb,\qquad D_1(K,d)=pJ+\partial_K J .
+\]
+Here and below \(L=1+b-bK\) varies with \(K\). The derivative of
+\(R_s(K,d)\) at a fixed shift has the sign of \(D_1\).
+We need a shift for which the worst contrast also chooses that shift.
+
+\begin{lemma}[One crossing]\label{lem:cross}
+For \(0\le d\le8/5\) the function \(D_1(K,d)\) is strictly decreasing
+in \(K\), except in the degenerate case \(b=d=0\).
+\end{lemma}
+
+\begin{proof}
+Put \(y=\min\{z,d\}\). Differentiate under the integral, which has
+smooth dependence on \(K\) at fixed \(d\). Dividing the integrand of
+\(\partial_K D_1\) by \(\cosh(Ky)>0\) gives
+\begin{equation}\label{eq:deriv}
+ Ly^2-2y-pb-pKy+
+ \{p(Ly-1)-2by-Ky^2\}\tanh(Ky).
+\end{equation}
+If the coefficient of \(\tanh(Ky)\) is nonpositive, an upper bound is
+\(y^2-2y+by^2-sb^2\). Otherwise use \(\tanh(Ky)\le Ky\) and expand
+\(L\). The same upper bound then needs the additional terms
+\[
+ bKy\{s((1+b)y-2)-3y\}-sb^2K^2y^2-K^2y^3 .
+\]
+The positive part of the expression in braces is at most
+\((7y-10)_+\) since \(b\le1,\ s\le5\). Complete squares separately
+in \(b\) and \(bKy\). In either case \eqref{eq:deriv} is at most
+\[
+ y^2-2y+\frac{y^4+(7y-10)_+^2}{4s}<0\qquad (0<y\le8/5).
+\]
+Indeed \(y^2-2y\le-2y/5\), \(y^4\le(8/5)^3y\),
+\((7y-10)_+\le3y/4\) and
+\(\big((8/5)^3+(9/16)(8/5)\big)/14<2/5\).
+For \(d>0\) strict negativity holds almost everywhere in the integral.
+For \(d=0\) the exact derivative is \(-s^2b^2\).
+\end{proof}
+
+\subsection{Existence and uniqueness}
+
+First suppose \(b>0\). At \(K=0\), \(D_1(0,d)=s^2b(1+b)>0\).
+The function \(d_K\) increases continuously from \(1/(1+b)\) to
+infinity because \(1/L\) is nondecreasing and \(\atanh(x)/x\)
+increases strictly for \(0<x<1\). For \(0<K<1\) and \(d=d_K<s\),
+\[
+ L\sinh(Kd)=K\cosh(Kd),\qquad
+ \int_0^d g(y)\,dy=1,\qquad g(d)=Q_K .
+\]
+Consequently \(J=2+(s-d)Q_K\) and
+\(\partial_d J=(s-d)g'(d)=0\).
+Differentiating along \(d_K\) therefore gives the same first derivative
+as holding \(d\) fixed. With \(Q=Q_K\),
+\[
+ Q'=-\frac{bL+K}{Q},\qquad
+ d_K'=\frac{1+b}{KQ^2}-\frac{d_K}{K}.
+\]
+It follows that the left side of \eqref{eq:root} is \(QD_1(K,d_K)\).
+
+To obtain a sign change inside the range of Lemma~\ref{lem:cross},
+consider \(d_K=8/5\). Then \(K>8/9\) since
+\(d_{8/9}\le9\log(17)/16<8/5\). Moreover
+\[
+ Q=\frac{K}{\sinh(8K/5)}<\frac{23}{50}=:c .
+\]
+For the first inequality compare the exponential series at \(128/45\)
+through degree seven to 17. For the second use the decreasing ratio
+\(x/\sinh(8x/5)\) and the series for \(\sinh(64/45)\) through degree
+seven. Since \(bL+K=(1+b)(b+(1-b)K)\), we obtain
+\begin{align*}
+ QD_1(K,d_K)
+ &\le 2sbc+(s-8/5)
+ \left\{sbc^2-\frac{(1+b)(8+b)}9\right\}\\
+ &\hspace{2em}{}-1-b+\frac95 c^2 .
+\end{align*}
+The right side is convex in \(s\). At each endpoint \(7/2,5\) it
+increases in \(b\) on \([0,1]\), because the derivative is least at
+\(b=1\) and there equals
+\(2sc+(s-8/5)(sc^2-11/9)-1>0\).
+Its values at \(b=1\) are respectively \(-0.79198\) and \(-0.22192\).
+Hence \(D_1(K,d_K)<0\) at the proposed cutoff.
+
+Continuity supplies a root \(K_*\) with \(d_*<8/5\).
+At that fixed shift Lemma~\ref{lem:cross} makes the root the unique
+maximiser over the entire boundary. At that contrast, \(\min(z,d_*)\)
+minimises \(g(y)\) over \(y\le z\) for each \(z\).
+These are the two inequalities of \eqref{eq:saddle}.
+If two roots in the stated range gave two such saddles, their values
+would coincide and each would maximise the risk at the other's shift.
+Strict uniqueness at fixed shift precludes this. When \(b=0\) take
+\(d=1\). Now \(D_1(0,1)=0\), and the same lemma makes \(K=0\)
+the maximiser. At zero contrast every shift has the same value.
+
+This proves the adaptive part of Theorem~\ref{th:main} by the two
+comparisons in Section~\ref{sec:pair}. For \(b>0\), \(K_*>0\) implies
+\(g(y)<g(0)=L_*\) for \(0<y\le d_*\). Thus
+\[
+ V_\rho(s)<e^{-sL_*}(1+sL_*)\le e^{-s}(1+s).
+\]
+For \(b=0\) the value is \(e^{-s}(1+s)\).
+On \(0\le d\le8/5\), Lemma~\ref{lem:cross} gives quasi-concavity
+in \(K\), and the sign of \(g'(d)\) gives quasi-convexity in \(d\).
+Sion's theorem \cite[Theorem~3.4]{sion} thus also yields minimax
+equality on this rectangle. The cutoff argument locates the saddle
+and shows why the restriction on \(d\) can be removed.
+
+\subsection{Preselection and inversion}
+
+The upper comparison with \(d=0\) gives \(e^{-sL}(1+sL)\), maximised
+at \(L=1\). For the converse use the two pure orientations, with the
+same extra errors as before. Condition on a preselected list. If the
+unit-rate band receives \(n\) visits and \(x=n/m\), the independent
+probability of at most one hit is
+\[
+ e^{-x}\{1+n(e^{1/m}-1)\}\ge F(x).
+\]
+The two possible efforts average to \(s\). The tangent to \(F\) at
+\(s\) lies below \(F\) on \([0,\infty)\). Indeed \(F''(x)=(x-1)e^{-x}\)
+gives convexity for \(x\ge1\). On \([0,1]\) the difference from the
+tangent is concave, and the check at zero reduces to
+\(e^{-s}(1+s+s^2)\le1\), true at \(7/2\) and decreasing thereafter.
+Averaging the two tangent bounds, then the list randomisation, and
+applying Lemma~\ref{lem:coupling} completes Theorem~\ref{th:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:cap}]
+The representation \(V_\rho(s)=\max_K R_s(K,d_K)\) is continuous
+in \((\rho,s)\) by compactness, since \(\min(z,d_K)\) has continuous
+endpoint extensions. At fixed contrast the derivative in \(s\) is
+\[
+ e^{-sL}\bigl[g(\min(s,d_K))-LJ(K,d_K)\bigr].
+\]
+It is at most \(-e^{-11}/2\). In fact \(g(\min(s,d_K))\le L\),
+\(1\le L\le2\), and the first unit of the integral contributes at
+least \(e^{-1}/2\) since \(u\ge1/2\). The maximum inherits this
+uniform rate of decrease. The derivative of \(F\) is bounded away
+from zero in magnitude on the same interval. At \(7/2\) even the
+pure-pair lower bound exceeds \(1/20\), and at 5 the balanced upper
+bound is smaller. The crossings therefore exist and are unique with
+uniform margins at the endpoints.
+
+Taking efforts on either side of a crossing at distance a sufficiently
+large constant times \(1/m+1/t\) overcomes the uniform error in
+\eqref{eq:rate}. Round the budgets outwards by at most one unit and
+use monotonicity under padding. This gives the two cap estimates.
+The numerical brackets are checked by the rational enclosures in
+Section~\ref{sec:replay}.
+\end{proof}
+
+\section{Exact budgets for 20,000 documents}\label{sec:finite}
+
+We return to the opening lot. Write \(A=16{,}000,\ H=4{,}000\)
+for the band sizes. The residual test is
+\[
+ D(k,h)=\one\{k+h\ge200\ \text{or}\ k+16h\ge800\}.
+\]
+All calculations in this section use finite sampling without replacement.
+
+\begin{theorem}[Three inspection budgets]\label{th:finite}
+Under sure service and a risk limit of \(1/20\), the minimum caps on
+this lot are 730 for a list, 628 for two blocks and 617 for an adaptive
+policy.
+\end{theorem}
+
+Table~\ref{tab:caps} gives both sides of each decision. The upper
+entry is the maximum risk of a particular policy. The lower entry is
+the minimum average risk for a specified adverse distribution at one
+fewer inspection. Only the integer caps are asserted to be optimal.
+
+\begin{table}[htbp]
+\centering
+\caption{Certificates for Theorem~\ref{th:finite}. Entries are
+probabilities rounded to ten decimal places. All decisions use integers.
+The maximiser is an initial error count pair \((k,h)\).}
+\label{tab:caps}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy class & \(B\) & Upper at \(B\) & Maximiser & Lower at \(B-1\)\\
+\midrule
+List &730&0.0499655571&\((0,51)\)&0.0500613990\\
+Two blocks &628&0.0499966822&\((197,4)\)&0.0502934696\\
+Adaptive &617&0.0499637940&\((16,50)\)&0.0502452068\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three feasible policies}
+
+Take fresh independent uniform permutations of the low and high
+bands. All targets below count \emph{total} visits at completion.
+The second finding ends the release path.
+
+\paragraph{List.}
+Take 373 low and 357 high records.
+
+\paragraph{Two blocks.}
+With probabilities \(6/14,1/14,7/14\), the first block is respectively
+262 low, 261 low or 247 high records. After a clean block take all
+remaining checks in the other band. After one low finding finish at
+429 low and 199 high. After one high finding finish at 210 low and
+418 high.
+
+\paragraph{Adaptive.}
+In the absence of a finding, inspect 216 low and then 197 high
+records. In position \(i=1,\ldots,204\) of the rest, choose low if
+\(\lfloor95i/204\rfloor>\lfloor95(i-1)/204\rfloor\) and high otherwise.
+This gives 311 low checks on a clean path. At the first finding
+replace the remainder with a plan targeting 420 low checks for a low
+hit or 216 low checks for a high hit. With \(i,j\) visits already made,
+including that hit, clip the target to \([i,617-j]\).
+Both targets remain feasible throughout the first 413 inspections,
+so those inspections could be done together. Later responses can still
+depend on the first hit's position.
+
+\subsection{Counting release paths}\label{sec:paths}
+
+With the seed fixed and placements uniform as in
+Section~\ref{sec:pair}, the probability of one specified ordered
+history with \(a\) low visits and hits \(x,y\) in the two bands is
+\begin{equation}\label{eq:path}
+ W_{kh}(a,x,y)=
+ \frac{\binom{A-a}{k-x}\binom{H-B+a}{h-y}}
+      {\binom Ak\binom Hh}.
+\end{equation}
+This counts completions, with no factor for hit positions in a
+\emph{specified} history. Impossible histories have zero probability.
+For a related reduction to counts with Bernoulli arms and regret see
+Liu et al.\ \cite[Appendix~A.5]{liu}. Here uniform permutations give
+\eqref{eq:path} for a band rule on any fixed placement, even when
+errors concentrate on one supplier or template.
+
+Let \(z(a),x(a),y(a)\) abbreviate
+\(W_{kh}(a,i,j)D(k-i,h-j)\) for hit patterns
+\((0,0),(1,0),(0,1)\), respectively, with \(k,h,B\) understood.
+For a list the risk on this placement is
+\begin{equation}\label{eq:list}
+ z(a)+a x(a)+(B-a)y(a).
+\end{equation}
+For an adaptive rule, record the no-hit split and for each position
+on the no-hit path the terminal split if the only finding occurs there.
+The no-hit split contributes one \(z\). Each position contributes
+one \(x\) or \(y\) evaluated at its own terminal split. Later visits
+on this branch must all be clean. Their order does not affect
+\eqref{eq:path}. Another finding precludes loss. Average across
+lotteries when necessary.
+
+It suffices for all our upper witnesses to check
+\(0\le k\le201,\ 0\le h\le51\). Beyond either cutoff, a single repair
+always leaves danger, including at the cutoff. For a band of size \(n\)
+with \(j\) visits, the all-zero factor in \eqref{eq:path} decreases
+with the number \(r\) of errors. For one specified hit the ratio on
+increasing \(r\) by one is
+\[
+ \frac{(r+1)(n-r-j+1)}{r(n-r)}\le1
+ \quad\text{if}\quad (r+1)j\ge n+1
+\]
+on the positive support with \(r<n\). The factor stays zero once
+that support ends. Every contributing split satisfies
+\(202a\ge A+1\) and \(52(B-a)\ge H+1\). Reducing a coordinate above
+its cutoff to that cutoff cannot decrease the sum of path costs.
+The rectangle has 2,404 initially dangerous cells. Summing the paths
+with the common denominator in \eqref{eq:path}, multiplied by the
+lottery mass if needed, gives the upper column of Table~\ref{tab:caps}.
+
+\subsection{Why one fewer check cannot work}
+
+For each class in Table~\ref{tab:priors} first choose the counts, then
+place these errors uniformly in the two bands. Denote the averages of
+\(z,x,y\) under this distribution by \(Z,X,Y\). For any policy the
+worst risk is at least the average. Minimise the latter with the seed
+fixed. Averaging over seeds cannot improve the deterministic minimum.
+Explicit policy probabilities therefore need never be optimised in
+the converse.
+
+\begin{table}[htbp]
+\centering
+\caption{Adverse distributions at the smaller caps.
+Each triple gives (low errors, high errors, mass in thousandths).
+The masses certify an obstruction and need not be fitted frequencies.}
+\label{tab:priors}
+\small
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Class & Cap & First triple & Second triple & Third triple\\
+\midrule
+List &729&\((0,51,479)\)&\((201,0,521)\)&\\
+Two blocks &627&\((16,50,483)\)&\((197,4,68)\)&\((198,3,449)\)\\
+Adaptive &616&\((16,50,476)\)&\((196,5,524)\)&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a list at cap \(B=729\), minimise \eqref{eq:list} with averaged
+costs over the \(B+1\) splits.
+
+For the adaptive case take \(B=616\). At a no-hit prefix of \(i\) low
+and \(j\) high visits, let \(U(i,j)\) be the least sum of full path
+costs for its continuations, without conditioning on reaching the
+prefix. Set \(U(i,B-i)=Z(i)\). Backwards induction gives
+\begin{equation}\label{eq:dp}
+ U(i,j)=\min\left\{
+ \begin{aligned}
+ &U(i+1,j)+\min_{i+1\le a\le B-j} X(a),\\
+ &U(i,j+1)+\min_{i\le a\le B-j-1} Y(a)
+ \end{aligned}\right\}.
+\end{equation}
+For a low visit the miss branch gives the first continuation and the
+hit branch chooses any reachable final split, with no more findings.
+Its probability includes the prefix through \eqref{eq:path}.
+The high choice is symmetric. Each pair of continuation choices can
+be implemented on the two disjoint branches. Thus \(U(0,0)\) is
+exactly the minimum prior risk. Adjacent range minima can be combined
+one level at a time in \(O(B^2)\) arithmetic operations.
+
+For two blocks at \(B=627\), write \(i,B-b'\) for the initial low
+and high counts. The reachable terminal low counts form \([i,b']\).
+If the first block is clean, write \(a\) for the intended low total.
+The prior minimum is the minimum over \(0\le i\le a\le b'\le B\) of
+\begin{align}
+ &i\min_{i\le j\le b'}X(j)+(B-b')\min_{i\le j\le b'}Y(j)
+ \nonumber\\
+ &\qquad {}+ Z(a)+(a-i)X(a)+(b'-a)Y(a).
+ \label{eq:block}
+\end{align}
+The first two terms handle each possible first-block singleton, since
+its position within a band gives the same cost for a given terminal
+split. The remaining terms account for a clean first block and at
+most one second-block hit. The three choices can be made separately.
+Allowing different initial sizes or named positions does not lower
+this minimum.
+
+For clarity, the complete computation for \eqref{eq:block} covers
+\(\binom{630}{3}=41{,}476{,}260\) triples. For fixed \(i,b'\), let
+\(Z_0,X_0,Y_0\) be the separate minima on an integer interval
+\([\ell,r]\subseteq[i,b']\). The second line of \eqref{eq:block} is
+at least
+\[
+ Z_0+(\ell-i)X_0+(b'-r)Y_0+(r-\ell)\min(X_0,Y_0).
+\]
+Indeed replacing each cost by its minimum gives an affine lower
+bound in \(a\) whose minimum is at an endpoint. Start with a feasible
+all-high list as incumbent. Discard an interval if this lower bound
+plus the first line cannot improve the incumbent. Otherwise halve the
+interval recursively, evaluating singletons exactly. The intervals
+partition all possible \(a\)'s for every \(i,b'\).
+
+Multiplying by 1,000 times the product of the denominators in
+\eqref{eq:path} for the prior's support permits integer comparisons in
+all three calculations. The resulting lower column of
+Table~\ref{tab:caps} exceeds \(1/20\) in each case.
+Padding excludes all smaller budgets, proving Theorem~\ref{th:finite}.
+
+\section{Service, residual risk and work}\label{sec:service}
+
+\subsection{Allowing occasional holds on good lots}
+
+Keep the safety requirement \eqref{eq:risk} at \(1/20\).
+Allow arbitrary release decisions on a preselected list, subject to
+\(\Pr(G\mid E)\ge1-\delta\) for \emph{each} fixed \(E\) with
+\(|E|\le1\). This changes the operational promise even if the chance
+of an unnecessary hold looks small.
+
+\begin{proposition}\label{prop:relaxed}
+At \(\delta=1/100\) the minimum preselected cap is 622.
+\end{proposition}
+
+\begin{proof}
+For sufficiency choose a row of Table~\ref{tab:service} in proportion
+to its integer mass, and use uniform permutations within bands.
+Release on no findings and hold on two or more. The singleton
+decisions are specified by the row. The largest hold probability on
+a good lot is below \(0.009969\). The calculation of
+Section~\ref{sec:paths}, omitting singleton paths marked for holding,
+gives worst joint risk below \(0.04999936\) at \((201,0)\).
+The same tail inequalities hold for every row.
+
+\begin{table}[htbp]
+\centering
+\caption{A 622-inspection lottery. The actions apply when the only
+finding is in the indicated band. Divide masses by \(10{,}000{,}001\).}
+\label{tab:service}
+\small
+\begin{tabular}{@{}rrllr@{}}
+\toprule
+Low visits & High visits & Low hit & High hit & Mass\\
+\midrule
+235 & 387 & Hold & Release & 6,786,832\\
+328 & 294 & Release & Release & 1,256,220\\
+328 & 294 & Hold & Hold & 100\\
+419 & 203 & Release & Hold & 470,793\\
+418 & 204 & Release & Hold & 1,486,056\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For necessity pad any shorter list to \(B=621\), retaining its original
+decision if desired. Fix a seed and write \(i,j=B-i\) for its split.
+Let \(c\) be the hold indicator on a clean history. Write \(f,g\) for
+the fractions of singleton positions in the respective bands that
+would trigger holding, arbitrary for an empty band. Against a single
+error placed uniformly in one band the two hold probabilities are
+\[
+ P_A=(1-i/A)c+(i/A)f,\qquad P_H=(1-j/H)c+(j/H)g .
+\]
+Next consider 201 low errors or 51 high errors, uniform in their band.
+Each placement remains dangerous after at most one correction.
+For \(n\) records, \(k\) errors and \(\ell\) draws write
+\[
+ Z_n(k,\ell)=\binom{n-\ell}k\bigg/\binom nk,\qquad
+ X_n(k,\ell)=\ell\binom{n-\ell}{k-1}\bigg/\binom nk .
+\]
+The following are lower bounds on the two risks, counting only clean
+and singleton release paths.
+\begin{align*}
+ R_A&=(1-c)Z_A(201,i)+(1-f)X_A(201,i),\\
+ R_H&=(1-c)Z_H(51,j)+(1-g)X_H(51,j).
+\end{align*}
+Each singleton position in the affected band has equal probability
+under the corresponding prior. This is why the fractions suffice
+even when decisions depend on named identities.
+
+For nonnegative \(\lambda,\nu\) and \(0\le w\le1\), every feasible
+list distribution must satisfy
+\begin{equation}\label{eq:dual}
+ \delta\ \ge\
+ \min_{i,c,f,g}\left\{wP_A+(1-w)P_H+
+ \lambda(R_A-1/20)+\nu(R_H-1/20)\right\}.
+\end{equation}
+The expectation of the bracket over the seed is at most \(\delta\).
+For its minimum it suffices to check \(0\le i\le621\) and
+\(c,f,g\in\{0,1\}\) by affinity. Taking
+\[
+ (\lambda,\nu,w)=10^{-9}
+ (145941536,\ 108498938,\ 787165465)
+\]
+gives a minimum above \(0.01002334\) over these \(622\cdot8\)
+choices. This contradicts the required hold bound.
+\end{proof}
+
+The strict 617 policy remains feasible under relaxed service, so even
+here it saves at least five slots compared with the best list.
+The strict 628 policy uses six more than that list. These comparisons
+do not determine either relaxed adaptive optimum. The small mass in
+Table~\ref{tab:service} matters. Moving its 100 units to the other
+328-low row makes the risk on 51 high errors exceed \(1/20\).
+
+\subsection{What a release means}
+
+For a fixed \(E\) with positive release probability \(p\), conditional
+risk equals its joint loss probability divided by \(p\). If 201 low
+records are wrong, the 730 policy releases with probability about
+\(0.0496175\). Every such release remains unacceptable. With exactly
+200 low errors, release has probability \(0.0506048\)
+and joint loss probability \(0.0086721\), since a single repair takes
+the count below 200. Neither the worst-case guarantee nor the finite
+examples estimate the frequency of bad lots among future releases.
+
+Counting before correction would even invalidate the comparison with
+\(5\%\). At \((16,49)\) the 617 policy releases with probability
+\(0.0536979\), but the joint loss probability is \(0.0144305\).
+Using the first finding incorrectly also matters. Exchanging the
+targets 420 and 216, leaving the rest of the policy unchanged,
+raises the risk at \((0,51)\) from \(0.04345\) to \(0.27520\).
+
+\clearpage
+\subsection{Escalation can reverse the comparison}
+
+Charge a hold at a full census of the lot. Let \(p_B\) denote
+the hold probability. When each release uses all \(B\) checks, the
+expected total number of records inspected is
+\begin{equation}\label{eq:work}
+ B+(20{,}000-B)p_B .
+\end{equation}
+This accounting includes the records already checked and ignores
+differences in time per record. It makes no claim about the safety
+of a subsequent release following escalation.
+
+\begin{table}[htbp]
+\centering
+\caption{Expected total inspections for fixed error counts, including
+the census on hold. Values from \eqref{eq:path} and \eqref{eq:work},
+rounded to whole records. These are designed scenarios.}
+\label{tab:work}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Low errors & High errors & List & Two blocks & Adaptive\\
+\midrule
+0 &0 &730&628&617\\
+10&0 &1,145&1,077&1,076\\
+0 &10&5,018&5,219&5,269\\
+16&4 &3,874&3,027&2,936\\
+16&50&19,241&19,031&19,032\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Table~\ref{tab:work}, sum the same release paths without the
+danger multiplier to obtain \(1-p_B\). With ten high errors,
+\(p_{730}\simeq0.22250\) and \(p_{617}\simeq0.24002\).
+In general the 617 policy reduces expected work exactly when
+\[
+ p_{617}-p_{730}<\frac{113(1-p_{730})}{20{,}000-617}.
+\]
+Thus a smaller initial cap can increase the total workload.
+
+\paragraph{Inspection quality.}
+A fixed cluster of errors poses no problem for the placement model.
+A shared blind spot among inspectors does. If with probability
+\(\epsilon\) every error is reported clean and left unfixed, the
+joint risk on an initially dangerous lot is at least \(\epsilon\)
+under the strict rule. Repeated readings need not remove this event.
+
+Even a positive reliability assumption needs care. Suppose each
+erroneous encounter is reported and repaired correctly with conditional
+probability at least \(\eta\) given the lot, the complete policy seed
+and the past, with clean answers correct and no collateral changes.
+Fix a seed whose ideal path either holds or releases safely.
+For the strict rule it suffices to agree on every erroneous encounter
+up to the ideal stop, at most two. The chain rule gives probability
+at least \(\eta^2\) of doing so. If \(r\) is the perfect-inspection risk,
+the faulty risk is at most \(1-\eta^2(1-r)\). An average detection
+rate does not imply this conditional floor. Even \(\eta=0.95\) and
+\(r=0.05\) give only \(0.142625\) from this bound.
+
+A missing document, a misvalued nominal weight or a change to other
+records during repair can defeat the intended interpretation.
+For example, a record entered as 1 in place of 800 may pass the
+frozen-weight test as a lone missed error. The results require a
+reconciled frame. They supply no measured performance of a particular
+extractor, financial savings, or validation of a production workflow.
+
+\clearpage
+\section{Reproducing the certificates}\label{sec:replay}
+
+The source archive contains all inputs. After unpacking, inspect the
+scripts and run the following command at the level of \texttt{main.tex}
+with Python 3.11 or later and assertions enabled.
+\begin{center}
+\texttt{python3 -E -B anc/verify.py}
+\end{center}
+The scripts run serially using the standard library, with no
+external data, solver or network. A successful run ends with
+\texttt{PASS all checks}. The file \texttt{anc/index.json} gives
+the inventory, digests and reader instructions. Compile
+\texttt{main.tex} with pdfLaTeX, with shell escape disabled, repeating
+until references stabilise. The checks run locally and separately from
+typesetting.
+
+\paragraph{Finite evidence.}
+The integer calculations in \texttt{finite.py} are part of the proof
+of Theorem~\ref{th:finite} and Proposition~\ref{prop:relaxed}.
+They check each inequality before formatting the tables.
+The scripts \texttt{independent.py} and \texttt{check\_blocks.py}
+use conditional sampling products and different recursions as
+floating-point cross-checks. The former also enumerates the \(2^7\)
+binary action trees of depth three, \(2^6\) labellings and
+\((3!)^2\) band orders in a separate six-record test. The posterior
+recursion agrees exactly with its exhaustive prior optimum \(5/27\).
+The script \texttt{challenges.py} checks the relaxed dual by minimising
+over each type of history separately, tests small interval searches
+and detects the deliberately altered decisions in
+Section~\ref{sec:service}.
+
+\paragraph{Analytic evidence.}
+The proof of the common saddle and the approximation is mathematical.
+The numerical inequalities in its application are certified by
+\texttt{limits.py}. For \(0\le x\le12\), the exponential series through
+degree 64 is a lower bound. Adding
+\[
+ \frac{x^{65}}{65!}\frac{1}{1-x/66}
+\]
+gives an upper bound by the ratios of the remaining terms. To enclose
+\(d_K\) at rational endpoints use
+\(e^{2Kd_K}=(L+K)/(L-K)\). Enclose \(Q_K\) by integer square roots.
+Opposite certified signs in \eqref{eq:root} enclose the unique root,
+and monotonicity of \(L,Q_K,d_K\) bounds the value there. At each
+proposed effort bracket we check opposite strict inequalities against
+\(1/20\). Figure~\ref{fig:bands} is regenerated by
+\texttt{figure.py} from \eqref{eq:R}. Its plotted points do not
+establish an extremum. No part is formalised in a proof assistant.
+
+\section*{Contributions and use of AI}
+
+The author posed the question and authorised the study. OpenAI Codex
+developed the model, service condition, proofs, example and tests,
+searched the literature, wrote and ran the code and drafted the text
+and figure. In one conversation ChatGPT Pro reviewed the initial PDF,
+then its supporting files, then the corrected PDF and a response to
+the objections. Codex completed the literature comparison, revised
+the exposition and reran the checks. The present preprint has had
+no further AI review, independent human verification or peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{anthony}
+M.~Anthony and K.~Salehzadeh Nobari.
+Finite-sample coverage audits for high-recall candidate generation:
+Certification and learning-theoretic design.
+\href{https://arxiv.org/abs/2607.21480v1}{arXiv:2607.21480v1} (2026).
+
+\bibitem{chen}
+Z.~Chen, Y.~Lin and J.~Zhang.
+A confirmation of a conjecture on Feldman's two-armed bandit problem.
+\emph{Journal of Applied Probability} \textbf{61} (2024), 121--136.
+\href{https://doi.org/10.1017/jpr.2023.24}{doi:10.1017/jpr.2023.24}.
+\href{https://arxiv.org/abs/2206.00821v1}{arXiv:2206.00821v1} (2022).
+
+\bibitem{dsw}
+L.~D\"umbgen, R.~J.~Samworth and J.~A.~Wellner.
+Bounding distributional errors via density ratios.
+\emph{Bernoulli} \textbf{27} (2021), 818--852.
+\href{https://doi.org/10.3150/20-BEJ1256}{doi:10.3150/20-BEJ1256}.
+
+\bibitem{hu}
+Y.~Hu, Z.~Zhou, Y.~Zhu and K.~Liang.
+Exact finite-population sequential auditing for selective release from
+model-proposed candidate sets.
+\emph{Mathematics} \textbf{14} (2026), 3427.
+\href{https://doi.org/10.3390/math14183427}{doi:10.3390/math14183427}.
+
+\bibitem{huang}
+W.~Huang. Auditing rejection risk in surrogate-assisted allocation
+search. \href{https://huang-wanhong.com/pdfs/huang2026_xmgz5_bea92.pdf}{Technical report},
+24 November 2026.
+\href{https://doi.org/10.17613/xmgz5-bea92}{doi:10.17613/xmgz5-bea92}.
+
+\bibitem{kato}
+M.~Kato and K.~Nakagawa.
+Sequential audit sampling for finite populations with exact and
+simulation-based guarantee.
+\href{https://arxiv.org/abs/2604.06116v2}{arXiv:2604.06116v2} (2026).
+
+\bibitem{liu}
+H.~Liu, Z.~Wang, D.~Kuhn and W.~Wiesemann.
+Multi-armed Bernoulli bandits via minimax single-arm stopping.
+\href{https://arxiv.org/abs/2609.22690v1}{arXiv:2609.22690v1} (2026).
+
+\bibitem{shekhar}
+S.~Shekhar, Z.~Xu, Z.~C.~Lipton, P.~J.~Liang and A.~Ramdas.
+Risk-limiting financial audits via weighted sampling without replacement.
+\emph{Proceedings of the 39th Conference on Uncertainty in Artificial
+Intelligence}, \href{https://proceedings.mlr.press/v216/shekhar23a.html}{PMLR
+\textbf{216}} (2023), 1932--1941.
+
+\bibitem{sion}
+M.~Sion. On general minimax theorems.
+\emph{Pacific Journal of Mathematics} \textbf{8} (1958), 171--176.
+\href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+
+\bibitem{spertus}
+J.~V.~Spertus, M.~Sridhar and P.~B.~Stark.
+Sequential stratified inference for the mean.
+\href{https://arxiv.org/abs/2409.06680v5}{arXiv:2409.06680v5} (2026).
+
+\bibitem{tao}
+S.~Tao. The minimax value of outcome feedback in budget-constrained
+adaptive sampling.
+\href{https://arxiv.org/abs/2611.28252v1}{arXiv:2611.28252v1} (2026).
+
+\bibitem{truong}
+H.~Truong, V.~Miranda and R.~Kissling.
+AccSamplingDesign: An R package for optimizing acceptance sampling plans.
+\emph{The R Journal} \textbf{18}(1) (2026).
+\href{https://doi.org/10.32614/RJ-2026-007}{doi:10.32614/RJ-2026-007}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "meaning": "Aggregate numbers in the paper. These are outputs and mathematical examples, not the physical network or operational locations.",
+  "total": 442,
+  "largest_branches": [64,58,17,11,10,9,6,6,6,6,5],
+  "largest_children": [63,54],
+  "efficient": {
+    "3": [[303,367]],
+    "5": [[282,346],[303,320]],
+    "9": [[255,319],[267,284]],
+    "10": [[249,313],[261,278]]
+  },
+  "examples": [
+    {"supply":190, "contacts":[[42,88],[42,190],[58,190],[64,190],[88,190],[88,190]], "scores":[190,278], "largest_outside":130, "at_004":[190,320]},
+    {"supply":190, "contacts":[[17,71],[42,71],[42,190],[58,190],[64,190],[71,190],[71,190]], "scores":[190,261], "largest_outside":113, "at_004":[190,261]}
+  ]
+}
