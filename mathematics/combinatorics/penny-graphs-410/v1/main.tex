@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{A 410-site packing for independent sets in penny graphs}{\ResearchAdrian}{Independent sets in penny graphs}{Combinatorics}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\al}{\alpha}
+\newcommand{\ports}[3]{[#1]\,[#2]^{#3}}
+\renewcommand{\ResearchTitle}{A 410-site packing for \mbox{independent sets in penny graphs}}
+\begin{document}
+\ResearchOpening
+\begin{center}\vspace{-9pt}\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}\end{center}
+\begin{abstract}
+Let $g(n)$ be the minimum independence number of a penny graph on $n$
+vertices. We construct a periodic packing with 410 sites per cell.
+A square of $M^2$ cells, trimmed at the boundary, has $410M^2-4M$ sites
+and independence number exactly $128M^2$. Consequently
+$\lim_{n\to\infty}g(n)/n\le 64/205$, improving Tom de Groot's upper
+bound $69/221$ by $1/45305$. We use his rule for assigning shared sites
+to blocks. A different arrangement of twelve blocks gives the gain.
+We give the coordinates, finite checks and a matching selection for
+these arrays. The value of the limit remains open.
+\end{abstract}
+
+\section{How many coins can we keep?}
+
+Three equal coins touching in pairs allow us to keep just one if no two
+kept coins may touch. Repeating this triangle far apart gives a fraction
+of $1/3$. Can joining small groups of coins force a smaller fraction?
+
+Take coins of diameter one with disjoint interiors. Their centres form
+a finite set $P$ in the Euclidean plane with all distinct pairs at distance
+at least one. Its \emph{penny graph} joins centres at distance one. Write
+$\al(P)$ for the largest size of a subset with all distances strictly greater
+than one, and $g(n)=\min_{|P|=n}\al(P)$ over these packings. Erd\H{o}s
+asked for $g(n)$ or even its limiting ratio~\cite{erdos,problem}.
+
+Pach and T\'oth~\cite{pt} gave the asymptotic upper bound $5/16$.
+Tom de Groot~\cite[Theorem~1 and Proposition~10]{dg} proved
+\[
+  \frac{5-\sqrt5}{10}\ \le\ \lim_{n\to\infty}\frac{g(n)}{n}\
+  \le\ \frac{69}{221}
+\]
+and attained $138M^2$ as the exact maximum on $442M^2-3M$ sites.
+We keep the shared-site argument and change the packing.
+
+\begin{theorem}\label{main}
+For every integer $M\ge1$ there is a packing $P_M$ with
+\[
+ |P_M|=410M^2-4M,\qquad \al(P_M)=128M^2.
+\]
+In particular $\displaystyle\lim_{n\to\infty}g(n)/n\le
+\frac{64}{205}=\frac{69}{221}-\frac{1}{45305}$.
+\end{theorem}
+
+The gain comes from using twelve blocks in place of thirteen.
+The new cell has 32 fewer sites and the sum of its local bounds drops
+by ten. This leaves just $221\cdot10-69\cdot32=2$ in the cross product.
+The challenge is to realise all joins at once without overlaps while
+keeping that two-unit margin.
+\newpage
+\section{Counting a shared site once}
+
+We use the assignment argument of de Groot~\cite[Lemmas 7--9]{dg}.
+A block has \emph{interior} sites belonging to it alone and \emph{ports}.
+Each port specifies a shared site $h$ and one interior site $\ell$ of
+the block. Two ports are joined by identifying their $h$'s. Their two
+interior sites $\ell,\ell'$ must be at distance one. In either block
+$|h-\ell|^2=3$. The \emph{augmented graph} of a block consists of its
+unit contacts together with one artificial edge $h\ell$ per port.
+
+\begin{lemma}\label{assign}
+Take finitely many blocks of such a packing. Keep their interiors
+and exactly those shared sites with both blocks present. The independence
+number is at most the sum of the augmented independence numbers.
+\end{lemma}
+\begin{proof}
+Given any independent set, assign each selected interior to its block.
+At a selected $h$, at least one of $\ell,\ell'$ is absent since they touch.
+Assign $h$ to a block whose corresponding interior is absent, choosing
+either in a tie. Every selected site is counted once. Within any block
+the assigned sites avoid all actual contacts by independence and all
+artificial edges by construction. A missing boundary site only reduces
+the available vertices. Summing proves the claim.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\input{cell.tex}
+\caption{One set of 410 representatives drawn from the coordinates below.
+The main drawing shows the 952 unit segments within the set. Large solid
+dots give the selection and rings denote shared sites. The enlarged join
+at lower left shows the real unit contact and the two artificial edges
+(dashed), with other sites omitted.}\label{cell}
+\end{figure}
+\newpage
+\section{Six blocks}
+
+Identify the plane with $\mathbb C$. Put $I=i\sqrt3$, $W=(1+I)/2$,
+$R=\sqrt{33}$ and $S=\sqrt{321}$. Write $[p,q]=p+qW$. In each row
+of Table~\ref{rows} start at height $q_0$ and increase $q$ by one
+per interval. An interval $(a,b)$ lists $[a,q],\ldots,[b,q]$, inclusively.
+Number the interiors from zero within each block, in that order,
+followed by any extra sites described below.
+
+\begin{table}[h]
+\centering
+\caption{Triangular lattice rows of the interiors.}\label{rows}
+\smallskip
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Block & $q_0$ & Intervals in increasing height\\
+\midrule
+$X$ & $-7$ & $(3,5),(2,5),(1,5),(0,5),(0,4),(0,3),(0,2)$\\
+$Y$ & $-6$ & $(3,6),(0,5),(-1,4),(-1,4),(-1,3),(0,2)$\\
+$G$ & $-2$ & $(-1,2),(-2,2),(-3,2),(-2,2),(-2,1),(-2,0)$\\
+$C$ & $-2$ & $(-1,1),(-2,3),(-3,2),(-2,2),(-2,1),(-2,0)$\\
+$B$ & $-4$ & $(0,2),(-1,2),(-1,2),(-1,2),(-1,1),(-2,-1),(-2,-2)$\\
+$L$ & $-6$ & $(2,4),(1,4),(1,4),(1,4),(1,3),(0,2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $|b-a|^2=13$ use de Groot's diamond chain~\cite{dg}. Write
+$z=(b-a)(57-IS)/78$. The ordered list $D(a,b)$ starts with
+\[
+  (t_0,t_1,t_2,t_3)=\bigl(a,\ a+(3-I)z/6,\ a+z,\ b\bigr).
+\]
+For $j=0,1,2$ append, plus sign first, the two points
+\[
+ (t_j+t_{j+1})/2\ \pm\ I(t_{j+1}-t_j)/6.
+\]
+Append $D([-3,3],[-4,0])$ to each of $G,C$ and $D([-3,2],[-2,-2])$
+to $B$. For $L$ append $[0,-4]+\overline{W}\,\overline{w}$ for each
+$w$ of $D(0,[-1,-3])$ in order. Conjugate both $W$ and $w$. The first
+and fourth tips then lie at $[0,-4]$ and $[-1,0]$, respectively.
+Append nothing to $X,Y$.
+
+\begin{table}[h]
+\centering
+\caption{Ports in local coordinates. Each entry gives $h$ then $\ell$.
+The superscript on the pair gives the sign $s\in\{1,-1\}$.}\label{ports}
+\smallskip
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& 0 & 1 & 2 & 3\\
+\midrule
+$X$ & $\ports{0,0}{2,-1}{-}$ & $\ports{-1,-3}{0,-2}{-}$ & $\ports{5,-8}{3,-7}{-}$ & $\ports{6,-6}{5,-4}{+}$\\
+$Y$ & $\ports{0,0}{2,-1}{-}$ & $\ports{-2,-3}{-1,-2}{-}$ & $\ports{2,-6}{0,-5}{-}$ & $\ports{5,-4}{6,-6}{-}$\\
+$G$ & $\ports{-3,-1}{-1,-2}{+}$ & $\ports{3,-2}{2,0}{+}$ & $\ports{2,2}{0,3}{+}$ & \\
+$C$ & $\ports{-3,-1}{-1,-2}{+}$ & $\ports{2,-2}{3,-1}{+}$ & $\ports{2,2}{0,3}{+}$ & \\
+$B$ & $\ports{0,1}{-2,2}{+}$ & $\ports{1,-5}{2,-4}{+}$ & &\\
+$L$ & $\ports{0,0}{2,-1}{-}$ & $\ports{3,-7}{4,-6}{+}$ & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use de Groot's $G,C,B$~\cite[Tables 1--2]{dg}, reversing port
+order for $G,C$. The interior contact counts of $X,Y,A$ are $71,69,70$,
+where $A$ is his four-port block. The two shared sites have squared distance
+$37$ in $L$, $31$ in his $B$ and $28$ in his $D$. Our contribution
+is the assembly. Ignoring port roles, $Y$ and $A$ even have isomorphic
+augmented graphs. Map $[p,q]$ to $[-2-p-q,p-1]$, reducing the first
+output by one for inputs $[6,-6]$ and $[-2,-3]$. This bijection
+preserves all 83 edges and takes interior 3 to the shared site of $A_3$.
+\newpage
+\section{Joining the blocks}\label{placement}
+
+Write $J_1$ for the identity and $J_{-1}$ for complex conjugation.
+To fit a moving port $(H,K,r)$ to a fixed port $(h,\ell,s)$, use
+de Groot's isometry~\cite[Eq.~(2)]{dg} in the form
+\[
+ f(w)=h+aJ_e(w-H),\qquad e=-sr,\qquad
+ a=\frac{(\ell-h)(15-sIR)J_{-e}(K-H)}{54}.
+\]
+Multiply all moving signs by $e$. Both arms have squared length three.
+Thus $|a|=1$ and $f(K)-h=(\ell-h)(15-sIR)/18$. The last factor has
+modulus one and real part $5/6$, giving $|\ell-f(K)|^2=1$.
+
+Start with $X$ fixed. In order, fit $Y_3$ to $X_1$, $G_0$ to $Y_0$ and
+$C_1$ to $G_1$, using subscripts for ports. Now $C_0$ joins $X_2$.
+Translate all four blocks so the midpoint of the $h$'s at $Y_2$ and $X_0$
+is zero. Add their half-turns about zero, denoted by primes. Fit $B_1$ to
+$X_3$ and $L_1$ to $B_0$. Add their half-turns $B',L'$. Repeat the
+cell at integer combinations of
+\[
+ U=\frac{621+33R+I(-15+R)}{36},\qquad
+ V=\frac{-81+7R+I(-131-7R)}{12}.
+\]
+A cell is the list at one origin. It need not fit in a period parallelogram.
+
+\begin{table}[h]
+\centering
+\caption{All joins. The first port is in the origin cell. Add the indicated
+translation to the second port's entire block. The label is attached to
+the first port's $h$ and is independent of which block later counts it.}
+\label{joins}
+\smallskip
+\begin{tabular}{@{}rccc@{\qquad\qquad}rccc@{}}
+\toprule
+Label & First & Second & Shift & Label & First & Second & Shift\\
+\midrule
+392 & $X_0$ & $Y'_2$ & 0 & 401 & $C_2$ & $G'_2$ & $V$\\
+393 & $X_1$ & $Y_3$ & 0 & 402 & $X'_1$ & $Y'_3$ & 0\\
+394 & $X_2$ & $C_0$ & 0 & 403 & $X'_2$ & $C'_0$ & 0\\
+395 & $X_3$ & $B_1$ & 0 & 404 & $X'_3$ & $B'_1$ & 0\\
+396 & $Y_0$ & $G_0$ & 0 & 405 & $Y'_0$ & $G'_0$ & 0\\
+397 & $Y_1$ & $L_0$ & $-U$ & 406 & $Y'_1$ & $L'_0$ & $U$\\
+398 & $Y_2$ & $X'_0$ & 0 & 407 & $G'_1$ & $C'_1$ & 0\\
+399 & $G_1$ & $C_1$ & 0 & 408 & $B_0$ & $L_1$ & 0\\
+400 & $G_2$ & $C'_2$ & $V$ & 409 & $B'_0$ & $L'_1$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Number all interiors consecutively, starting at zero, in block order
+\[
+  X,Y,G,C,X',Y',G',C',B,L,B',L'.
+\]
+These 392 interiors and the 18 first-port sites of Table~\ref{joins}
+are the representatives $p_0,\ldots,p_{409}$ in Figure~\ref{cell}.
+For example, the shared site at $L_0$ in the origin cell is $p_{397}+U$.
+The offset for locating a site from the second block is the negative of
+the shift printed in that table.
+
+The two rings $X,Y,G,C$ and $X',Y',G',C'$ share sites 392 and 398.
+Along $U$ the paths use $B,L$ and their turns. Along $V$ the two joins
+400 and 401 need no extra connector.
+
+\paragraph{Why trim the boundary?}
+We follow de Groot's periodic checks and trimming
+rule~\cite[Lemma~9 and Proposition~10]{dg}. Figure~\ref{cell} alone
+allows \emph{at least 130} independent sites. Add 400 and 401 to the
+128 marks. Site 400 has only two neighbours there, 79 and 83,
+and 401 has only 116 and 120. All four are unmarked. Across $V$, sites
+400 and 401 touch marks 254 and 217, respectively. Deleting
+$397,400,401,406$ leaves the 406-site patch.
+\newpage
+\section{Finite verification}\label{checks}
+
+We give the finite calculations in detail so they can be repeated from
+the printed data. Use $x+Iy$ with $x,y$ in the rational span of
+$1,R,S,RS$. Multiply by expanding with $R^2=33$, $S^2=321$,
+$I^2=-3$. The four real basis elements are independent since $33,321$
+and $33\cdot321$ are nonsquares. Indeed, if $S=u+vR$ for rational
+$u,v$, squaring gives $uv=0$, contradicting the square classes. Compare
+coefficients for equality. For a nonzero real value, bound each radical
+$\sqrt d$ between $\lfloor\sqrt{d\,2^{2k}}\rfloor/2^k$ and this number
+plus $2^{-k}$, increasing $k$ until the interval excludes zero.
+All coordinates of the representatives and periods have denominators
+dividing 2808 in this basis.
+
+Here is an integer implementation of the comparison. With
+$D_0=2808$, store each point as two four-tuples for $D_0x,D_0y$.
+For $A=(a,b,c,d)$ the tuple for the square of its value is
+\[
+ Q(A)=\bigl(a^2+33b^2+321c^2+10593d^2,\ 2ab+642cd,\
+  2ac+66bd,\ 2ad+2bc\bigr).
+\]
+Thus for the two difference tuples $A,B$ the sign test against unit
+distance uses $Q(A)+3Q(B)-(D_0^2,0,0,0)$.
+
+\paragraph{Joins.}
+For each row of Table~\ref{joins} read $(h,\ell)$ and $(H,K)$ after
+placement and let $T$ be the listed shift. Substitution gives
+$h-H-T=0$ and $|\ell-K-T|^2=1$ in all 18 rows. Each port occurs
+once. For example, relative to $p_{392}$ the first arm is
+$(3-I)/2$ and the second is $(3-I)(15+IR)/36$.
+These tests include the closing edge of each ring and the joins between
+cells.
+
+\paragraph{All translates.}
+In coordinates $(x,y)$, where the actual height is $\sqrt3\,y$,
+the list gives $|x_i|\le17$, $|y_i|\le8$. Also
+$|U_x|\ge22$, $|U_y|\le1$, $|V_x|\le4$, $|V_y|\ge14$,
+so the periods are independent. Compare $p_i$ with $p_j+mU+nV$.
+If $|m|\ge|n|$ and $|m|\ge2$, the absolute horizontal gap is at least
+$2(22-4)-34=2$. If $|n|>|m|$ and $|n|\ge2$, the gap in $y$ is at
+least $2(14-1)-16=10$. Thus only $|m|,|n|\le1$ need checking.
+
+For each shift below use all $0\le i,j<410$, requiring $i<j$ only
+at zero shift. Negating the shift and exchanging indices covers the
+rest. Write $p_i-p_j-mU-nV=x+Iy$. Count by the sign of
+$x^2+3y^2-1$, testing the marks of Table~\ref{marks} at every equality.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(m,n)$ & $(0,0)$ & $(0,1)$ & $(1,-1)$ & $(1,0)$ & $(1,1)$\\
+\midrule
+Pairs tested & 83\,845 & 168\,100 & 168\,100 & 168\,100 & 168\,100\\
+Negative & 0 & 0 & 0 & 0 & 0\\
+Zero & 952 & 6 & 0 & 8 & 0\\
+Zero with both marked & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These tests compare $756\,245$ pairs in total. The only identifications
+are the prescribed joins, since distinct indexed sites never coincide.
+Thus the translates form a packing. Repeating the same 128 marks in
+every cell gives an independent set in the entire packing.
+\newpage
+\paragraph{Local independence numbers.}
+For each of the six local lists append its ports' $h$'s in index
+order, placing an edge for every pair at squared distance one and
+then for each pair $h,\ell$ of Table~\ref{ports}. In this augmented
+graph let $N[v]$ include $v$ and its neighbours. For a nonempty
+vertex subset $A$, choose $v\in A$ minimising $|A\cap N[v]|$, taking
+the first in list order in a tie. Use $f(\varnothing)=0$ and
+\[
+  f(A)=1+\max_{u\in A\cap N[v]} f(A\setminus N[u]).
+\]
+Indeed, every maximum independent set of $A$ meets $N[v]$, since
+otherwise we could add $v$. Each branch gives an independent set on
+including $u$. This proves the recurrence by induction. Starting with
+the whole list and storing each visited subset once gives the following
+counts, including the empty subset. A half-turn preserves the graph.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Block & $X$ & $Y$ & $G$ & $C$ & $B$ & $L$\\
+\midrule
+Interiors & 30 & 30 & 37 & 37 & 31 & 31\\
+Edges among interiors & 71 & 69 & 81 & 80 & 65 & 65\\
+Ports & 4 & 4 & 3 & 3 & 2 & 2\\
+Subsets visited & 733 & 508 & 653 & 928 & 230 & 223\\
+Augmented maximum & 10 & 10 & 12 & 12 & 10 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{table}[h]
+\centering
+\caption{Selected interiors in local order, starting at zero.
+The turns of $G$ and $C$ use their own lists.}\label{marks}
+\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Block & Indices\\
+\midrule
+$X,X'$ & $0,2,8,11,12,15,19,22,25,27$\\
+$Y,Y'$ & $0,3,5,8,10,18,21,22,25,27$\\
+$G$    & $1,4,8,12,15,18,21,26,27,28,29,30$\\
+$C$    & $2,4,7,9,12,15,18,21,26,27,28,29$\\
+$G'$   & $1,3,4,12,14,15,21,23,27,28,29,30$\\
+$C'$   & $1,3,6,11,14,17,23,25,27,28,29,30$\\
+$B,B'$ & $0,2,9,11,17,19,21,22,23,24$\\
+$L,L'$ & $0,2,9,11,14,16,18,21,22,23$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Finite patches and the limit}
+
+Take any finite set $F$ of cell origins. Keep all their interiors and
+just those shared sites incident to two retained blocks. By
+Lemma~\ref{assign} and the local calculations, every independent set
+has size at most
+\[
+   2(10+10+12+12+10+10)|F|=128|F|.
+\]
+The marks attain this number, since no marked site is shared.
+In particular, selections which vary from cell to cell satisfy the same
+bound. No extension of a selection past the boundary is required.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $F=\{mU+nV:0\le m,n<M,\ m,n\in\mathbb Z\}$. Fourteen joins
+have zero shift. Labels 397 and 406 cross one horizontal index step,
+400 and 401 one vertical index step. Each of these four contributes
+$M(M-1)$ sites, so
+\[
+ |P_M|=(392+14)M^2+4M(M-1)=410M^2-4M.
+\]
+\newpage
+\noindent Since $\al(P_M)=128M^2$, the finite gain is
+\[
+  69|P_M|-221\al(P_M)=2M(M-138).
+\]
+Thus $M=139$ gives $7\,921\,054$ sites, a maximum of $2\,473\,088$
+and a positive margin of 278. It is the first strict square in this family.
+
+Set $g(0)=0$. Minimising packings exist since only finitely many integer
+values of $\al$ are possible at each size. Placing two minimisers far
+apart gives $g(m+n)\le g(m)+g(n)$. For fixed $t\ge1$ write $n=qt+r$,
+$0\le r<t$. Then $g(n)\le qg(t)+r$, so the limit superior of $g(n)/n$
+is at most $g(t)/t$. Taking the infimum over $t$ gives the limit, since
+that infimum also bounds every ratio from below. Hence
+\[
+   \lim_{n\to\infty}\frac{g(n)}n
+   \le \lim_{M\to\infty}\frac{128M^2}{410M^2-4M}
+   =\frac{64}{205}.
+\]
+The stated difference follows from $69\cdot205-64\cdot221=1$.
+\end{proof}
+
+\section{Reproducing the checks}
+
+Run \texttt{python3 -I -B anc/verify.py} from the source directory with
+Python 3.9 or later and its standard library. The constructor rebuilds
+the integer table in \texttt{anc/cell.json}. The separate verifier reads
+that table directly, bounds shifts by inverting the period matrix with
+outward intervals and skips pairs certified too far apart. Expect
+966 contacts, 128 marks and \texttt{PASS 64/205 < 69/221}. The printed
+construction suffices without the original search. Sharpness on these
+patches gives no matching lower bound for $g(n)$.
+
+A separate Lean~4.8.0 proof with Mathlib checks the encoded integer
+instance. It proves separation over all translates, the exact square
+counts (\texttt{Coin.Data.exact\_square}) and the upper bound for
+the Euclidean guarantee (\texttt{Coin.public\_form}). The transcription
+from the printed recipe to those integers and the reported contact and
+recursion counts are checked separately, outside Lean.
+
+\section*{Contributions and use of AI}
+Adrián Castro Puertas chose the question and directed a geometry-first
+test against the 442-site construction. OpenAI Codex (GPT-6) developed
+the placement, proofs, programs, Lean formalisation, figure and text.
+The text is AI-generated. A ChatGPT Pro review of an earlier draft
+identified the isomorphism on page~3 and the 130-site selection on
+page~4. No independent human review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} P.~Erd\H{o}s. \href{https://users.renyi.hu/~p_erdos/1987-27.pdf\#page=5}{Some combinatorial and metric problems in geometry}.
+\emph{Intuitive Geometry}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{48} (1987), 167--177. Problem 5, pp.~171--172.
+\bibitem{problem} T.~F.~Bloom. \href{https://www.erdosproblems.com/1066}{Erd\H{o}s problem \#1066}. Erd\H{o}s Problems.
+\bibitem{pt} J.~Pach and G.~T\'oth. \href{https://users.renyi.hu/~pach/publications/coincikk.pdf}{On the independence number of coin graphs}.
+\emph{Geombinatorics} \textbf{6} (1996), no.~1, 30--33.
+\bibitem{dg} T.~de Groot. \href{https://hexagonmath.org/2612.02197v1}{Tighter upper and lower bounds on independent sets in penny graphs}.
+Hexagon 2612.02197v1, 15 December 2026.
+\end{thebibliography}
+\end{document}

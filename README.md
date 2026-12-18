@@ -38,6 +38,14 @@ Where should ten meters go if one reading might go missing? In a model of an irr
 
 *Hexagon v1 · 17 December 2026 · Preprint · Independent human review pending*
 
+**[A 410-site packing for independent sets in penny graphs](mathematics/combinatorics/penny-graphs-410/)**
+
+How many equal coins can you keep if no two kept coins may touch? In one packing of **7,921,054** coins, the most you can keep is **2,473,088**. Larger arrays give an asymptotic upper bound of **64/205** on the guaranteed fraction. The exact limit is unknown.
+
+[PDF](mathematics/combinatorics/penny-graphs-410/v1/penny-graphs-410-v1.pdf) · [Reproduce the results](mathematics/combinatorics/penny-graphs-410/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/penny-graphs-410/v1/)
+
+*Author preprint v1 · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**
