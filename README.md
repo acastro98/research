@@ -54,9 +54,9 @@ A digit is missing from a barcode number. In one example, **13 different origina
 
 Three consecutive integers can contain a multiple of every prime up to 15. How often do they also contain a multiple of every integer up to 15? Among **5,832** starting positions that cover the primes in one period, only **45** cover all the integers. The paper estimates how this fraction changes as the interval and the divisor range grow.
 
-[PDF](mathematics/number-theory/small-divisors/small-divisors-v1.pdf) · [Reproduce the results](mathematics/number-theory/small-divisors/#reproduce-the-results) · [Browse the source](mathematics/number-theory/small-divisors/v1/)
+[Read the preprint](https://hexagonmath.org/2612.03859v1) · [PDF](mathematics/number-theory/small-divisors/small-divisors-v1.pdf) · [Reproduce the results](mathematics/number-theory/small-divisors/#reproduce-the-results) · [Browse the source](mathematics/number-theory/small-divisors/v1/)
 
-*Author preprint v1 · 18 December 2026 · Awaiting Hexagon moderation · Independent human review pending*
+*Hexagon v1 · 18 December 2026 · Preprint · Independent human review pending*
 
 ### Operations research
 

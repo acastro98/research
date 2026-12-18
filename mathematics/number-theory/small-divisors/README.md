@@ -2,9 +2,9 @@
 
 Adrián Castro Puertas · [ORCID 0009-0002-2789-4772](https://orcid.org/0009-0002-2789-4772) · Mathematics / Number theory
 
-[PDF](small-divisors-v1.pdf) · [BibTeX](citation.bib) · [Manuscript source](v1/main.tex) · [Lean proofs](v1/evidence/lean/) · [Examples](v1/evidence/checks/examples.py) · [Checksums](SHA256SUMS)
+[Hexagon preprint v1](https://hexagonmath.org/2612.03859v1) · [PDF](small-divisors-v1.pdf) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.03859v1) · [Citation file](citation.bib) · [Published ZIP](https://hexagonmath.org/src/2612.03859v1) · [Manuscript source](v1/main.tex) · [Lean proofs](v1/evidence/lean/) · [Examples](v1/evidence/checks/examples.py) · [Checksums](SHA256SUMS)
 
-Author preprint v1, submitted to Hexagon on 18 December 2026. The submission is awaiting moderation. The PDF contains the full mathematical argument.
+Published as a preprint on Hexagon on 18 December 2026 (hexagon:2612.03859v1). This author PDF was built from the same sources. The PDF contains the full mathematical argument.
 
 ## How much harder is it to cover composites?
 
