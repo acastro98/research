@@ -2,9 +2,9 @@
 
 Adrián Castro Puertas · Mathematics / Combinatorics · Tree partitions
 
-[Read the paper (PDF)](weighted-tree-partitions-v1.pdf) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
+[Hexagon preprint v1](https://hexagonmath.org/2612.03515v1) · [PDF](weighted-tree-partitions-v1.pdf) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.03515v1) · [Published ZIP](https://hexagonmath.org/src/2612.03515v1) · [Manuscript source](v1/main.tex) · [Verification files](v1/anc/)
 
-Submitted to Hexagon on 17 December 2026. The submission was awaiting moderation when this copy was archived. Hexagon reserved the identifier `hexagon:2612.03515v1`. The PDF here was built from the submitted sources.
+Published as a preprint on Hexagon on 17 December 2026 (`hexagon:2612.03515v1`). The PDF here was built from the same sources.
 
 ## How much does a missing reading cost?
 

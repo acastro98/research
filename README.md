@@ -26,17 +26,17 @@ Can 22 sensors still measure every shorter integer distance after any one fails?
 
 Five marks at 0, 1, 3, 7 and 8 measure every whole distance from 1 to 8. How few marks can do the same for a ruler of length *N*? The paper proves that the square of the number of marks must exceed **2.4361 times the length** for every positive integer length.
 
-[Read the paper (PDF)](mathematics/combinatorics/restricted-sparse-rulers/restricted-sparse-rulers-v1.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v1/)
+[Read the preprint](https://hexagonmath.org/2612.03517v1) · [PDF](mathematics/combinatorics/restricted-sparse-rulers/restricted-sparse-rulers-v1.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v1/)
 
-*Submitted to Hexagon on 17 December 2026 · Independent human review pending*
+*Hexagon v1 · 17 December 2026 · Preprint · Independent human review pending*
 
 **[Weighted tree partitions with one edge restored](mathematics/combinatorics/weighted-tree-partitions/)**
 
 Where should ten meters go if one reading might go missing? In a model of an irrigation network, accepting **12 more points** to inspect in normal operation reduces the worst case after one lost reading from **313 to 278**. The paper proves when that trade-off is optimal.
 
-[Read the paper (PDF)](mathematics/combinatorics/weighted-tree-partitions/weighted-tree-partitions-v1.pdf) · [Reproduce the results](mathematics/combinatorics/weighted-tree-partitions/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/weighted-tree-partitions/v1/)
+[Read the preprint](https://hexagonmath.org/2612.03515v1) · [PDF](mathematics/combinatorics/weighted-tree-partitions/weighted-tree-partitions-v1.pdf) · [Reproduce the results](mathematics/combinatorics/weighted-tree-partitions/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/weighted-tree-partitions/v1/)
 
-*Submitted to Hexagon on 17 December 2026 · Independent human review pending*
+*Hexagon v1 · 17 December 2026 · Preprint · Independent human review pending*
 
 ### Information theory
 
@@ -64,9 +64,9 @@ A car that averages **0.475 kW** over four hours may have to draw **1.9 kW** in 
 
 In a batch of **20,000 documents**, how many checks do we need before deciding whether to release it? In a constructed example, using the first error to redirect the checks cuts the initial inspection cap from **730 to 617** at the same 5% risk limit. Work on held batches comes later.
 
-[Read the paper (PDF)](mathematics/statistics/two-band-inspection/two-band-inspection-v1.pdf) · [Reproduce the results](mathematics/statistics/two-band-inspection/#reproduce-the-results) · [Browse the source](mathematics/statistics/two-band-inspection/v1/)
+[Read the preprint](https://hexagonmath.org/2612.03518v1) · [PDF](mathematics/statistics/two-band-inspection/two-band-inspection-v1.pdf) · [Reproduce the results](mathematics/statistics/two-band-inspection/#reproduce-the-results) · [Browse the source](mathematics/statistics/two-band-inspection/v1/)
 
-*Submitted to Hexagon on 17 December 2026 · Independent human review pending*
+*Hexagon v1 · 18 December 2026 · Preprint · Independent human review pending*
 
 ## Reading the archive
 
