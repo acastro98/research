@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{Covering all small divisors in short intervals}{\ResearchAdrian}{Covering all small divisors}{Number theory}{Preprint}
+\hypersetup{pdfkeywords={Divisibility, short intervals, Chinese remainder theorem, ORCID 0009-0002-2789-4772}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newcommand{\Statement}[1]{\par\addvspace{7pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\ProofStart}[1][Proof.]{\par\noindent\emph{#1}\enspace\ignorespaces}
+\newcommand{\ProofEnd}{\unskip\nobreak\hspace{0.4em}\ensuremath{\square}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{1pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+\ResearchOpening
+\vspace{-14pt}
+{\centering\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}\par}
+\begin{abstract}
+An interval covers an integer if it contains a multiple of that integer. Among intervals of $H$ consecutive integers covering every prime up to $y$, what fraction also cover every integer up to $y$? We estimate this conditional frequency over a full period. For fixed $0 < \eta < 1$, as $H \to \infty$ with $H \le (1-\eta)y/\log y$, its negative logarithm is
+\[
+  \frac{y}{\log y}\bigl(\log\log H-\gamma+o(1)\bigr),
+\]
+where $\gamma$ is Euler's constant. A series gives the corresponding coefficient for fixed $H$. The proof identifies a common multiple with a small exceptional set independent of the starting point. This also yields a uniform upper bound for the range covered by any interval. We give an exact count in a shorter range and adapt the spaced residue boxes used for the prime problem to produce early examples.
+\end{abstract}
+
+\section{The question and the results}
+
+The integers $8,9,10$ cover every prime power up to six. Their product is $6!$. Yet none is a multiple of six. We require each divisor to divide at least one \emph{individual} term. The same term may serve several divisors.
+
+For integers $k\ge 1$, $s\ge 0$ write $I(k,s)=\{k,k+1,\dots,k+s\}$ and $H=s+1$. We say that $I(k,s)$ covers $[1,y]$ if every positive integer $d\le y$ divides some member. Equivalently, the least nonnegative remainder of $k+s$ modulo $d$ is at most $s$ for each such $d$. Take $y$ to be a positive integer and set
+\[
+  Q_y=\operatorname{lcm}(1,\dots,y),\qquad Q_0=1,\qquad W=\frac{y}{\log y}\quad(y>1).
+\]
+Let $\delta (y,H)$ and $\delta_P (y,H)$ be the fractions of starts $k$ modulo $Q_y$ giving coverage of all integers and of all primes through $y$, respectively. Both are positive since $k=Q_y$ works. Write $\log_j$ for iterated natural logarithms.
+
+\Statement{Theorem~1 (conditional frequency).} Fix $0<\eta <1$. Uniformly for $1\le H\le (1-\eta)W$, as $y\to \infty$,
+\begin{equation}\label{eq:ratio}
+  \log\frac{\delta_P(y,H)}{\delta(y,H)}=W\left(C(H)+O_\eta\left(\frac{(\log\log y)^2}{\log y}\right)\right),
+\end{equation}
+where
+\begin{equation}\label{eq:series}
+  C(H)=\sum_{j\ge1}\frac{1}{j(j+1)}\log\frac{H}{\lceil H/Q_j\rceil}.
+\end{equation}
+As $H\to \infty$, we have $C(H)=\log \log H-\gamma +o(1)$.
+
+For example, $C(1)=0$ and $C(2)=(\log 2)/2$. For fixed $H$ both negative log frequencies are asymptotic to $y$. Their difference in~\eqref{eq:ratio} is on the smaller scale $W$.
+\clearpage
+The prime frequency is given by
+\[
+  \delta_P(y,H)=\prod_{p\le y}\min\left(1,\frac{H}{p}\right),
+\]
+where $p$ runs over primes. Of the $5 \, 832$ starts covering primes through $15$ in one period at $H=3$, only $45$ cover all integers through $15$ (see \S\,4).
+
+\Statement{Theorem~2 (a bound for every start).} If $I(k,s)$ covers $[1,y]$, then as $s \to \infty$, uniformly in $k \ge 1$,
+\begin{equation}\label{eq:upper}
+  y\le(1+o(1))\max(s,\log(k+s))\log s.
+\end{equation}
+
+For integral $x\ge 0$ and $H\ge 1$, let $b(x,H)$ be the least positive integer that divides no member of $x+1,\dots,x+H$, and $q(x,H)$ the least such prime. Thus $b\le q$, and coverage of $[1,y]$ means $b(x,H)>y$ with $k=x+1$. Applying~\eqref{eq:upper} with $y=b-1$ gives
+\[
+  b(x,\lfloor\log x\rfloor)\le(1+o(1))\log x\log_2 x.
+\]
+
+\Statement{Theorem~3 (early intervals).} Put $T(x)=\log x \log_2 x/\log_3 x$ for large $x$. Fix \mbox{$0<c<1/2$}. As $X\to \infty$ at least $X^{1-2c-o(1)}$ integers $3\le x\le X$ satisfy
+\[
+  b(x,\lfloor\log x\rfloor)>cT(X).
+\]
+There also exist $x\to \infty$ and $H=H_x\to \infty$ along the same sequence for all fixed $A>0$ such~that
+\begin{equation}\label{eq:early}
+  H=o\left(\frac{\log x}{(\log_3 x)^A}\right),\qquad b(x,H)\ge\left(\frac12-o(1)\right)T(x).
+\end{equation}
+
+Theorem~3 counts starts in an initial segment. Theorem~1 averages over a period whose logarithm is asymptotic to $y$. Neither result asserts that the first successful start is comparable to the reciprocal density.
+
+\section{Background}
+
+Erd\H{o}s~\cite[p. 78, after (10)]{r1} asked with Pomerance about the least prime missing from a block product. He discussed a possible leading coefficient one on $\log x$ for bounded lengths and even for growing $H=o(\log x)$. At logarithmic length, Erd\H{o}s and Graham~\cite[p. 91]{r2} asked whether $q(x,\lfloor\log x\rfloor)>(2+\epsilon)\log x$ infinitely often for some $\epsilon >0$. This last problem, recorded as \href{https://www.erdosproblems.com/457}{Erd\H{o}s problem 457}, has an affirmative solution.
+
+Barreto posted an AI-assisted construction~\cite{r3}. Tao's refinement~\cite{r4} and Sothanaphan's write-up~\cite{r5} use simultaneous approximation at primes. The growing-length suggestion already fails by choosing odd $H \sim y/(\log y)^2$ and $A=y/H$ in~\cite[Proposition~1 and (3)--(5)]{r5}. Its box parameter then satisfies $\log B \sim 2W \log \log y$. The first $H$ terms cover the primes and $\log x$ lies between $(1+o(1))\log B$ and $(2+o(1))\log B$. Thus $H=o(\log x)$ and $y/\log x \to \infty$.
+
+Koch~\cite[Theorem~1]{r6} proves a prime limsup of at least one on the $T$ scale and counts witnesses. His Lemma~2 separates the sample spacing from the number of boxes. We use that argument after combining the obligations at each first missing prime power. His Proposition~3 concerns a class of prime partitions. Theorem~2 requires composite hits. The \href{https://www.erdosproblems.com/663}{fixed-length prime question} and the \href{https://www.erdosproblems.com/1181}{uniform saving over $(\log x)^2$ for primes} remain separate~\cite{r7}. K{\i}ral~\cite{r12} bounds the number of exceptions to such a saving.
+
+\clearpage
+Erd\H{o}s, Guy and Selfridge~\cite[pp. 247--248]{r8} considered the shortest lengths for primes, prime powers and factorial divisibility of the product. If $P_p$ is the largest power of $p$ at most $y$, the prime-power event alone has frequency $\prod_{p\le y}\min(1,H/P_p)$ by the Chinese remainder theorem. Its extra logarithmic cost over primes is at most $\sqrt{y} \log y=o(W)$. Only divisors with at least two distinct prime factors can contribute at scale $W$ in~\eqref{eq:ratio}. For $H=1$, higher prime powers alone account for the exact log ratio $\psi (y)-\theta (y)$ in the notation of \S\,3.
+
+Earlier computations for fixed widths appear in~\cite{r9}. Reble~\cite[Theorem~2]{r10} observed for three consecutive integers that hits at two moduli whose gcd exceeds two must coincide. Replacing two by $s$ gives the same rule for $I(k,s)$. Our main use of the rule is to bound the divisors for which a common member can fail. The question arose from counting disjoint pairs at prescribed distances on a filled integer grid. We give the connection at the end.
+
+\section{A common member with few exceptions}
+
+For positive integers $j$, let $\psi (j)=\log Q_j$, and put $\psi (0)=0$. Write $\pi (t)$ for the prime counting function and $\theta(t)=\sum_{p\le t}\log p$. We use the prime number theorem in the forms
+\[
+  \psi(j)\sim j,\qquad \theta(t)\sim t,\qquad \pi(t)=\frac{t}{\log t}+O\left(\frac{t}{\log^2 t}\right).
+\]
+For the last estimate see~\cite[Theorem~1]{r11}. Define
+\[
+  h_s=\min\{h\ge1:Q_h>s\},\qquad u=\left\lfloor\frac{y}{h_s}\right\rfloor.
+\]
+Thus $h_s \sim \log s$ as $s \to \infty$, by testing integers near $(1 \pm \epsilon)\log s$.
+
+\Statement{Lemma~4.} Suppose $I(k,s)$ covers $[1,y]$ and $u>s$. There is one member $m$ divisible by every $d$ with $s<d\le u$ and by every positive $d\le u-s$. If $u\ge 2s$, then $Q_u \mid m$.
+
+\ProofStart For $s<d\le u$ there is exactly one multiple of $d$ in the block. Each of $d,2d,\dots,h_s d$ must divide that member, so it is divisible by $d Q_{h_s}$. All these members agree since $Q_{h_s}>s$. For $d\le u-s$, the first multiple of $d$ above $s$ lies in $(s,u]$. These ranges cover all of $[1,u]$ if $u\ge 2s$.\ProofEnd
+
+The gap can be real. Take $k=9 \, 801 \, 790$, $s=5$, $y=18$. Here $h_s=3$ and $u=6$. The six entries cover $[1,18]$, but the unique multiple of six, $m=k+2$, misses five. The required multiples of ten and fifteen are $m-2$ and $m+3$.
+
+\Statement{Lemma~5.} Fix $0<\epsilon <1$. If $y\ge (1+\epsilon)s \log s$ and $s$ is sufficiently large, there is a set $\mathcal{E}\subseteq [1,s]$ of size $O_\epsilon(s^{1-\epsilon/2})$ such that in \emph{every} successful interval the member $m$ in Lemma~4 is divisible by every $d\le u$ outside $\mathcal{E}$.
+
+\ProofStart Eventually $u\ge (1+\epsilon/2)s$. Suppose $d\le u$ fails to divide $m$. Lemma~4 gives \mbox{$u-s<d\le s$}. Define
+\[
+  r=\lfloor s/d\rfloor\le 2/\epsilon,\qquad J=\lfloor(1+\epsilon)r\log s\rfloor.
+\]
+Uniformly over these finitely many $r$, we have $J\le u-s$ for large $s$. Also $d J\le y$ since \mbox{$d r\le s$}. Thus $Q_J \mid m$. List in increasing order the signed offsets from $m$ of \emph{all} multiples of $d$ in the interval. Each is nonzero and has absolute value at most $s$. There are at most $r+1$ offsets. Every $j\le J$ divides some offset, since a hit at $d j$ is a hit at $d$ and $j \mid m$. In particular the product of the offsets is divisible by
+\[
+  Q_J=s^{(1+\epsilon)r+o(1)}>s.
+\]
+There must be at least two offsets, and the difference of the first two is $d$.
+
+\clearpage
+Pad the list at the end by repeating its first entry until it has $r+1$ positions. Assign the largest power of each prime through $J$ to a position divisible by it. If the assigned products are $B_i$, then $\prod_i B_i=Q_J$. Each position admits at most $2\lfloor s/B_i\rfloor$ nonzero values. Even ignoring the progression and ordering, the number of lists is at most
+\begin{equation}\label{eq:vectors}
+  (r+1)^{\pi(J)}\frac{(2s)^{r+1}}{Q_J}\le s^{1-\epsilon r+o(1)}.
+\end{equation}
+Here $\pi (J)=O_\epsilon (\log s/\log \log s)$. This bound covers all starts. For $\mathcal{E}$ take the union over admissible $r$ of the positive first differences at most $s$.\ProofEnd
+
+\ProofStart[Proof of Theorem~2.] Under Lemma~5, multiplying $m$ by the exceptional integers gives a multiple of $Q_u$. Hence
+\[
+  \log(k+s)\ge\log m\ge\psi(u)-O_\epsilon\bigl(s^{1-\epsilon/2}\log s\bigr)=(1-o(1))u.
+\]
+Since $y<(u+1)h_s$, this gives $y\le (1+o(1))\log (k+s)\log s$ in this case. In the other case $y<(1+\epsilon)s \log s$. Letting $\epsilon$ decrease to zero proves~\eqref{eq:upper}.\ProofEnd
+
+\section{Counting by the first missing powers}
+
+Take an integer $z$ with $s\le z\le y\le z^2$ and set $D=Q_z$. For each prime $p$ with a power in $(z,y]$, let $\rho$ denote its \emph{first} power in that range. Define
+\[
+  B_\rho=\rho\,Q_{\lfloor y/\rho\rfloor},\qquad E_\rho=\gcd(B_\rho,D),\qquad M_\rho=\frac{B_\rho}{E_\rho}.
+\]
+
+Every $d\le y$ divides $D$ or is a multiple of such a $\rho$. As $\rho >s$, all obligations $\rho j\le y$ must use a single member. Together they require a hit at $B_\rho$. Since $y/\rho <z$, all prime-power factors of $B_\rho$ away from $p$ divide $D$. Its $p$-part is the highest power $P_p\le y$. Thus $M_\rho =(p P_p)/\rho$, the $M_\rho$ are pairwise coprime, and
+\[
+  Q_y=D\prod_\rho M_\rho,\qquad \gcd\left(\frac{D}{E_\rho},M_\rho\right)=1.
+\]
+
+At $y=16$, $z=5$, the group $\rho =8$ gives $B=16$, $E=4$ and $M=4$. Retaining just one new factor of two would give the wrong period.
+
+\Statement{Lemma~6.} Fix a start $k$ modulo $D$. The number of lifts modulo $Q_y$ meeting every $B_\rho$ is
+\begin{equation}\label{eq:lifts}
+  \prod_\rho\bigl|\{i\in\mathbb Z:0\le i\le s,\ E_\rho\mid k+i\}\bigr|.
+\end{equation}
+The factor indexed by $\rho$ is at most $a_\rho=1+\lfloor s/E_\rho\rfloor\le M_\rho$. Each factor attains its bound when $D \mid k$.
+
+\ProofStart In the lift $k+D t$, a position $i$ can work only if $E \mid k+i$. In that case the condition $M E \mid k+D t+i$ prescribes one class of $t$ modulo $M$, since $D/E$ is invertible there. No two such positions give the same class because $M E>s$. Multiply by the Chinese remainder theorem. The bound counts multiples of $E$ in $H$ consecutive integers.\ProofEnd
+
+\Statement{Corollary~7 (exact count).} If $u\ge \max (1,2s)$ and $u^2\ge y$, take $z=u$. Then
+\begin{equation}\label{eq:exact}
+  Q_y\delta(y,H)=\sum_{a=0}^s\prod_\rho\left(1+\left\lfloor\frac a{E_\rho}\right\rfloor+\left\lfloor\frac{s-a}{E_\rho}\right\rfloor\right).
+\end{equation}
+
+\clearpage
+\ProofStart By Lemma~4 a hit at $D$ is necessary. It is also sufficient together with the grouped hits. Since $D>s$, there is a unique position $a$ for this multiple. Each $a$ gives the class \mbox{$k\equiv -a\pmod D$}. The multiples of $E_\rho$ in it occur at positions congruent to $a$ modulo $E_\rho$. Counting them on the two sides of $a$ in~\eqref{eq:lifts} proves~\eqref{eq:exact}. The empty product is one.\ProofEnd
+
+For $y=15$, $H=3$, we get $h_s=3$, $u=5$, $D=60$. The groups $7,8,9,11,13$ give $E_\rho =2,4,3,1,1$. The counts in~\eqref{eq:exact} are $18,9,18$, hence $45$ starts modulo $360 \, 360$. The first positive $k$ is $1078$, with midpoint $1079$ as in~\cite{r9}. For $H=3$ and \mbox{$y=102$},~\eqref{eq:exact} gives $5 \, 845 \, 851$ starts, agreeing with Reble~\cite{r9}.
+
+\Statement{Corollary~8 (bounds for any cutoff).} For the general $z$ of Lemma~6, put
+\[
+  L=\sum_\rho\log\frac{M_\rho}{a_\rho}.
+\]
+Then $L\le -\log \delta (y,H)\le L+\log D$. If all successful blocks hit a fixed positive $G \mid D$, then
+\begin{equation}\label{eq:restrict}
+  -\log\delta(y,H)\ge L+\log G-\log H.
+\end{equation}
+
+\ProofStart Each base class gives at most $\prod_\rho a_\rho$ successful lifts. The zero class attains this and hits all divisors of $D$. Divide by $Q_y$ for the two bounds. At most $H D/G$ classes hit $G$, counting by position. This gives~\eqref{eq:restrict}.\ProofEnd
+
+\section{The extra cost of composite divisors}
+
+For Theorem~1 fix $0<\eta <1$, take $1\le H\le (1-\eta)W$ and put
+\[
+  s=H-1,\qquad z=\max(s,\lceil\sqrt y\rceil),\qquad D=Q_z.
+\]
+For large $y$ this meets the hypotheses of \S\,4.
+
+\subsection{What the small factors force}
+
+We claim that
+\begin{equation}\label{eq:small}
+  -\log\delta(y,H)=L+\theta(s)+O_\eta\left(\frac W{\log y}\right).
+\end{equation}
+Indeed $\log D=\theta (s)+O(\sqrt{y} \log y)$, since the higher powers can add at most $\log y$ per prime through $\sqrt{y}$. When $s<\lceil\sqrt y\rceil$, the whole base costs $O(\sqrt{y})$ by the prime number theorem, so Corollary~8 suffices.
+
+Otherwise $z=s$, and $y\ge (1+\epsilon)s \log s$ with $\epsilon =\eta/2$. Let $G$ be the lcm of the integers in $[1,s]$ outside the set in Lemma~5. Every successful block hits this \emph{same} divisor of $D$, and
+\[
+  0\le\log D-\log G\le|\mathcal{E}|\log s=O_\eta\bigl(s^{1-\eta/4}\log s\bigr).
+\]
+Both this error and $\log H$ are $O_\eta (W/\log y)$. Thus~\eqref{eq:restrict} gives~\eqref{eq:small} with a single $G$ for all successful starts. If the exceptional sets varied with the start but each had size at most \mbox{$R=O_\eta(s^{1-\eta/4})$}, we could sum the bound $H D/G$ over at most $(R+1)s^R$ sets, each with its own $G$. The extra logarithmic cost $O(R \log s)$ is within the same error term.
+
+\clearpage
+\subsection{Subtracting the prime cost}
+
+For $j\ge 1$ set $g_H(j)=\log(H/\lceil H/Q_j\rceil)$ and put $g_H (0)=0$. We will show that
+\begin{equation}\label{eq:prime-sum}
+  \log\frac{\delta_P(y,H)}{\delta(y,H)}=\sum_{p\le y}g_H\left(\left\lfloor\frac yp\right\rfloor\right)+O_\eta\left(\frac W{\log y}\right).
+\end{equation}
+A nonprime $\rho$ arises only from a prime at most $\sqrt{y}$, so all these groups contribute $O(\sqrt{y} \log y)$ to $L$. For $\rho =p>z$ put $j=\lfloor y/p\rfloor$. Then $M=p$, $E=Q_j$ and $a=\lceil H/E\rceil$. Subtracting the prime cost $\log (p/H)$ from $\log (p/a)$ gives $g_H (j)$.
+
+It remains to account for the primes through $z$. If $s<\lceil\sqrt y\rceil$, their total contribution on either side is $O(\sqrt{y} \log y)$. Otherwise $z=s$, and all these primes are covered automatically. Lemma~5 applies, with $u>s$. Thus for $p\le s$ we have $j=\lfloor y/p\rfloor\ge h_s$ and $Q_j\ge H$, so the omitted terms in the sum in~\eqref{eq:prime-sum} total $\pi (s)\log H$. Partial summation gives
+\[
+  \pi(s)\log H-\theta(s)=\pi(s)\log\frac Hs+\int_2^s\frac{\pi(t)}t\,dt=O\left(\frac s{\log s}\right)=O\left(\frac W{\log y}\right).
+\]
+Hence $\theta (s)$ in~\eqref{eq:small} supplies the missing contribution in~\eqref{eq:prime-sum}.
+
+\subsection{Evaluating the sum}
+
+Put $\Delta_j=g_H (j)-g_H (j-1)$ and $h=h_s$. These increments are nonnegative and vanish for $j>h$. For $b=Q_j/Q_{j-1}$ we have $\lceil bt\rceil\le b\lceil t\rceil$ for $t>0$. Hence
+\[
+  0\le\Delta_j\le\log b=\Lambda(j),
+\]
+where $\Lambda$ is the von Mangoldt function. Reversing the finite sums and then telescoping the weights in~\eqref{eq:series} gives
+\[
+  \sum_{p\le y}g_H\left(\left\lfloor\frac yp\right\rfloor\right)=\sum_{j\le h}\Delta_j\,\pi\left(\frac yj\right),\qquad C(H)=\sum_{j\le h}\frac{\Delta_j}j.
+\]
+Here $h=O(\log y)$, also for bounded $H$. Uniformly for $1\le j\le h$, the estimate in \S\,3 gives
+\[
+  \pi(y/j)=\frac Wj\left(1+O\left(\frac{1+\log j}{\log y}\right)\right).
+\]
+By partial summation, $\sum_{j\le h}\Lambda(j)/j=O(1+\log h)$. The relative errors in these prime counts are uniformly $O((1+\log h)/\log y)$. Their total contribution is $O(W (\log \log y)^2/\log y)$, proving~\eqref{eq:ratio}.
+
+\subsection{The constant for growing lengths}
+
+For $j<h$ we have $0\le \psi (j)-g_H (j)\le \log 2$, and the difference tends to zero for each fixed $j$ as $H$ grows. For $j\ge h$, $g_H (j)=\log H$. Dominated convergence with the summable weights of~\eqref{eq:series} therefore gives
+\[
+  C(H)=\sum_{j<h}\frac{\Lambda(j)}j+\frac{\log H-\psi(h-1)}h+o(1).
+\]
+The middle term lies between zero and $(\log h)/h$.
+\clearpage
+Expanding the prime powers in $n!$ gives
+\[
+  \sum_{d\le n}\frac{\Lambda(d)}d=\frac{\log(n!)}n+\frac1n\sum_{d\le n}\Lambda(d)\left\{\frac nd\right\}.
+\]
+Indeed $\log(n!)=\sum_{d\le n}\Lambda(d)\lfloor n/d\rfloor$, and the braces denote fractional part. By $\psi (t) \sim t$, the last term tends to
+\[
+  \int_0^1\left\{\frac1t\right\}\,dt=\lim_{N\to\infty}\left(\log(N+1)-\sum_{j=1}^N\frac{1}{j+1}\right)=1-\gamma.
+\]
+On $[a,1]$ for fixed $0<a<1$ the integrand has only finitely many jumps and the weighted sums converge on intervals by the prime number theorem. The omitted mass is at most $\psi(\lfloor an\rfloor)/n$. Stirling's formula now gives $\log n-\gamma +o(1)$ for the sum of $\Lambda (d)/d$. Since $h \sim \log H$, this completes Theorem~1.\ProofEnd
+
+\section{Early starts from spaced samples}
+
+Use the groups of \S\,4 with $z=\max(s,\lceil\sqrt y\rceil)$ as in \S\,5. We adapt Koch's prime argument~\cite[Lemma~2]{r6}. Put $w=\lfloor s/2\rfloor$ and define
+\[
+  b_\rho=1+\left\lfloor\frac w{E_\rho}\right\rfloor,\qquad C_{\mathrm{box}}=\prod_\rho\left\lceil\frac{M_\rho}{b_\rho}\right\rceil.
+\]
+Choose any integer $S>w+1$ divisible by $D$. For every $X\ge 1$ the count of integers \mbox{$1\le x\le X$} with $b(x,H)>y$ is at least
+\begin{equation}\label{eq:boxes}
+  \left\lfloor\frac{X}{S C_{\mathrm{box}}}\right\rfloor.
+\end{equation}
+
+For each $i\ge 0$ record the bin of $i(S/E_\rho)$ modulo $M_\rho$ for every group. Use consecutive bins of $b_\rho$ residues starting at zero, shortening the last bin if needed. Put $N=\lfloor X/(S C_{\mathrm{box}})\rfloor$. There are $C_{\mathrm{box}}$ possible tuples of bins. Among $0,\dots,N C_{\mathrm{box}}$, some tuple occurs at least $N+1$ times. Choose that many indices.
+
+Subtract the least of these indices from each of the others. Each positive difference $n$ gives $m=n S$ divisible by $D$. In a group the residues differ by at most $b_\rho -1$. Thus $m$ lies within $(b_\rho -1)E_\rho \le w$ of a multiple of $M_\rho E_\rho =B_\rho$. The block starting at $k=m-w$ therefore covers $[1,y]$. For even $H$ the block extends one more step to the right. The $N$ distinct values $x=m-w-1$ lie in $[1,X]$, proving~\eqref{eq:boxes}.
+
+\ProofStart[Proof of Theorem~3.] Fix $0<\eta <1$ and take $S=D\lceil e^W/D\rceil$. When $H\le (1-\eta)W$, we have $\log D\le (1-\eta/2)W$ eventually, so $\log S=W+o(1)$. Since $b_\rho \ge a_\rho/2$ and $a_\rho \le M_\rho$, we have $\lceil M_\rho/b_\rho\rceil\le 4M_\rho/a_\rho$. There are at most $\pi (y)$ groups. Corollary~8 gives
+\begin{equation}\label{eq:cost}
+  \log(S C_{\mathrm{box}})\le L+O(W)\le-\log\delta(y,H)+O(W).
+\end{equation}
+Set $\lambda =\log \log y$ and choose
+\[
+  H=2\left\lfloor W\exp(-\sqrt{\lambda})\right\rfloor+1.
+\]
+Then $\log (y/H) \sim \lambda$. The prime product in \S\,1 gives
+\[
+  -\log\delta_P(y,H)=\sum_{H<p\le y}\log\frac pH\sim W\lambda.
+\]
+The upper bound follows from $\pi (y)\log (y/H)$. For a lower bound keep $p>\alpha y$ for fixed \mbox{$0<\alpha <1$}. These primes contribute at least $(1-\alpha +o(1))W \log (\alpha y/H)$ by the prime number theorem. Let $\alpha$ decrease to zero. Since $\log \log H \sim \lambda$, Theorem~1 gives
+\[
+  -\log\delta(y,H)=(2+o(1))W\lambda.
+\]
+
+\clearpage
+Now take $y=\lceil cT(X)\rceil$, with fixed $0<c<1/2$. We have $\log y \sim \log_2 X$, $\lambda \sim \log_3 X$ and $W \lambda \sim c \log X$. By~\eqref{eq:cost}, $S C_{\mathrm{box}}\le X^{2c+o(1)}$. As $1-2c>0$, even after rounding,~\eqref{eq:boxes} gives at least $X^{1-2c-o(1)}$ distinct starts. For all of them $x\ge S-w-1$, so $\log x\ge W-o(1)$ and $H\le\lfloor\log x\rfloor$. Extending the blocks proves the first assertion.
+
+To obtain~\eqref{eq:early} let $y$ tend to infinity and use~\eqref{eq:boxes} at $X=S C_{\mathrm{box}}$. A resulting start satisfies
+\[
+  W-o(1)\le\log x\le(2+o(1))W\lambda.
+\]
+Thus $\log_2 x \sim \log y$ and $\log_3 x \sim \lambda$, whence $T(x)\le (2+o(1))y$. For every fixed $A>0$, $H (\log_3 x)^A/\log x$ tends to zero since $\exp(-\sqrt{\lambda})\lambda^A\to0$. This proves~\eqref{eq:early}.\ProofEnd
+
+\section{A grid interpretation}
+
+On the sites $0,\dots,N-1$ with $N=2k+s$, join pairs at a positive integer distance $d$. The components are paths along residues modulo $d$. On each path pairing consecutive vertices gives a matching of size half the vertex count rounded down. The second, fourth and subsequent even-numbered vertices meet every edge. Their number equals the matching size. Thus distance $d$ survives any $k-1$ erasures exactly when the maximum matching has size at~least~$k$.
+
+Write $N=2j d+t$ with $0\le t<2d$. Allowing empty residue classes, each of the $d$ paths contributes $j$ pairs, with one extra on each of the $\max (0,t-d)$ paths containing $2j+2$ vertices. The total is $\max (j d,N-(j+1)d)$. It is smaller than $k$ exactly when $j d<k$ and $(j+1)d>k+s$, which is precisely when $I(k,s)$ misses $d$. Hence the distances guaranteed from one onward end at $b(k-1,s+1)-1$ for $k\ge 2$. For example, the block $1078,1079,1080$ from \S\,4 yields a grid of $2158$ sites that retains distances one through fifteen after any $1077$ erasures. This describes a filled grid of prescribed span. Optimizing sparse rulers of arbitrary span is a separate question.
+
+\pdfbookmark[1]{Verification and contributions}{checks}
+\section*{Verification and contributions}
+
+Separate Lean 4.8 files prove the existence of the common member, the finite bound for the union of possible exceptions, the period and lift counts, and the construction of distinct starts in \S\S\,3--6. They identify the first prime powers above the cutoff with the minimal nondivisors of $D$ under divisibility. The asymptotic arguments are on paper. A separate Python program checks the numerical examples.
+
+The problem arose in an AI-assisted study of fault-tolerant rulers. \mbox{\ResearchAdrian} set the scope of the investigation and requested the verification. OpenAI Codex reconstructed the arguments, developed the conditional frequency estimate, examined earlier work and prepared the manuscript, formal proofs and numerical checks. A separate ChatGPT~Pro session reviewed an earlier draft and its supporting files. Independent human mathematical review is pending.
+
+\clearpage
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{10pt plus 2pt}
+\raggedright
+
+\bibitem{r1} P. Erd\H{o}s, \emph{Some unconventional problems in number theory}, Acta Math. Acad. Sci. Hungar. \textbf{33} (1979), 71--80. \href{https://static.renyi.hu/~p_erdos/1979-23.pdf\#page=8}{\S\,3, p. 78, after (10)}.
+
+\bibitem{r2} P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Mathématique \textbf{28}, Geneva, 1980. \href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=87}{Printed~p.~91}.
+
+\bibitem{r3} K. Barreto, \href{https://www.erdosproblems.com/forum/thread/457\#post-4543}{Erd\H{o}s Problems, post 4543}, 2 March 2026. Attached text without a byline, \href{https://drive.google.com/file/d/1b6puijShAt5hq3Vxnb45R0pm0WqVcJE8/view?usp=sharing}{\emph{Primes in a Logarithmic Block Product}}, Theorem~2.1 and Remark~2.4. The post credits GPT-5.2 Pro.
+
+\bibitem{r4} T. Tao, comments on Erd\H{o}s problem 457, \href{https://www.erdosproblems.com/forum/thread/457\#post-4546}{post 4546} and \href{https://www.erdosproblems.com/forum/thread/457\#post-4566}{post 4566}, 2--3 March 2026.
+
+\bibitem{r5} N. Sothanaphan, \href{https://drive.google.com/file/d/1iETFkrIo6D07LB-LGmAexQt1Wm2lxV9t/view}{\emph{A Dirichlet-box construction giving $q(n,\lfloor\log n\rfloor)\gg \log n\log_2 n/\log_3 n$ infinitely often}}, 3 March 2026. \href{https://www.erdosproblems.com/forum/thread/457\#post-4560}{Post 4560}. The note credits GPT-5.2 Thinking.
+
+\bibitem{r6} B. L. Koch, \emph{The constant one for logarithmic blocks containing small prime divisors}, 12 December 2026. \href{https://doi.org/10.5281/zenodo.25129533}{Zenodo v1.0, doi 10.5281/zenodo.25129533}, \href{https://aixiv.online/abs/2612.04295}{aiXiv 2612.04295}. Theorem~1, Lemma~2 and Proposition~3.
+
+\bibitem{r7} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems}, \href{https://www.erdosproblems.com/457}{457}, \href{https://www.erdosproblems.com/663}{663} and \href{https://www.erdosproblems.com/1181}{1181}. Consulted 17 December 2026.
+
+\bibitem{r8} P. Erd\H{o}s, R. K. Guy and J. L. Selfridge, \emph{Another property of 239 and some related questions}, Congressus Numerantium \textbf{34} (1982), 243--257. \href{https://static.renyi.hu/~p_erdos/1982-01.pdf\#page=5}{Pp. 247--248}.
+
+\bibitem{r9} T. Alper, \href{https://oeis.org/A056697}{A056697} (2000), and D. Reble, \href{https://oeis.org/A064219}{A064219} (2001), \emph{The On-Line Encyclopedia of Integer Sequences}. See also D. Reble, \href{https://oeis.org/A056697/a056697.txt}{\emph{Notes on the computation of A056697}}, 31~December~2012.
+
+\bibitem{r10} D. Reble, \href{https://oeis.org/A187824/a187824.pdf}{\emph{Division gets rough: OEIS A187824 and A220890}}, 14~March~2020. \S\,2, Theorem~2.
+
+\bibitem{r11} J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, \href{https://doi.org/10.1215/ijm/1255631807}{Illinois J. Math. \textbf{6} (1962), 64--94}. \href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf\#page=6}{Theorem~1, p. 69, (3.1)--(3.2)}.
+
+\bibitem{r12} B. C. K{\i}ral, \emph{An Exceptional-Set Bound for Erd\H{o}s Problem 1181}, 27 November 2026. \href{https://doi.org/10.5281/zenodo.24596565}{Zenodo v1, doi 10.5281/zenodo.24596565}. Theorem~1 and Remark~6.
+
+\end{thebibliography}
+\end{document}
