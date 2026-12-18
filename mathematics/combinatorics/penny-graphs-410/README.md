@@ -1,8 +1,10 @@
 # A 410-site packing for independent sets in penny graphs
 
-[Adrián Castro Puertas](https://orcid.org/0009-0002-2789-4772) · Mathematics / Combinatorics · Author preprint v1
+[Adrián Castro Puertas](https://orcid.org/0009-0002-2789-4772) · Mathematics / Combinatorics · Hexagon preprint v1 · 18 December 2026
 
-[Read the PDF](v1/penny-graphs-410-v1.pdf) · [Manuscript source](v1/main.tex) · [Verification guide](v1/VERIFY.md) · [BibTeX](v1/CITATION.bib) · [File hashes](v1/SHA256SUMS)
+[Read the preprint](https://hexagonmath.org/2612.03921v1) · [Author PDF](v1/penny-graphs-410-v1.pdf) · [Manuscript source](v1/main.tex) · [Verification guide](v1/VERIFY.md) · [Hexagon BibTeX](https://hexagonmath.org/api/bibtex/2612.03921v1) · [Published ZIP](https://hexagonmath.org/src/2612.03921v1) · [Local citation](v1/CITATION.bib) · [File hashes](v1/SHA256SUMS)
+
+The [numbered PDF](https://hexagonmath.org/pdf/2612.03921v1) carries the Hexagon identifier. All eight published source files match this copy. GitHub also hosts the Lean proof.
 
 ## How many coins can we keep?
 
