@@ -2,6 +2,8 @@
 
 [Adrián Castro Puertas](https://orcid.org/0009-0002-2789-4772) · Mathematics / Combinatorics · Restricted sparse rulers
 
+[Hexagon v2, revised 20 December 2026](https://hexagonmath.org/2612.03517v2) · [Numbered PDF](https://hexagonmath.org/pdf/2612.03517v2) · [Published ZIP](https://hexagonmath.org/src/2612.03517v2) · [Hexagon BibTeX](https://hexagonmath.org/api/bibtex/2612.03517v2)
+
 [Second-edition PDF](v2/restricted-sparse-rulers-v2.pdf) · [Source and checks](v2/) · [Changes since v1](v2/CHANGELOG.md) · [BibTeX](v2/CITATION.bib)
 
 ## How many marks must a ruler have?

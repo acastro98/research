@@ -26,9 +26,9 @@ Can 22 sensors still measure every shorter integer distance after any one fails?
 
 Five marks at 0, 1, 3, 7 and 8 measure every whole distance from 1 to 8. How few marks can do the same for a ruler of length *N*? The second edition proves that the square of the number of marks must exceed **2.43625 times the length** for every positive integer length.
 
-[Second-edition PDF](mathematics/combinatorics/restricted-sparse-rulers/v2/restricted-sparse-rulers-v2.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v2/) · [First edition on Hexagon](https://hexagonmath.org/2612.03517v1)
+[Hexagon v2](https://hexagonmath.org/2612.03517v2) · [Second-edition PDF](mathematics/combinatorics/restricted-sparse-rulers/v2/restricted-sparse-rulers-v2.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v2/) · [First edition on Hexagon](https://hexagonmath.org/2612.03517v1)
 
-*Second edition · Preprint · Independent human review pending*
+*Hexagon v2 · Revised 20 December 2026 · Preprint · Independent human review pending*
 
 **[Weighted tree partitions with one edge restored](mathematics/combinatorics/weighted-tree-partitions/)**
 
