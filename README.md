@@ -24,11 +24,11 @@ Can 22 sensors still measure every shorter integer distance after any one fails?
 
 **[Fourier zeros and the restricted sparse ruler constant](mathematics/combinatorics/restricted-sparse-rulers/)**
 
-Five marks at 0, 1, 3, 7 and 8 measure every whole distance from 1 to 8. How few marks can do the same for a ruler of length *N*? The paper proves that the square of the number of marks must exceed **2.4361 times the length** for every positive integer length.
+Five marks at 0, 1, 3, 7 and 8 measure every whole distance from 1 to 8. How few marks can do the same for a ruler of length *N*? The second edition proves that the square of the number of marks must exceed **2.43625 times the length** for every positive integer length.
 
-[Read the preprint](https://hexagonmath.org/2612.03517v1) · [PDF](mathematics/combinatorics/restricted-sparse-rulers/restricted-sparse-rulers-v1.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v1/)
+[Second-edition PDF](mathematics/combinatorics/restricted-sparse-rulers/v2/restricted-sparse-rulers-v2.pdf) · [Reproduce the results](mathematics/combinatorics/restricted-sparse-rulers/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/restricted-sparse-rulers/v2/) · [First edition on Hexagon](https://hexagonmath.org/2612.03517v1)
 
-*Hexagon v1 · 17 December 2026 · Preprint · Independent human review pending*
+*Second edition · Preprint · Independent human review pending*
 
 **[Weighted tree partitions with one edge restored](mathematics/combinatorics/weighted-tree-partitions/)**
 

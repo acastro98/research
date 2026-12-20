@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{Fourier zeros and the restricted~sparse~ruler~constant}{\ResearchAdrian}{Fourier zeros and restricted rulers}{Additive combinatorics}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\fhat}{\varphi}
+\DeclareMathOperator{\sinc}{sinc}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\st}{\ast}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\ResearchOpening
+
+\begin{abstract}
+Let $F(N)$ be the minimum number of marks in $\{0,\ldots,N\}$ that measure every integer distance through $N$. We prove $\inf_{N\ge1} F(N)^2/N>1949/800=2.43625$, improving the lower bound $2.4361$ in the first version. We also exclude all positive measures on $[0,1]$ of squared mass at most $1949/800$ whose difference measure dominates length on $[-1,1]$. A logarithmic change of variable controls the motion of complex Fourier zeros. The coefficients used to separate the vanishing factors depend on the same distribution of excess distances as the predicted motions. An integer certificate verifies strict inequalities on 182 closed rectangles for every choice of factors. The exact limiting constant remains open.
+\end{abstract}
+
+\section{The bound}
+
+The marks $0,1,3,7,8$ measure all distances from $1$ to $8$. The distances from $0$ give $1,3,7,8$, those from $1$ add $2,6$, and those from $3$ supply $4,5$. Several pairs give the same distance. How much repeated coverage is unavoidable on a long ruler?
+
+A restricted ruler of span $N$ is a set $A\subseteq\{0,\ldots,N\}$ with $\{0,\ldots,N\}\subseteq A-A$. For $N\ge1$ it contains both endpoints. Let $F(N)$ be the least possible $|A|$. Erd\H{o}s and G\'al~\cite{EG} stated the existence of
+\[
+ c=\lim_{N\to\infty}F(N)/\sqrt N .
+\]
+For a proof see~\cite[Theorem 5.1]{Transfer}. Erd\H{o}s Problem~170 asks for the value of $c$~\cite{EP}. Throughout, terminating decimals denote rational numbers.
+
+\begin{theorem}\label{thm:main}
+Put $R=1949/800=2.43625$. Denote by $\Leb$ length on $[-1,1]$, extended by zero, and write $\widetilde\mu(E)=\mu(-E)$.
+\begin{enumerate}
+\item Every finite nonnegative Borel measure $\mu$ on $[0,1]$ with $\mu*\widetilde\mu\ge\Leb$ satisfies $\mu([0,1])^2>R$.
+\item Every restricted ruler of positive integer span $N$ satisfies $800|A|^2\ge1949N+1$.
+\item In fact $c^2\ge\inf_{N\ge1} F(N)^2/N>R$. Hence $c>1.56084912787879$.
+\end{enumerate}
+\end{theorem}
+
+Part~2 alone would allow the squared ratios to approach $R$. Compactness and part~1 exclude this possibility without evaluating the extra gap. The proof uses a computer-assisted lemma in Section~\ref{sec:finite}. Its verification requires only integer arithmetic. The argument for the uniform bound is independent of the existence theorem and of the construction used for comparison.
+
+\subsection{Comparison and scope}
+
+Write $\sinc z=\sin(z)/z$, with $\sinc 0=1$. Leech's Fourier argument~\cite{Leech} gives the squared lower bound $K=2-2\min_{u\in\R}\sinc u=2.43446725\ldots$. Bernshteyn and Tait~\cite{BT} showed that the asymptotic squared cost is strictly greater than $K$ even for unrestricted difference bases. In the restricted problem Uyar~\cite[Theorem 1.1]{Uyar} obtains $2.43470$, and Patel~\cite[Theorem~1]{Patel} proves the strict finite bound with $2.43471$. Patel allows diameter up to $1.00025$ in the measure estimate. We require the marks to lie in the prescribed unit interval. The results here concern ordinary rulers, with no deletion or multiplicity requirements.
+
+Yang and Liao~\cite{YL} report the larger value $2.4421$. The passage from their (4.3) to (4.4) requires a nonnegative autocorrelation factor dominated by a specified measure. Positivity of the residual autocorrelation does not ensure this. See the counterexample in~\cite[Section 7.5]{Transfer} and the test in~\cite[Section 5.1]{Uyar}. We use neither that inference nor the reported bound.
+
+The transfer theorem in~\cite[Theorems 1.1 and 5.1]{Transfer} identifies $c$ with the least mass of a measure as in part~1. See also the finite profile method of Eriksson~\cite{Eriksson}. An effective series for the optimum is given in~\cite[Section 6]{Transfer}. The first version of the present paper~\cite{Vone} gave the strict lower endpoint $2.4361$. Keeping the same upper comparison from Section~\ref{sec:upper}, we now have
+\begin{equation}\label{eq:bracket}
+ 2.43625<c^2<2.436776637802093.
+\end{equation}
+The width in squared units falls from $0.000676637802093$ to $0.000526637802093$. The right inequality uses the forward transfer.
+
+\subsection{What changes in the proof}
+
+The complex-zero argument of~\cite[Theorem 7.4]{Transfer} places zeros of the difference transform in disks. At each zero one of two Fourier factors vanishes. Short binary prefixes can settle many choices of factors at once. The general estimate there is $K+1/20000$ in squared units. A stronger estimate under reflection symmetry would require an additional hypothesis.
+
+In~\cite{Vone} the linear parts of the displacements were kept together as expectations under one probability law. Two moments selected the disk parameters. At the higher mass even a necessary bound for one of the old disks fails on the relaxed class of laws (Section~\ref{sec:substitution}). Two changes allow a new certificate. First, the change of variable in Section~\ref{sec:zeros} cancels the leading growing exponential in a derivative estimate and gives a useful centre for the quadratic term. Second, the same law can determine coefficients of a separating inequality. We charge for the error in these adjustments while preserving a test linear in the law at each fixed mark. After the law is fixed, the coefficients stay constant as the mark varies. This order of choices is the content of Section~\ref{sec:separator}.
+
+\section{A probability law for the excess differences}\label{sec:prob}
+
+For both applications we use the constants
+\begin{equation}\label{eq:constants}
+ \theta=4.478,\quad L=1.002,\quad s=0.895,\quad
+ \kappa=1-\theta^2/6000000 .
+\end{equation}
+Let $p$ be a probability on $[0,1]$ with transform
+$\fhat(z)=\int e^{\ii zx}\dd p(x)$, $z\in\C$. Consider an even entire function $\tau$ that is real at $\theta$, satisfies $\tau(0)=1$ and $|\tau(\theta)|\ge\kappa$, and has no zero in the open upper half-plane. We will exclude the identity
+\begin{equation}\label{eq:product}
+ G(z)=R\tau(z)^2\fhat(z)\fhat(-z)
+     =2\sinc z+\int_{-L}^L\cos(zt)\dd H(t)
+\end{equation}
+for any even nonnegative Borel measure $H$ on $[-L,L]$ of mass $R-2$. In particular the interval $[0,1]$ for $p$ stays fixed while differences in the excess measure may have magnitude slightly larger than one.
+
+Put
+\[
+ d_z(t)=1-\cos(zt),\qquad B(z)=R-2+2\sinc z,\qquad
+ \delta=B(\theta),\qquad D=\frac{\sqrt{\delta/R}}{\kappa}.
+\]
+Here $0.0018344<\delta<0.0018345$, for example by the alternating series for sine through degree 25 with the next term as error. The identity~\eqref{eq:product} gives $G(z)=B(z)-\int d_z\dd H$. In particular
+\begin{equation}\label{eq:theta}
+ G(\theta)=R\tau(\theta)^2|\fhat(\theta)|^2,\qquad
+ \int d_\theta\dd H+G(\theta)=\delta .
+\end{equation}
+On the disjoint union $\mathcal T=(0,L]\sqcup\{\st\}$ form a probability $\nu$. Its part on $(0,L]$ is the image of $d_\theta H/\delta$ by $t\mapsto |t|$, and its mass $\sigma$ at $\st$ is $G(\theta)/\delta$. An atom of $H$ at zero carries no weight. For $0<t\le L$ define
+\begin{equation}\label{eq:loss}
+ U(z,t)=\delta\,\frac{d_z(t)}{d_\theta(t)},\qquad
+ h_\omega(t)=\left(\frac{\theta}{\omega}\right)^2
+                  \frac{d_\omega(t)}{d_\theta(t)}
+ \quad(\omega=25,57).
+\end{equation}
+Give all three functions value zero at $\st$. The denominator is positive on $(0,L]$ since $\theta L<2\pi$. Removing the common factor $t^2$ gives continuous extensions at zero and bounds, locally uniform in $z$, for the first two $z$-derivatives of $U$. Thus
+\begin{equation}\label{eq:G}
+ G(z)=B(z)-\E_\nu U(z,t),\qquad
+ |\fhat(\theta)|\le D\sqrt{\sigma}.
+\end{equation}
+We will use only the two coordinates
+\begin{equation}\label{eq:coords}
+ \xi=(\E_\nu h_{25},\E_\nu h_{57})
+\end{equation}
+to select a rectangle of parameters. Within each rectangle every probability on $\mathcal T$ with these mean constraints is allowed. In particular we need no inverse assumption that a proposed excess itself has a prescribed positive convolution factor.
+
+\begin{lemma}\label{lem:range}
+Both coordinates in~\eqref{eq:coords} lie in $[0,1]$.
+\end{lemma}
+\begin{proof}
+Set $a=\theta/\omega\le1/2$, $y=\omega t/2$ and $x=ay$. We have $0\le x\le 5\pi/6$. We claim $a|\sin y|\le\sin x$. If $y\le\pi/2$, apply concavity of sine on $[0,\pi/2]$. If $y>\pi/2$ and $x\le\pi/2$, use $a\le\sin(a\pi/2)\le\sin x$. For $x\ge\pi/2$ use $\sin x\ge1/2$. Squaring proves $a^2d_\omega(t)\le d_\theta(t)$. The isolated point contributes zero.
+\end{proof}
+
+\subsection{Why replacing the threshold alone fails}\label{sec:substitution}
+
+For a trial squared mass $R_0$, let $B_0(z)=R_0-2+2\sinc z$. Put half the probability at $t_0=0.023$ and half at $\st$. This gives
+\[
+ 0.486805062\le\xi_1\le0.486805063,\qquad
+ 0.432748264\le\xi_2\le0.432748265 .
+\]
+In the first certificate~\cite{Vone}, rectangle 52 and disk 7 (both indexed from zero) have the data
+\begin{align*}
+ I&=[0.3745,0.5]\times[0.3745,0.43725],\\
+ w&=54.951286549+2.903989500\ii,\qquad
+ b=0.012487795+0.330841589\ii .
+\end{align*}
+The required bound on $|G(w)/b|$ is $0.043658152$ throughout $I$. Put $A_0=B_0(\theta)/(2d_\theta(t_0))$ and split mass $A_0$ equally at $\pm t_0$, placing the remaining excess $R_0-2-A_0$ at zero. This excess is nonnegative in both rows below. The transform $G(z)=B_0(z)-A_0d_z(t_0)$ satisfies $G(\theta)=B_0(\theta)/2$ and gives exactly the chosen law. Enclosing the displayed expressions gives
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ R_0 & A_0 & |G(w)/b|\\ \hline
+ 2.4361 &[0.158933882,0.158933883]&[0.022069851,0.022069852]\\
+ 2.43625&[0.173086975,0.173086976]&[0.051491376,0.051491377].
+\end{array}
+\]
+
+Even $G(x)>1/2000$ for every real $x$ in both cases. For $|x|\ge32$ use $R_0-2-2A_0-1/16$. On $[0,32]$, the second moment gives $|G''|\le2/3+R_0-2<2$. The linear interpolation error on an interval of length $1/32$ is therefore at most $1/4096$. The program \texttt{anc/reuse.py} verifies all 1\,025 endpoint values above $1/2000+1/4096$ and the enclosures above by the arithmetic of Section~\ref{sec:arithmetic}. Evenness handles negative arguments.
+
+Thus the old disk bound fails for the new mass on the class for which it was required. This example makes no assertion that $G$ has a supported positive factor. Recalibration or a different test remains possible.
+
+\section{Motion of the Fourier zeros}\label{sec:zeros}
+
+Fix a closed rectangle for $\xi$. A window consists of a centre $w$, a nonzero complex number $b$ and the positive bounds specified below. Under the representation~\eqref{eq:product} write
+\begin{equation}\label{eq:beta}
+ \beta(t)=\frac{U(w,t)-B(w)}b,\qquad
+ \gamma(t)=1+\frac{\partial_z U(w,t)-B'(w)}b,\qquad
+ m=\E_\nu\beta .
+\end{equation}
+Thus $m=-G(w)/b$ and $\E_\nu\gamma=1-G'(w)/b$. The finite tests require
+\begin{equation}\label{eq:caps}
+ |m|\le a,\qquad |\Re m|\le p_0,\qquad |\E_\nu\gamma|\le g
+\end{equation}
+for every law with its two means in the rectangle. In particular these are bounds on averages. An individual value of $|\beta(t)|$ can exceed $a$.
+
+\subsection{Combining the derivatives}
+
+The growing exponential in $\sin(w+v)$ is proportional to $e^{-\ii v}$. Put $1-\ii u=e^{-\ii v}$. This exponential is affine in $u$, and two differentiations in the new variable bring in $G''+\ii G'$. We first bound this combination on $|v|\le r$ with $0<r<\Im w$.
+
+Write $P=\Im w+r$, $b_0=\Im w-r$ and $Z=|w|-r$. For $z=w+v$, the identity
+\[
+ B''(z)+\ii B'(z)
+ =2\ii e^{\ii z}/z-2B'(z)/z-2\ii\sin(z)/z^2
+\]
+gives the bound
+\[
+ M_B=2e^{-b_0}/Z+(6+4/Z)\cosh(P)/Z^2,
+\]
+since $|\cos z|,|\sin z|\le\cosh(\Im z)$. The function
+$d(t)=\delta t^2/d_\theta(t)$ increases on $(0,L]$. Indeed it is a constant multiple of $(\sin y/y)^{-2}$ for $y=\theta t/2<\pi$ and $(y\cos y-\sin y)'=-y\sin y$.
+
+Use the successive intervals cut out by
+\[
+ 0,\quad 0.168,\quad 0.35,\quad 0.55,\quad 0.75,\quad 0.875,\quad 1.002 .
+\]
+On the first interval with upper endpoint $h$,
+$|\sin(zt)|\le |z|t\cosh(Pt)$ by integration along a segment. Hence
+$|U''+\ii U'|\le d(h)(1+|w|+r)\cosh(Ph)$, with differentiation in $z$.
+On each later interval $[h,H_1]$ use
+\begin{align*}
+ U''+\ii U'&=\tfrac12 d(t)\big((1+1/t)e^{\ii zt}+(1-1/t)e^{-\ii zt}\big),\\
+ |U''+\ii U'|&\le\tfrac12 d(H_1)\big((1+1/h)e^{-b_0 h}
+       +\max\{|1-1/h|,|1-1/H_1|\}e^{P H_1}\big).
+\end{align*}
+In particular the coefficient of the growing exponential vanishes at $t=1$. At $\st$ the derivatives of $U$ are zero. With $M_U$ the maximum of these six bounds,
+\begin{equation}\label{eq:curvature}
+ \left|\frac{G''(z)+\ii G'(z)}{b}\right|\le M,\qquad
+ M=\frac{M_B+M_U}{|b|}.
+\end{equation}
+
+\begin{lemma}\label{lem:motion}
+Assume~\eqref{eq:caps}, $0<\rho<1$, $0<r<\Im w$ and $(1-\rho)e^r>1$. Write $J=M/(1-\rho)$. Suppose
+\begin{equation}\label{eq:contract}
+ g+J\rho<1,\qquad g\rho+J\rho^2/2\le\eta,\qquad a+\eta<\rho .
+\end{equation}
+There is a $u$ with $|u|\le\rho$ and $|u-m|\le\eta$ for which
+\[
+ v(u)=\ii\log(1-\ii u),\qquad |v(u)|<r,\qquad G(w+v(u))=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the principal logarithm. Its argument lies in the right half-plane. Integrating $v'(u)=1/(1-\ii u)$ from $0$ to $u$ gives $|v(u)|\le-\log(1-\rho)<r$. Put
+\[
+ T(u)=u-G(w+v(u))/b .
+\]
+Then $T(0)=m$, $T'(0)=\E_\nu\gamma$ and
+\[
+ T''(u)=-\frac{(G''+\ii G')(w+v(u))}{b(1-\ii u)^2}.
+\]
+Along a segment,~\eqref{eq:curvature} yields
+\[
+ |T'(u)|\le g+M|u|\int_0^1(1-t\rho)^{-2}\dd t=g+J|u|.
+\]
+A second integration gives $|T(u)-m|\le g|u|+J|u|^2/2$. By~\eqref{eq:contract}, $T$ maps the closed disk into itself and has Lipschitz constant at most $g+J\rho<1$. Its fixed point has the required properties.
+\end{proof}
+
+\subsection{The square of the displacement}
+
+The real-part bound in~\eqref{eq:caps} makes the quadratic correction smaller for some windows. Put $P_0=p_0+\eta$ and take
+\begin{equation}\label{eq:shift}
+ (h_0,R_2)=
+ \begin{cases}
+ ((\rho^2+P_0^2)/2,\,(\rho^2+3P_0^2)/2),&3P_0^2<\rho^2,\\
+ (0,\rho^2),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Then $|u^2+h_0|\le R_2$. In the first case $|\Re u|\le P_0$ and $R_2=h_0+P_0^2$. If $|u|\le P_0$, the triangle inequality suffices. For $P_0^2\le|u|^2\le\rho^2$ use
+\[
+ |u^2+h_0|^2=(|u|^2-h_0)^2+4h_0(\Re u)^2
+ \le (h_0-P_0^2)^2+4h_0P_0^2=R_2^2 .
+\]
+The second case in~\eqref{eq:shift} follows from $|u|\le\rho$.
+
+\section{Separating the vanishing factors}\label{sec:separator}
+
+\subsection{Two orientations for each window}
+
+For every selected window, take a zero from Lemma~\ref{lem:motion}. It is in the open upper half-plane. Since $\tau$ has no zero there, at least one of $\fhat(-w-v(u))$ and $\fhat(w+v(u))$ vanishes by~\eqref{eq:product}. Choose bit $1$ in the first case and bit $0$ in the second, allowing either when both vanish. Distinct windows need not give distinct zeros.
+
+Reflecting $p$ by $x\mapsto1-x$ replaces $\fhat(z)$ by $e^{\ii z}\fhat(-z)$. The product, excess and lag law are unchanged. This swaps the two factors in every window, so it suffices to treat words beginning in $1$. Set
+\[
+ y=x-s\quad\text{for bit 1},\qquad y=1-x-s\quad\text{for bit 0}.
+\]
+In each case $|y|\le s$. With
+\begin{equation}\label{eq:wave}
+ f=e^{-\ii yw},\quad q=-\ii yf,\quad T_2=\tfrac12 y(1-y)f,\quad
+ X=f e^{-\ii yv(u)}
+\end{equation}
+we have $\E_p X=0$, since the integral is the chosen vanishing transform times a nonzero constant.
+
+\begin{lemma}\label{lem:wave}
+Take $b_2\ge R_2+193\rho^3/(200(1-\rho))$. Put
+\begin{equation}\label{eq:error}
+ F=f-h_0 T_2,\qquad e=\eta|q|+b_2|T_2|,\qquad A=e+a|q| .
+\end{equation}
+For every mark $x\in[0,1]$,
+\begin{equation}\label{eq:approx}
+ |X-(F+qm)|\le e,\qquad |X-F|\le A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand $e^{-\ii yv(u)}=(1-\ii u)^y$ in the unit disk. The first three terms of $X$ are $f+qu+T_2u^2$. The ratio of the absolute third-degree coefficient to the absolute second-degree coefficient is $|y-2|/3\le193/200$. Subsequent ratios are at most one since $|y|<1$. If $T_2=0$, the expansion terminates. Thus the tail has modulus at most $|T_2|193\rho^3/(200(1-\rho))$. Apply $|u^2+h_0|\le R_2$, $|u-m|\le\eta$ and $|m|\le a$.
+\end{proof}
+
+\subsection{Coefficients chosen from one law}
+
+Restore indices $j=1,\ldots,n$ for an initial segment of the windows. The symbols $F_j,A_j$ in~\eqref{eq:error} denote functions of a mark, distinct from the minimum $F(N)$ and a set of marks. Let $k\ge0$ satisfy $2-k\sigma>0$ for every law in the rectangle. Define
+\[
+ Z_0=k\sigma-1,\quad d_0=1,\qquad
+ Z_l=m_l,\quad d_l=a_l\quad(1\le l\le n).
+\]
+Thus $|Z_l|\le d_l$ including at $\sigma=0$. Given fixed complex coefficients $C,c_j,u_{lj}$, set
+\begin{equation}\label{eq:adjust}
+ V_j=\sum_{l=0}^n u_{lj}Z_l,\qquad
+ D_j=\sum_{l=0}^n |u_{lj}|d_l .
+\end{equation}
+For the actual law we have $|V_j|\le D_j$. We will multiply the exact vanishing mode by $c_j+V_j$. In the term with $c_j$ we retain the linear prediction $q_jm_j$. In the term with $V_j$ we pay for the entire error relative to $F_j$. This keeps the signed expression affine in the law.
+
+\begin{proposition}\label{prop:test}
+Suppose a finite family of closed rectangles covers the possible pairs $\xi$. On each rectangle take $d\ge1$ windows satisfying the hypotheses of Lemma~\ref{lem:motion} for all laws there, with $b_2$ as in Lemma~\ref{lem:wave}. For each binary word of length $d$ starting in $1$, suppose a prefix of length $n$ has parameters as above such that for every law in the rectangle and every $x\in[0,1]$,
+\begin{equation}\label{eq:sep}
+\begin{split}
+ \Re\left(Ce^{\ii\theta x}+
+    \sum_{j=1}^n\big[c_j(F_j+q_jm_j)+V_jF_j\big]\right)
+ &>\sum_{j=1}^n\big(|c_j|e_j+D_j A_j\big)\\
+ &\quad+|C|D\sqrt{\sigma}.
+\end{split}
+\end{equation}
+Then~\eqref{eq:product} is impossible.
+\end{proposition}
+
+\begin{proof}
+Assume the product identity and fix its actual law. Take a rectangle containing its means and obtain the zeros and their orientations, reflecting all marks if necessary. Choose a certified prefix of this word. By~\eqref{eq:approx} the real part of $(c_j+V_j)X_j$ is at least that of $c_j(F_j+q_jm_j)+V_j F_j$ minus $|c_j|e_j+D_jA_j$. Consequently
+\[
+ \Re\left(Ce^{\ii\theta x}+\sum_{j=1}^n(c_j+V_j)X_j\right)
+ >|C|D\sqrt{\sigma}.
+\]
+The word and the $V_j$ are fixed when integrating in $x$ against $p$. All modal integrals vanish. The remaining real part is at most $|C|D\sqrt{\sigma}$ by~\eqref{eq:G}, a contradiction. A prefix works for every completion because the unused coefficients are zero.
+\end{proof}
+
+\section{An integer certificate on full intervals}\label{sec:finite}
+
+\begin{lemma}[Computer-assisted]\label{lem:cert}
+For $R=1949/800$ and the constants in~\eqref{eq:constants} the hypotheses of Proposition~\ref{prop:test} hold.
+\end{lemma}
+
+The proof of this lemma runs through Section~\ref{sec:replay}. We give the continuous enclosures and the exact tests used in the program. The input supplies candidate witnesses. The inequalities, including those for every window, are verified afresh.
+
+\subsection{Data and coverage}
+
+Write $S=10^9$ and $\eps=20/S$. The file \texttt{anc/data.json} contains 182 records. Each has the ordered fields
+\[
+ [243625000,\ \ell,\ u^+,\ \mathcal W,\ k,\ \mathcal T_{\rm sign}] .
+\]
+The first integer is $10^8 R$. Divide the two pairs of rectangle endpoints $\ell,u^+$ and each row of $\mathcal W$ by $S$. The latter gives, in order,
+\[
+ (\Re w,\Im w,\Re b,\Im b,a,g,p_0,\rho,r).
+\]
+The multiplier $k$ is an unscaled nonnegative integer. The keys of $\mathcal T_{\rm sign}$ are binary prefixes starting with $1$. A prefix of length $n$ has the entry
+\[
+ \big[[c_1,\ldots,c_n,C],\,Y,\,[(l,[u_{l1},u_{l2},\ldots]),\ldots],\,\mu_0\big].
+\]
+Complex numbers are stored as pairs with the real part first. Divide the components, the positive tangent parameter $Y$ and the positive lower score $\mu_0$ by $S$. The feature numbers $0\le l\le n$ are unscaled. Missing coefficients are zero. In case of repetition, sum the coefficients and charge the separate norms, which suffices by the triangle inequality. The parser checks integer types, dimensions, signs, ranges and uniqueness of keys.
+
+Use the square $[-0.002,1.002]^2$, which contains every possible $\xi$ by Lemma~\ref{lem:range}. Cut the first axis at both ends and every intermediate rectangle endpoint. On each closed slab, use only rectangles spanning the entire slab. Merge their sorted second-coordinate intervals and require coverage from the bottom to the top of the square. Equality of successive endpoints is allowed. This proves coverage at the edges as well.
+
+For $d$ windows, the prefix of length $n$ with integer value $v$ covers the half-open integer interval $[2^{d-n}v,2^{d-n}(v+1))$. Require the intervals to abut and partition $[2^{d-1},2^d)$. Separately, starting at $1$, accept a listed prefix only after its test passes. Otherwise visit both children, failing if length $d$ was reached. The visited leaves must equal the supplied list. This includes, for instance, a change of orientation only at the last window.
+
+\subsection{Polynomial enclosures with shared weights}\label{sec:controls}
+
+Let $0\le v\le1$ and write $P_{d,i}(v)=\binom di v^i(1-v)^{d-i}$. These weights are nonnegative and sum to one. The binomial theorem gives
+\begin{equation}\label{eq:bern}
+ v^k=\sum_{i=k}^d \frac{\binom ik}{\binom dk}P_{d,i}(v)
+ \quad(0\le k\le d).
+\end{equation}
+On a cell $y=a_0+hv$ enclose, for $m=0,1,2$ as needed, the functions $y^m e^{zy}$. Use the degree-$d$ polynomial
+\[
+ (a_0+hv)^m e^{za_0}
+ \sum_{k=0}^{d-m}\frac{(zh)^k v^k}{k!}.
+\]
+The integral remainder for the exponential, along the real parameter $v$, has modulus after multiplication by $|y|^m$ at most
+\begin{equation}\label{eq:tail}
+ M_m \frac{|zh|^{d-m+1}}{(d-m+1)!}\,v^{d-m+1},\qquad
+ M_m=\max_y|y|^m\,\max_y|e^{zy}|.
+\end{equation}
+Both maxima may be taken over the endpoints of the entire real interval. Convert the polynomial to controls by~\eqref{eq:bern}. For $m=0,1$ put the error radius in~\eqref{eq:tail}, without the power of $v$, on just the last control, since $P_{d,d}=v^d$. For $m=2$ put it on every control.
+
+More explicitly, for each fixed $v$ one can choose points in the indicated disks whose weighted average is the exact function value. For the last-control rule take the actual remainder divided by $v^d$ there when $v>0$, and zero when $v=0$. For the uniform rule add the same remainder to all controls. The representatives can vary with $v$. The weights are identical for the different functions.
+
+\paragraph{Lag controls.}
+Use 144 equal cells of $[0,L]$ and $d=16$. Apply the construction with both exponents $\pm\ii z$ to $d_z(t)$ and $t\sin(zt)$. For the first cell, controls 0 and 1 vanish exactly in these two combinations, since both their constant and linear terms vanish. No tail has been placed there. Drop these two controls for every numerator and for $d_\theta$. For the latter use real enclosures, all strictly positive at the remaining controls.
+
+For any $t>0$, let $P_i$ denote the local Bernstein weights and $d_i$ the actual denominator controls just constructed. For simultaneous numerator controls $n_i$ the identity
+\begin{equation}\label{eq:normalize}
+ \frac{\sum_i P_i n_i}{\sum_i P_i d_i}
+ =\sum_{d_i>0}\frac{P_i d_i}{\sum_kP_k d_k}\,\frac{n_i}{d_i}
+\end{equation}
+uses the same new weights for the two real coordinates, every displacement and every derivative. The denominator is positive, including arbitrarily close to zero. This last assertion needs no uniform lower bound on $d_\theta(t)$ as $t\downarrow0$.
+
+Apply~\eqref{eq:beta} to these controls, using
+$U'(w,t)=\delta t\sin(wt)/d_\theta(t)$. Add the extra column with $h_{25}=h_{57}=U=U'=0$, so that $\beta=-B(w)/b$ and $\gamma=1-B'(w)/b$. The indicator of $\st$ is exactly one there and zero elsewhere. In total there are $144\cdot17-2+1=2447$ columns. Averages with respect to $\nu$ lie in the same convex enclosure. Indeed, the convex hull of this finite union of compact control boxes is compact, and every barycentre belongs to it. This argument also handles atoms and avoids any selection requirement for the representatives.
+
+\paragraph{Mark controls.}
+Use 168 equal cells of $[0,1]$ and $d=14$. Apply the same construction to $e^{\ii\theta x}$ and, on $[-s,1-s]$, to $f_j,y_j f_j,y_j^2 f_j$. For bit $0$ reverse both cell number and control number, using $P_{d,i}(1-v)=P_{d,d-i}(v)$. Thus all terms at a given $x$ use common weights. Form $q_j,T_{2j},F_j$ by linear combinations of the representatives at each control. These need not be literal powers times one common exponential at a control point. After averaging they reproduce the exact functions. The triangle inequality bounds $e_j,A_j$ at the mark by the corresponding weighted sums of upper control bounds. Once the law is fixed, strict lower bounds for~\eqref{eq:sep} at all 2\,520 controls therefore suffice.
+
+\subsection{Enclosure arithmetic and scalar tests}\label{sec:arithmetic}
+
+In \texttt{anc/integer/balls.py} a triple $(x,y,e)$ denotes a complex disk with centre $(x+\ii y)/Q$, radius $e/Q$ and $Q=10^{38}$. Integer square root of $x^2+y^2$ rounded down and the next integer bound the length of the centre in grid units. For the disk, subtract or add $e$ as appropriate. Addition adds radii. For $|A-a|\le e_a$ and $|B-b|\le e_b<|b|$, use
+\[
+ |AB-ab|\le |a|e_b+e_a(|b|+e_b),\qquad
+ \left|\frac AB-\frac ab\right|\le\frac{e_a+|a/b|e_b}{|b|-e_b}.
+\]
+Rounding both coordinates down costs less than two grid units in modulus. Include this allowance also when bounding the midpoint quotient $|a/b|$. Check every divisor for a strictly positive lower bound in modulus. A known real value can be projected to the real axis with unchanged radius. Upper bounds on positive square roots use the upper endpoint and integer square root with one added.
+
+For exponentials halve repeatedly until the modulus is at most $1/2$. Evaluate through degree 40 by Horner's rule, enlarge by $2/41!$ and square back. The enlargement follows from the Taylor remainder and $e^{1/2}<2$. Use exponential formulas for sine, cosine and hyperbolic cosine. All radius allowances are rounded upwards. For example, the ceiling of a rational $a/b$ with $b>0$ is $-\lfloor-a/b\rfloor$.
+
+The verifier evaluates~\eqref{eq:curvature} outwards and uses an upper bound on $g\rho+M(e^r-1-r)$ rounded up to a multiple of $1/S$ for $\eta$. This is a choice of parameter. The program checks $(1-\rho)e^r>1$ and all three inequalities in~\eqref{eq:contract} directly. It then uses the exact branch of~\eqref{eq:shift}. Both possible centres $h_0$ are represented exactly since $2S^2$ divides $Q$. For $b_2$ it rounds the upper enclosure of the bound in Lemma~\ref{lem:wave} up to the $1/S$ grid.
+
+Write a hat for a rounded control on that grid. Verify that every point of the relevant disk is within $\eps$ of the rounded value in complex modulus. Real coordinates use real projections. The isolated indicator is exact. After enlargement by $\eps$, the control ranges for $\xi_1,\xi_2$ are respectively
+\[
+ [-6206,1000000019]/S,\qquad [-38025,1000000019]/S.
+\]
+We retain these full ranges. Both fit in the certified square.
+
+\subsection{Positive expectations on the lag columns}\label{sec:planes}
+
+For a rectangle with endpoints $\ell_i,u_i^+$ now in physical units, set $H_1=h_{25}, H_2=h_{57}$ in this subsection. To certify a positive expectation of a real vector $W$ under the common control weights, find two slopes $\lambda_i$ such that at \emph{every} lag column
+\begin{equation}\label{eq:affine}
+ W+\sum_{i=1}^2\lambda_i(z_i-\widehat H_i)>0,\qquad
+ z_i=\begin{cases}\ell_i-\eps,&\lambda_i\ge0,\\ u_i^++\eps,&\lambda_i<0.\end{cases}
+\end{equation}
+The average of each correction is nonpositive, since the rounded means lie within the enlarged rectangle. Slopes may differ between tests. A proposed pair only succeeds if all the integer comparisons pass.
+
+Apply~\eqref{eq:affine} to $2-k{\bf1}_{\st}$ and $p_0-\eps\pm\Re\widehat\beta$. To bound a mean modulus in~\eqref{eq:caps}, use 40 unit directions given by
+\[
+ \left(\frac{100-j^2}{100+j^2},\frac{20j}{100+j^2}\right)
+ \quad(0\le j<10)
+\]
+and their quarter turns. The angles in the first quadrant are $2\arctan(j/10)$, with the next quadrant starting at $2\arctan(1)$. Adjacent gaps are at most $0.2$ radians. A nearest projection captures at least $\cos(0.1)\ge199/200$ of the modulus. For each direction use~\eqref{eq:affine} to show the projection of the rounded mean plus $\eps$ is below $199/200$ times the proposed cap, $a$ for $\beta$ and $g$ for $\gamma$. This proves the caps on the true means.
+
+\subsection{The comparison at one mark control}\label{sec:charges}
+
+Fix a prefix and one mark control. Each term below is in physical units. Use $B_q$ equal to the ceiling of a norm bound on $|q|$ on the $1/S$ grid plus $\eps$, and $B_F$ an upper bound on $|\widehat F|$. Both $|q|$ and $|\widehat q|$ are at most $B_q$. Let $\bar e$ be the sum of the upper bounds for $|q|,|T_2|$ rounded up to multiples of $1/S$ and multiplied by $\eta,b_2$ respectively. Put $\bar A=\bar e+a B_q$.
+
+Let $\widehat m_j$ denote the average of $\widehat\beta_j$ under the same weights that represent the law. In particular $|\widehat m_j-m_j|\le\eps$. The product estimates are
+\begin{align}
+ |q_j m_j-\widehat q_j\widehat m_j|
+     &\le\eps a_j+B_{q,j}\eps,\label{eq:charges}\\
+ |F_j m_l-\widehat F_j\widehat m_l|
+     &\le\eps a_l+B_{F,j}\eps,\qquad
+ |F_j Z_0-\widehat F_j Z_0|\le\eps .\notag
+\end{align}
+For example, split the first difference as $(q_j-\widehat q_j)m_j+\widehat q_j(m_j-\widehat m_j)$. Use the cap at the true mean in the first term. Applying the same cap to $\beta_j$ at an individual column could give a false inequality. See also the pointwise interpretation in Section~\ref{sec:formal}.
+
+\paragraph{Affine test.}
+Since $Y>0$ the inequality $\sqrt\sigma\le Y/2+\sigma/(2Y)$ follows by squaring $\sqrt\sigma-Y$. Form a real column vector $W$, writing $P_\theta=e^{\ii\theta x}$ for the real-frequency wave. Begin with
+\[
+ \Re(C\widehat P_\theta)-|C|\eps-\mu_0
+ -|C|D\left(Y/2+{\bf1}_\st/(2Y)\right).
+\]
+For each $j$ add
+\[
+ \Re(c_j\widehat F_j+c_j\widehat q_j\widehat\beta_j)
+ -|c_j|(\eps+\bar e_j+\eps a_j+B_{q,j}\eps).
+\]
+For the adjustment with index $0$ add
+\[
+ \Re(u_{0j}\widehat F_j)(k{\bf1}_\st-1)
+ -|u_{0j}|(\eps+\bar A_j).
+\]
+For each adjustment with $l>0$ add
+\[
+ \Re(u_{lj}\widehat F_j\widehat\beta_l)
+ -|u_{lj}|(\eps a_l+B_{F,j}\eps+a_l\bar A_j).
+\]
+A multiplier $v+\ii w'$ contributes $v,-w'$ to the two real coordinates of a predictor. On averaging, the signed terms give the rounded version of~\eqref{eq:sep}. The subtractions cover all rounding errors by~\eqref{eq:charges}, both approximation costs and the price of the real frequency. Thus positivity by~\eqref{eq:affine} proves a surplus greater than $\mu_0$.
+
+\paragraph{Direct test.}
+Before trying slopes the verifier can pay the full price $|C|D$ and use the true mean caps directly. Replace the signed nominal predictor product by $-|c_j|B_{q,j}a_j$ and omit its debit $|c_j|B_{q,j}\eps$. For the slack adjustment replace the signed term by $-|\Re(u_{0j}\widehat F_j)|$, since $Z_0$ is real with modulus at most one. For each positive index substitute $-|u_{lj}|B_{F,j}a_l$ for the signed product and omit $|u_{lj}|B_{F,j}\eps$. Retain all other debits, including the mark rounding terms. Positivity of this scalar also suffices. Both tests give the same conclusion with the same $C,c_j,u_{lj}$, so they can be mixed among the controls of a cell.
+
+\paragraph{Integer units.}
+After converting controls to the $1/S$ grid use an upper integer norm $\lfloor\sqrt{x^2+y^2}\rfloor+1$ for any scaled complex pair in a cost. Round the factors $D$, $DY/2$, $D/(2Y)$ up to the $1/S^2$ grid before multiplying by the norm of $C$. All comparisons for the separator use units of $S^{-3}$, with a ceiling for the debit $|u_{lj}|a_l\bar A_j$ if needed. The correction slopes in~\eqref{eq:affine} and the enlarged endpoints are scaled consistently. This construction allows arbitrary real control representatives in the enclosing disks. The representatives may vary with the mark and the slopes may vary with its control. Neither enters the coefficients of the final integral.
+
+\subsection{Exact sign checks and replay}\label{sec:replay}
+
+The program \texttt{anc/integer/dual.py} proposes integer slopes by successively imposing violated constraints in two variables. For speed encode a vector $v$ as $\sum_i v_i B_0^i$ with $B_0=2^{144}$. This commutes with integer linear combinations, also for signed entries. To pack the input, add a uniform bound on the absolute entries, place the resulting unsigned digits, then subtract the encoded constant. For every sum and scalar multiple carry a separate bound on the largest absolute component using the triangle inequality.
+
+At the final sign check require this bound to be strictly below $B_0/2$, including both slope terms. Adding $B_0/2-1$ in every position produces digits between 0 and $B_0-2$, with no carries or borrows. The high bit of each digit is set exactly when its original signed value was strictly positive. A single mask tests all these bits. The column permutation is common to all vectors and leaves $\st$ last.
+
+The primary calculation uses \texttt{anc/verify.py}, \texttt{anc/data.json} and the five files in \texttt{anc/integer/}. From the source root run
+\begin{center}
+\texttt{python3.11 -IBS anc/verify.py}
+\end{center}
+Require zero exit status and the line \texttt{PASS complete integer R = 1949/800 182}. The input has 1\,828\,892 bytes and SHA-256 digest
+\begin{center}
+{\small\texttt{6b306a958003e399eb33fd11f933c1a1d476145b262b5e15ff76d4dd41f87257}}
+\end{center}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Object & Count\\
+\midrule
+Closed rectangles & 182\\
+Windows, summed over rectangles & 3\,737\\
+Windows with a shifted quadratic disk & 3\,241\\
+Prefixes with no adjustment & 4\,536\\
+Prefixes using the slack alone & 68\\
+Prefixes using the slack and predictors 6 and 14 & 80\\
+Full words after reflection, summed over rectangles & 3\,285\,660\,672\\
+Mark controls over the 4\,684 prefixes & 11\,803\,680\\
+Mark controls using the affine test & 1\,755\,389\\
+\bottomrule
+\end{tabular}
+\caption{Coverage and comparisons. A rectangle has between 9 and 27 windows. Each accepted prefix represents all of its completions.}\label{tab:counts}
+\end{table}
+
+The computation gives Table~\ref{tab:counts}. The least asserted $\mu_0$ is $1531/10^9$ at zero-based rectangle 53, with fourteen ones followed by a zero. This margin is in the units of its particular separator. It supplies no additional amount to add to $R$. The closed slabs and prefix checks exhaust the required cases, and the shared enclosures extend the inequalities to the full mark and lag intervals. This proves Lemma~\ref{lem:cert}.\hfill$\square$
+
+\newpage
+\section{From the obstruction to every span}\label{sec:application}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:test} and Lemma~\ref{lem:cert} exclude~\eqref{eq:product}. We first obtain the two applications of this fact.
+
+\paragraph{Supported measures.}
+If the squared mass were at most $R$, scale $\mu$ up to mass $\sqrt R$. Its original mass is positive by domination, and scaling up preserves domination. Write the new measure as $\sqrt R\,p$. The excess
+$H=Rp*\widetilde p-\Leb$ is even, nonnegative and supported on $[-1,1]$. Taking complex transforms gives~\eqref{eq:product} with $\tau=1$, a contradiction.
+
+\paragraph{Large integer spans.}
+Suppose $N\ge501$ and $|A|^2\le RN$. Take $p$ uniform on the original positions $a/N$, $a\in A$. Convolve $\sqrt R\,p$ with the uniform probability on $[-1/(2N),1/(2N)]$. The difference measure of the result has density
+\begin{equation}\label{eq:tent}
+ \frac{RN}{|A|^2}\sum_{a,b\in A}
+       \big(1-|Nt-(a-b)|\big)_+ .
+\end{equation}
+Indeed, two translated uniform cells give a triangle of height $N$. The sum is linear between successive knots $k/N$. At each knot $-N\le k\le N$ at least one ordered pair contributes, with a diagonal pair available for zero. Thus the density is at least one throughout $[-1,1]$ and vanishes beyond $\pm(1+1/N)$.
+
+Subtracting $\Leb$ gives an admissible $H$ in~\eqref{eq:product}, now with
+$\tau(z)=\sinc(z/(2N))$. A zero of $\sin u$ satisfies $e^{2\ii u}=1$ and hence is real. For $v\ge0$, integrating $\cos v\ge1-v^2/2$ gives $\sin v\ge v-v^3/6$. Therefore $\tau(\theta)\ge1-\theta^2/(24N^2)\ge\kappa$. This contradicts~\eqref{eq:product}. Factoring out the smoothing kernel is important here. The lag interval can be enlarged to $[-L,L]$ while the mark controls still need only $[0,1]$.
+
+\paragraph{Short integer spans.}
+The cosine sum over all ordered pairs at frequency $\theta/N$ equals
+$\left|\sum_{a\in A} e^{\ii\theta a/N}\right|^2$. Subtract it from $|A|^2$. Each summand of the difference is nonnegative, so retaining one pair per signed nonzero lag gives
+\[
+ |A|^2\ge 2\sum_{k=1}^{N}(1-\cos(\theta k/N)).
+\]
+For $N=1$ the result follows from $-\cos\theta\ge0.23$. For $2\le N\le500$ put $x=\theta/(2N)$. Telescope
+$2\sin x\cos(2kx)=\sin((2k+1)x)-\sin((2k-1)x)$ to obtain
+\begin{align*}
+ |A|^2&\ge 2N+1-\cos\theta-\sin\theta\cot x\\
+ &\ge 2N+1.23+0.972\left(2N/\theta-x/2\right).
+\end{align*}
+The upper Taylor sums through degrees 24 for cosine and 25 for sine give $\cos\theta<-0.23$ and $\sin\theta<-0.972$, since the next terms are negative with decreasing alternating tails. Also $0<\sin x\le x$ and $\cos x\ge1-x^2/2>0$. Now
+\[
+ R-2-\frac{1.944}{\theta}=\frac{3811}{1791200}<\frac9{4000}.
+\]
+It suffices that $1.23-9N/4000-0.972\theta/(4N)>0$. The left side is concave in $N>0$ and exceeds $0.1$ at both 2 and 500. Thus $|A|^2>RN$ for all positive spans. Integrality yields part~2.
+
+\paragraph{The strict uniform bound.}
+Suppose $\inf_{N\ge1}F(N)^2/N\le R$. A sequence approaching this infimum must eventually leave every finite set of spans, by part~2. Give mass $1/\sqrt N$ to each mark of a minimizing ruler scaled into $[0,1]$. Total masses are bounded, so a subsequence converges weakly on $[0,1]$ to a nonnegative measure with squared mass at most $R$. The difference measures dominate
+\[
+ \frac1N\sum_{k=-N}^{N}\delta_{k/N},
+\]
+where $\delta_t$ denotes a unit atom at $t$. Products converge weakly on the compact square by uniform approximation with finite sums of products of continuous functions. Pushing forward under subtraction and using the Riemann sum on the right gives domination of $\Leb$ in the limit. This contradicts part~1 and proves the strict infimum bound. Existence of the limit then gives the claim for $c^2$.
+\end{proof}
+
+\section{The upper comparison}\label{sec:upper}
+
+For clarity we retain the upper endpoint of~\cite{Vone} and its independent rational check. The lower proof is complete before this section. A lower bound for the autocorrelation of a probability on the whole line, as in the problem studied by Chen and Gu~\cite{CG}, becomes an upper bound on squared mass by taking its reciprocal. Passing to the restricted problem requires a support check.
+
+The example of SeanSagait~\cite{Sagait} has a very thin initial box and a polynomial part. Its line version has support diameter $1+2^{-120}$. Contracting the support alone leaves a terminal interval of lags to cover. For our comparison we use the unit-supported profile recomputed in~\cite{Vone} in the same family. This avoids any extension of the mark interval. Garman~\cite{Garman} and Uyar~\cite[Section 5.1]{Uyar} also use supported splines with an endpoint atom. Uyar gives a cost below $2.436776645$.
+
+The file \texttt{anc/supported.json} gives a density $h$ on ten pieces of degree at most 14 and a positive number $b_*$. Add a unit atom at zero. For $0<t<1$ the difference density is
+\[
+ h(t)+\int_0^{1-t} h(u)h(u+t)\dd u .
+\]
+Between consecutive absolute differences of knots, including the endpoints among the knots, every overlap has affine endpoints. Integrating a product of total degree at most 28 produces degree at most 29. Thus exact integration at 30 distinct interior rational points determines each polynomial. The program \texttt{anc/supported.py} certifies nonnegativity of $h$ and the floor $b_*$ on all 16 lag cells using Bernstein coefficients. Individual values at the knots are immaterial for measure domination. The negative lags follow by reflection, and the diagonal atom only adds mass. The same calculation gives
+\[
+ (1+\textstyle\int h)^2 < 2.436776637802093\, b_* .
+\]
+Dividing the measure by $\sqrt{b_*}$ proves the continuous comparison. The transfer in~\cite[Theorems 1.1 and 5.1]{Transfer} then gives the right inequality of~\eqref{eq:bracket}. No optimality of the example is asserted.
+
+\section{Reproducibility and limits}\label{sec:limits}
+
+\paragraph{Primary replay.}
+The short command \texttt{python3.11 -IBS anc/quick.py} checks file identities, geometry, prefix counts, deliberate corruptions, the substitution example and the upper comparator. The full command in Section~\ref{sec:replay} is required for the lower certificate. Its calculation may be partitioned by appending \texttt{-{}-part j 3} for $j=0,1,2$ and requiring all three successful exits on the same input. Each worker tests all global conditions and the records whose zero-based index is $j$ modulo three. Case hashes refer to compact JSON records with a final line feed. The reader guide \texttt{anc/guide.json} gives the commands and expected totals.
+
+\paragraph{Sensitive cases.}
+A proposal that looked positive on sampled marks in rectangle 125 (label \texttt{02800}) failed verification at mark control 573, with indices starting at zero. The accepted row for the all-ones prefix uses the same rectangle and windows. We changed both the columns used in the search and the number of adjusted coefficients per feature, from eight to ten. We do not know whether eight would suffice. In \texttt{anc/spot.py} the repaired inequality at that control is evaluated with fractions at all 2\,447 lag columns, using the primary enclosures and slopes. After subtracting the required $40132/10^9$ the smallest corrected entry is positive and is attained at $\st$. In \texttt{anc/least.py} the smallest stored floor in each of the three adjustment classes selects one prefix. All 7\,560 mark controls in these tests pass, including 10\,098\,769 explicit scalar lag comparisons in the affine cases. These diagnostics supplement the full verification.
+
+\paragraph{A second calculation.}
+The alternative \texttt{-{}-mode other} uses Arb with 168 bits of precision and Hermite interpolation with $m$ derivatives of orders $0,\ldots,m-1$ at both ends of a cell. It uses $m=6$ on 288 lag cells and $m=5$ on 336 mark cells. In degree $2m-1$ the expansions from the left and right give the first and reversed last $m$ Bernstein controls. For each real component, repeated Rolle's theorem bounds the error at $v$ by
+\[
+ \sup|f^{(2m)}|\frac{h^{2m}}{(2m)!}v^m(1-v)^m
+\]
+on a cell of length $h$. The two central weights add to $\binom{2m-1}m v^{m-1}(1-v)^{m-1}$, so one may enlarge both central controls by the derivative bound times $h^{2m}/(4\binom{2m-1}m(2m)!)$. This preserves the two zero controls at the origin. The result uses 3\,455 lag columns and 3\,360 mark controls.
+
+The alternate calculation rounds on a $2^{-27}$ grid, uses 64 rotated projections and checks the proposed affine inequalities on all columns. It covers the square by exact area and disjoint interiors, since a missing point of a finite union of closed rectangles would leave a relatively open set of positive area. Both implementations share a parser and witnesses. They test the same mathematical reduction, so agreement cannot exclude a common error. Only the integer proof of Lemma~\ref{lem:cert} is needed.
+
+\subsection{The conditional formal check}\label{sec:formal}
+
+Lean 4.8.0 with Mathlib v4.8.0 checks the exact formulation of the finite minimum, the short-span argument, the domain of the two means, the analytic implications and the passage to the strict uniform bound. The coordinate cuts and sign trees correspond to the data. The explicit premise \texttt{LocalChecks} requires inequalities at every leaf for all pairs $\xi$ in its closed rectangle and all $\sigma\in[0,1]$, including unattainable triples. The limiting statement also takes convergence as a premise. The machine-checked implications, including supporting lemmas on Taylor errors, shared controls and integer packing, do not evaluate the numerical file. See \texttt{anc/lean-report.json} for the scope of the separate Lean sources.
+
+The distinction between pointwise and mean bounds matters here. Fix $\xi$ in a rectangle, even if it is unattainable. Put $H=(h_{25},h_{57})$. At every lag control the correction $\lambda\cdot(\xi-H)$ is at least the correction in~\eqref{eq:affine}, by the sign rule and the rounding bound. The common weights therefore give a corrected inequality at every lag, including $\st$. The correction integrates to zero for a law with the stated means.
+
+For example, write $z$ for a true multiplier of $m_l$ and $z_0$ for its rounded counterpart. For some vector $\lambda$, simultaneously at every lag,
+\[
+ |z_0-z|a_l-\Re((z_0-z)\beta_l)+\lambda\cdot(\xi-H)\ge0 .
+\]
+Indeed the convex hull of the 40 directions contains the disk of radius $199/200$ by the projection estimate in Section~\ref{sec:planes}. Combine the corresponding corrected bounds with convex weights and rescale. Adding the displayed inequality to the rounded test restores $\Re(z\beta_l)$ at the cost $|z_0-z|a_l$. In the direct test take $z_0=0$ for the predictor. For the real slack row $Z=k{\bf1}_\st-1$ use $1+Z\ge0$ and the corrected bound for $1-Z$. The tangent or full price is then valid at any specified $\sigma\in[0,1]$ by allowing a multiple of $\sigma-{\bf1}_\st$. This accounts for~\eqref{eq:charges} even though a single column need not satisfy the mean bound. The passage from the actual control disks, stored data and integer operations to the local premises uses the conventional argument and computation above.
+
+\paragraph{What remains open.}
+The method allows lag laws that may admit no supported positive factor. It still charges the nonlinear errors separately across windows. Failure of a test at a higher mass would leave open whether the difficulty is the relaxation, the chosen parameters or a genuine construction. The precise value of $c$ is undetermined.
+
+\section*{Contributions and use of AI}
+The author set the research question and validation criteria and directed the revision. An \mbox{OpenAI Codex} agent developed the argument, generated and checked the witnesses, wrote both numerical implementations and the formalization, and drafted the manuscript. A separate ChatGPT Pro conversation assessed a draft of this revision and its computational evidence. The reviewer reported receiving a brief reference to an earlier assessment and disregarding it. Subsequent editorial changes have not been reviewed by that system. No independent human mathematical review of the revision is on record.
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{Transfer} Anonymous.
+\emph{A transfer theorem and an effective series for the restricted sparse-ruler constant}.
+\href{https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/versions/v1/}{AIRR ARR-2026-3Y19VD63TP8SHBP5, v1}, 3 December 2026.
+
+\bibitem{BT} A. Bernshteyn and M. Tait.
+\href{https://arxiv.org/abs/1901.09411}{Improved lower bound for difference bases}.
+\emph{J. Number Theory} \textbf{205} (2019), 50--58.
+
+\bibitem{EP} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/170}{Erd\H{o}s Problem 170}.
+Erd\H{o}s Problems. See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/170.lean}{Formal Conjectures statement}, accessed 17 December 2026.
+
+\bibitem{Vone} Adrián Castro Puertas.
+\emph{Fourier zeros and the restricted sparse ruler constant}.
+\href{https://hexagonmath.org/2612.03517v1}{Hexagon 2612.03517v1}, 17 December 2026.
+The earlier certificate is in \texttt{anc/data.json} of that version.
+
+\bibitem{CG} S. Chen and E. Gu.
+\emph{An improved lower bound for the minimum-autocorrelation constant}.
+\href{https://arxiv.org/abs/2610.18888v1}{arXiv:2610.18888v1}, 2026.
+
+\bibitem{EG} P. Erd\H{o}s and I. S. G\'al.
+\href{https://combinatorica.hu/~p_erdos/1948-09.pdf}{On the representation of $1,2,\ldots,N$ by differences}.
+\emph{Proc. Kon. Ned. Akad. Wetensch.} \textbf{51} (1948), 1155--1158.
+
+\bibitem{Eriksson} L. Eriksson.
+\emph{Continuous autocorrelation reduction for Erd\H{o}s Problem \#170: formally verified sparse rulers with $16|A|^2\le39N$}.
+\href{https://airr.science/papers/ARR-2026-10K61V251K9NX9NG/versions/v1/}{AIRR ARR-2026-10K61V251K9NX9NG, v1}, 30 November 2026.
+\href{https://github.com/lluiseriksson/erdos-170-autocorrelation}{Accompanying repository}.
+
+\bibitem{Garman} D. Garman.
+\emph{Two-sided exact-arithmetic bounds for the Erd\H{o}s \#170 continuous autocorrelation variational constant}.
+\href{https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs/blob/51321c5781b389781eaee8592dba10c411dc1b9f/erdos-170-variational-24367/paper.tex}{Manuscript}, 30 November 2026.
+
+\bibitem{Leech} J. Leech.
+\href{https://academic.oup.com/jlms/article-abstract/s1-31/2/160/814668}{On the representation of $1,2,\ldots,n$ by differences}.
+\emph{J. London Math. Soc.} \textbf{31} (1956), 160--169.
+
+\bibitem{Patel} R. Patel.
+\emph{An outer-window estimate for restricted difference bases}.
+\href{https://github.com/ronak14p/restricted-difference-basis-lower-bound-proof/tree/v1.0.0}{Version 1.0.0}, \mbox{13 December 2026}.
+\href{https://doi.org/10.5281/zenodo.25162109}{doi:10.5281/zenodo.25162109}.
+
+\bibitem{Sagait} SeanSagait.
+\href{https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/308005a40a6df640b4f2124ef7d812522b792f42}{Certificate for the first autocorrelation constant}. GitHub, 2026. The polynomial data are in
+\href{https://github.com/SeanSagait/c1c-autocorrelation-certificate/blob/308005a40a6df640b4f2124ef7d812522b792f42/pwcert_p20_dps40_S120.json}{\texttt{pwcert\_p20\_dps40\_S120.json}} at commit \texttt{308005a40a6d}.
+
+\bibitem{Uyar} A. Uyar.
+\emph{Improved lower bounds for difference bases, restricted rulers, and the first autocorrelation constant: a machine-checked proof in Lean 4}.
+\href{https://aliuyar.dev/math/difference-bases-autocorrelation-constant/}{Manuscript and formalization}, December 2026.
+
+\bibitem{YL} S. Yang and Q. Liao.
+\href{https://doi.org/10.1360/SSM-2020-0323}{The lower bound for difference bases} (in Chinese).
+\emph{Sci. Sin. Math.} \textbf{52} (2022), 1237--1254.
+\end{thebibliography}
+\end{document}

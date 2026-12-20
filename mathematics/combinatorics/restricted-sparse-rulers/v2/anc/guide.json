@@ -1,0 +1,59 @@
+{
+  "title": "Fourier zeros and the restricted sparse ruler constant",
+  "purpose": "Reproduce the mathematical evidence for the squared threshold 1949/800 in the second edition. Use the directory containing anc as the working directory. Commands are for a shell on a system with CPython 3.11. Inspect code and the manifest before running.",
+  "essential": {
+    "inputs": "anc/data.json, anc/verify.py and the five .py files in anc/integer. Only the Python standard library is needed. The numerical proof uses integer arithmetic. Elapsed times play no role.",
+    "command": "python3.11 -IBS anc/verify.py",
+    "success": "Require a zero exit and PASS complete integer R = 1949/800 182. Read the mathematical justification in Sections 2 to 6. The upper endpoint uses a separate calculation.",
+    "data_sha256": "6b306a958003e399eb33fd11f933c1a1d476145b262b5e15ff76d4dd41f87257",
+    "alternatives": [
+      "python3.11 -IBS anc/verify.py --part 0 3",
+      "python3.11 -IBS anc/verify.py --part 1 3",
+      "python3.11 -IBS anc/verify.py --part 2 3"
+    ],
+    "partition": "Use all three commands on identical sources and data in place of the single command, requiring zero exits and PASS shard integer j 3 182 for j = 0,1,2. Check exactly one CASE line for every zero-based index 0 through 181 in its residue class. Do not mix modes, inputs or run versions. A single part, a local test or a transcript cannot certify the bound.",
+    "fields": "CASE, zero-based index, SHA-256 of compact JSON for the case plus LF, windows, prefixes, affine mark controls, accepted vectors, slope attempts, smallest stored score in billionths, elapsed seconds. SUM reports the mode, number of cases, the five counts, full words and minimum score.",
+    "sum": "SUM integer 182 3737 4684 1755389 2062005 6887537 3285660672 1531",
+    "record": "Section 5.1. The target uses units of 10^-8. Endpoints, window entries, coefficients, tangent and score use units of 10^-9. Slack multiplier, bit strings and feature indices are unscaled. Feature 0 is the slack. Positive feature indices start at one.",
+    "domain": "182 closed rectangles, 3737 windows, 4684 prefixes. 3285660672 counts full words over the rectangles after reflection, not distinct rulers. The 2520 mark controls for each prefix give 11803680 comparisons. There are 2447 lag columns including the isolated one."
+  },
+  "other_tests": [
+    {
+      "command": "python3.11 -IBS anc/quick.py",
+      "scope": "Internal SHA-256 manifest, geometry by slabs and by area, input and sign checks, scalar motion formulas, small-span bounds, mutations, failed substitution, upper comparison. Does not verify every separator."
+    },
+    {
+      "command": "python3.11 -IBS anc/spot.py",
+      "scope": "Literal rational comparison at mark control 573 in case 125, label 02800, aligned prefix. All 2447 lag columns. Shares enclosures and slopes with the primary calculation."
+    },
+    {
+      "command": "python3.11 -IBS anc/verify.py --part 125 182",
+      "scope": "All prefixes and controls of that case alone, plus global geometry. Shard only."
+    },
+    {
+      "command": "python3.11 -IBS anc/least.py",
+      "scope": "Literal comparisons for one leaf of each adjustment class, reusing primary enclosures and slopes."
+    },
+    {
+      "command": "python3.11 -IBS anc/challenge.py --full",
+      "scope": "25 deliberate rejection tests and additional checks on signed packing."
+    },
+    {
+      "command": "python3.11 -IBS anc/reuse.py",
+      "scope": "Test the calibration entries from the first edition, zero-based rectangle 52 and disk 7. A relaxed example, with no assertion of a positive factor."
+    },
+    {
+      "command": "python3.11 -IBS anc/supported.py",
+      "scope": "Exact supported upper comparison on anc/supported.json. This profile was recomputed in the first edition. See Section 7 for the separate transfer step."
+    }
+  ],
+  "optional_arithmetic": {
+    "command": "python3.11 -IB anc/verify.py --mode other",
+    "dependencies": "Use an isolated environment with python-flint 0.9.0, NumPy 2.4.6 and SciPy 1.17.1 available to CPython 3.11. To use dedicated directories append --library followed by their absolute names and use -IBS instead of -IB. Libraries are not bundled. One numerical thread per process is sufficient.",
+    "scope": "Different arithmetic, lag and mark grids and treatment of signs in affine tests. Shares data, parser and mathematical reduction. Floating-point optimization only proposes candidate slopes. Each accepted proposal is checked on all columns. Failure to find a proposal is inconclusive.",
+    "fields": "The three mode-specific counts after windows and prefixes are leaves using the coupled test in other/independent.py, inequalities and nontrivial inequalities. The tested setup gave 1222, 4591912 and 1570929, respectively.",
+    "success": "Require a zero exit and PASS complete other R = 1949/800 182. This calculation is optional."
+  },
+  "formal": "See lean-report.json on the scope of the conditional implications. The written proof and primary certificate do not require Lean or the optional source supplement.",
+  "integrity": "manifest.json records SHA-256 of the other files under anc. It checks consistency, not authenticity. All paths are relative to anc. Use an external trusted digest for the full distribution."
+}

@@ -1,0 +1,22 @@
+{
+  "challenge.py": "a8b42e4927f4bd6f61fcd63a107b76f4a5a5c4c7b8e781c2cf0b6f90dcf3b059",
+  "data.json": "6b306a958003e399eb33fd11f933c1a1d476145b262b5e15ff76d4dd41f87257",
+  "guide.json": "a01b2a3770cc68cd6a7dbb81ab9a2580759a03c0e49becd37cd35f8984dd7391",
+  "integer/balls.py": "9b6155d3cbb166b6f097beaa47c579f5edc1ee5ff6595fcb01f3bc72548ec088",
+  "integer/control.py": "41c888f0eecc65b9239190bc7c15e81b9544ffc27153f910efefc33f3399f1b9",
+  "integer/dual.py": "ba0a6fd95d86701c250e73aecc307e7877169d9a2ef6fe8fcffa9b2a73749b49",
+  "integer/rules.py": "f2b800888aa5b8fbd8f6e6c29f9561b8063766cbd62988ce543278b78ee15ff0",
+  "integer/short.py": "717f1987ae312dfd00d3d5ae981ec1d9c9250003cd4b346d8e75409149d3385b",
+  "lean-report.json": "9a4d529bea6071496d3a25b29bb6a936be836bdfedad6a3d9543918036fe1f7e",
+  "least.py": "dcc7a3c1ff9564bc2754f98bfe14961077490cadecac57a559e4bc23241b719a",
+  "other/charts.py": "0ad42ac5b5aadf71c1064897a703ce91827c4ed0631af05d45c52e9b235a6b60",
+  "other/independent.py": "b3c850bb2cf9ba063315ef6d74ee4ecefec24409d01de4404994463824f09b16",
+  "other/propose.py": "d64d502e83edd80e9e13c64c2fc1d05d8185378eb5e98155df59ef041dea4421",
+  "other/support.py": "00002f3d12460bd9f17532e5242daf5e2347f9ab4fe9d3c9e6c8c70e141c0b7c",
+  "quick.py": "021ed5498de4eb61805b16ecd46f6827d54b65020f9a7d500c0f6a68ef4b5705",
+  "reuse.py": "7cebd2dc00cdd1afd1ea6aed625e0d2006cccfcc6329ab16d136a2f0d68bcdf2",
+  "spot.py": "1b223fc1d31c45cbb621088c4465effbf4eef2f5aab25fb02f0c5ec8b8e35de6",
+  "supported.json": "afc9ace32a7a3035a73eb5ce7de2fbae3045258ee75ee3fe8de8021228eea9a8",
+  "supported.py": "7b19e26a0aa35a9fb4291a173e5fd80bcc85b9a1d643eaa38ac3a9ce21fa8dbf",
+  "verify.py": "059bb37366c190533d8e66ceafe3e0646c590dcd269522ead5c9791e0d042620"
+}
