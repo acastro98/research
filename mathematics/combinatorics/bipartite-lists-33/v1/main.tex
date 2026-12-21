@@ -1,0 +1,598 @@
+% Four-choosability of bipartite graphs on at most 33 vertices
+% The article has no EPS material.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\pdftrailerid{}
+\ResearchSetup{Four-choosability of bipartite graphs\texorpdfstring{\\}{ }on at most 33 vertices}{\ResearchAdrian}{Four-choosability on 33 vertices}{Graph theory}{Preprint}
+\renewcommand{\ResearchAuthor}{\ResearchAdrian\\[-1pt]{\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\LL}{\mathsf{L}}
+\newcommand{\RR}{\mathsf{R}}
+\newcommand{\tagname}[1]{\textsf{#1}}
+\begin{document}
+\begingroup
+\setlength{\parskip}{1pt}
+\ResearchOpening
+\endgroup
+\vspace*{-18pt}
+\begin{abstract}
+Every bipartite graph on at most 33 vertices admits a proper colouring from arbitrary lists of four colours. This gives \(34\le n(4)\le40\) for the minimum order of a bipartite graph that fails to be 4-choosable. We prove the lower bound by a computer-assisted argument. We assign two colours to opposite parts of the graph and then identify colours that no longer appear together in any unsatisfied constraint. In a putative obstruction reduced to 17 colours, pairs occurring just once must contribute at least 148 incidences to a count for which the local constraints allow at most 147. On 19 colours the case of a unique colour of degree six requires a separate choice of its partner. We supply integer certificates for the finite inequalities.
+\end{abstract}
+\vspace*{-16pt}
+
+\section{The question}
+
+Consider the classical example \cite[p.~183]{HMT} in which the three vertices on each side of \(K_{3,3}\) receive the lists
+\(\{1,2\},\{1,3\},\{2,3\}\), in that order. Each side must use at least two colours. Since the sides must use disjoint colours, the three available colours do not suffice. The example uses each pair twice, once on each side. Keeping track of both occurrences will matter even for lists of size four.
+
+A finite simple graph is \(k\)-\emph{choosable} if, whenever each vertex is given a set of \(k\) distinct colours, there is a proper colouring that gives every vertex a colour in its list. Write \(n(k)\) for the least order of a bipartite graph that fails this condition. Determining \(n(k)\) is Erd\H{o}s problem~629 \cite{EP,ERT}. We consider \(k=4\).
+
+\begin{theorem}\label{thm:main}
+Every bipartite graph on at most \(33\) vertices is \(4\)-choosable.
+\end{theorem}
+
+Hanson, MacGillivray and Toft \cite[Theorem~3]{HMT} give
+\(n(k)\le k n(k-2)+2^k\) in the range needed here. With \(n(2)=6\) this gives \(n(4)\le40\). Theorem~\ref{thm:main} raises the lower end of the interval to \(34\). It leaves open the orders from \(34\) through \(39\).
+
+\subsection{Comparison with earlier work}
+
+The split of the palette and the reduction by identifying colours are classical \cite{ERT,HMT}. Plasma's proof for order at most 30 \cite{Plasma} uses probability distributions that protect lists through a chosen colour. Kadalge's preprints \cite{K31,K32} treat orders through 31 and 32. The latter bound \(n(4)\ge33\) leaves open the case of order 33. A separate palette bound \cite[Corollary~5]{KP} restricts where a smallest obstruction can occur. The argument below proves the reductions and finite bounds it needs without using any of those computational lower bounds as a premise.
+
+We use several techniques of \cite[Sections~4 and 11]{K31} and \cite[Sections~5 and 9--12]{K32}, including grouping by incidences, fixing or varying a distinguished colour, charging a failure only when that colour is active, and shortening two families to partitions. Consider 19 colours with every pair in a list. Each colour occurs at least six times, since each occurrence covers three partners. The sum \(6+18\cdot7=132\) exceeds the 128 list entries at order 32 but accounts for every entry at order 33.
+
+Thus a unique degree six becomes possible. Two colours of degree six would share exactly one list, leaving 22 lists containing neither. The earlier calculation \cite[Section~12]{K32} has maximum single-list failure probability
+\[
+  p=\frac{678353172139}{14295937500000},\qquad 21p<1<22p .
+\]
+This particular estimate ends at order 32.
+
+Our main step is to identify colours \emph{after} satisfying some lists. Two colours may now occur together in no remaining constraint. Section~\ref{sec:main} exploits this observation, Sections~\ref{sec:laws}--\ref{sec:seven} supply the local results, and Section~\ref{sec:check} describes their verification.
+
+\section{The reduction and the local statements}\label{sec:reduce}
+
+Complete all edges across the bipartition. Colourability of the completion suffices. Use signs \(\LL,\RR\) for left and right lists. A split of the palette is \emph{good} if every \(\LL\)-list contains red and every \(\RR\)-list contains blue. Choose any such element of each list to obtain a colouring. Conversely, in a proper colouring of the completion, mark only the colours used on the left red. None is used on the right, giving a good split. This includes empty parts. Exchanging signs and complementing the red set preserves the problem.
+
+Each signed list is an occurrence. Interpreting red as true gives one clause on four distinct variables, all positive for \(\LL\) and all negative for \(\RR\). The theorem is equivalent to satisfiability of every such formula with at most 33 clauses.
+
+\subsection{Normal form}
+
+Call a system \emph{bad} if it has no good split. Suppose one exists with at most 33 occurrences. Identify any two colours that never occur together. Each list retains size four, and any good split lifts by assigning both colours the same value. Iteration yields a bad system covering every pair. This bounds the palette needed to witness failure.
+
+Write \(q\) for the number of colours and \(d_x\) for the number of occurrences through \(x\). Each such occurrence accounts for three partners, so
+\[
+  3d_x\ge q-1,\qquad \sum_x d_x\le132 .
+\]
+Thus \(q\le19\), since 20 colours would need at least \(20\cdot7=140\) entries. Delete within-sign repetitions. This preserves failure, pair coverage and both signs of any list occurring on both sides. If \(q\le15\), pad to 15 with unused colours. In either range add four-sets distinct within their sign until there are 33 occurrences. This is possible since \(\binom{15}{4}>33\), and preserves failure.
+
+Henceforth a \emph{normal system} has exactly 33 occurrences, no repetitions within either sign, and \(15\le q\le19\). For \(q\ge16\) it covers every pair. Put
+\[
+  d_x=\ell_x+r_x,\qquad t_x=\ell_x-r_x,\qquad
+  m_{xy}=\#\{\text{occurrences containing both }x,y\},
+\]
+where \(\ell_x,r_x\) count the two signs in that order. Call \((\ell_x,r_x)\) the type of \(x\) and abbreviate a point of degree seven to a seven, and similarly for other degrees. The \emph{excess} on a covered palette is
+\begin{equation}\label{eq:excess}
+  \sum_{y\ne x}(m_{xy}-1)=3d_x-(q-1).
+\end{equation}
+
+\subsection{Local statements used below}
+
+Fixing a colour, called a centre, may leave a condition on the other three points of an incident list, its \emph{tail}. A \emph{hit} requires a triple to meet the residual red set, and an \emph{avoidance} forbids a triple to be contained in it. A good split of a mixed system must satisfy all these conditions and the signed four-sets. The next lemma allows arbitrary intersections.
+
+\begin{lemma}[Mixed triples]\label{lem:mix}
+Consider \(t\) triple conditions of either kind and \(M\) signed four-sets with \(M+t\le25\). A good split exists if the ground set has at most 15 points and \(t\le5\), or at most 14 points and \(t\le6\).
+\end{lemma}
+
+\begin{lemma}[Small palettes]\label{lem:small}
+Every normal system on 15 colours has a good split.
+\end{lemma}
+
+\begin{lemma}[Small degrees]\label{lem:low}
+In a bad normal system with \(q\ge16\) there is at most one colour of degree six. At \(q=16\) there is also at most one of degree five. There is no bad normal system with \(q=19\).
+\end{lemma}
+
+\begin{lemma}[Degree seven]\label{lem:seven}
+Consider a normal system with \(16\le q\le18\).
+\begin{enumerate}
+\item If \(d_x=7,\ d_y\ge7,\ \ell_x,\ell_y\le3\), and the unique common occurrence of \(x,y\) has sign \(\RR\), the system has a good split.
+\item Nine colours of degree seven with the same type suffice for a good split at \(q=16,17\). Ten colours of degree seven, of any types, suffice at \(q=18\).
+\end{enumerate}
+\end{lemma}
+
+We prove Lemmas~\ref{lem:mix}--\ref{lem:seven} in Sections~\ref{sec:laws}--\ref{sec:seven}, respectively. They use only the normal form and the local systems specified there.
+
+\section{Two fixed colours and pairs occurring once}\label{sec:main}
+
+Assume that a bad normal system exists. Lemmas~\ref{lem:small} and \ref{lem:low} leave \(16\le q\le18\). On 18 colours every degree is at least six. With \(s\le1\) sixes and \(k\) sevens we have \(132\ge144-2s-k\), hence \(k\ge10\), contradicting Lemma~\ref{lem:seven}. We treat the other two palettes by fixing two colours at a time.
+
+\subsection{The cost of choosing opposite values}
+
+For distinct \(x,y\) abbreviate \(m=m_{xy}\), and put
+\[
+  H=\max(\ell_x+r_y,r_x+\ell_y)
+   =\frac{d_x+d_y+|t_x-t_y|}{2},\qquad K=d_x+d_y-H .
+\]
+Choose opposite values at \(x,y\) to satisfy \(H\) occurrences immediately. For instance, when \(H=\ell_x+r_y\), take \(x\) red and \(y\) blue. Every common occurrence is satisfied and counted exactly once in \(H\). There remain \(K-m\) triple conditions and \(M=33-d_x-d_y+m\) outside four-sets, a total of \(33-H\) conditions. If \(H\ge8\), Lemma~\ref{lem:mix} forces
+\begin{equation}\label{eq:cap}
+  m\le
+  \begin{cases}
+     K-7 & (q=16),\\
+     K-6 & (q=17).
+  \end{cases}
+\end{equation}
+Indeed, exceeding the bound would leave at most six triples on 14 points or at most five triples on 15 points. In particular any two sevens have identical types. Otherwise \(H\ge8\), \(K\le6\) and \(m\ge1\) are incompatible.
+
+\subsection{Sixteen colours}
+
+There is at most one five and at most one six by Lemma~\ref{lem:low}. For a point of degree \(d\) and a partner of degree \(e\) with \(d+e\ge15\), we have \(H\ge8\), so
+\[
+  m-1\le \left\lfloor (d+e)/2\right\rfloor-8 .
+\]
+Summing the right side over all 15 partners, temporarily including those of low degree, gives \(7d-54-o/2\), where \(o\) counts partners of parity opposite to \(d\). Here \(\sum e=132-d\). We must account for the excess \(3d-15\) in \eqref{eq:excess}.
+
+For \(d=8\) the displayed bound needs correction only at a five or a six. Their own excesses are zero and three, hence the corrections are at most two and four. The sum is at most \(2+2+4=8<9\). For \(d=9\) only a five requires correction, by at most one, giving \(9+1=10<12\). For \(d=10\) we need \(16-o/2\ge15\), so \(o\le2\). But with eights and nines excluded, \(k\) sevens give \(132\ge160-5-4-3k\), hence \(k\ge7\), a contradiction.
+
+All degrees above seven now cost at least four units above seven. With \(f\) fives and \(s\) sixes we have only \(132-16\cdot7+2f+s\le23\) such units. Thus at most five degrees exceed seven. At least nine sevens remain, all of the same type, contradicting Lemma~\ref{lem:seven}.
+
+\subsection{Seventeen colours}
+
+Here \(s\le1\) and \(132\ge136-2s-k\), so \(k\ge2\). By Lemma~\ref{lem:seven} we may assume \(k\le8\). Call the smaller sign of the sevens \(\LL\). A seven and an eight have \(H\ge8\) and \(K\le7\). By \eqref{eq:cap} we must have
+\[
+   H=8,\qquad K=7,\qquad m=1.
+\]
+If the eight has \(\ell_x\le3\), its single occurrence with each seven must be on \(\LL\), by Lemma~\ref{lem:seven}(1). Thus \(3\ell_x\ge k\) for each eight, since the inequality holds also for \(\ell_x\ge4\).
+
+Call a pair a \emph{singleton} if it occurs together in exactly one signed list. There are \(\binom{17}{2}=136\) pairs and \(33\binom42=198\) pair occurrences. At least \(2\cdot136-198=74\) pairs are singletons. Write \(S_{\LL}(x)\) for the set of singleton pairs among the three other points of \(\LL\)-lists through \(x\). Define \(S_{\RR}(x)\) similarly. Every singleton contributes at the two points of its unique list outside the pair. Thus
+\begin{equation}\label{eq:needed}
+   \sum_x \bigl(|S_{\LL}(x)|+|S_{\RR}(x)|\bigr)\ge148 .
+\end{equation}
+
+\begin{proposition}\label{prop:identify}
+Let \(x,y\) be distinct colours in a bad normal system on 17 colours. Suppose \(H\ge8\) and \(m=K-6\). If \(H=\ell_x+r_y\), every pair in \(S_{\LL}(x)\) contains \(y\). If \(H=r_x+\ell_y\), every pair in \(S_{\RR}(x)\) contains \(y\). Both conclusions hold in a tie.
+\end{proposition}
+
+\begin{proof}
+Give \(x\) red and \(y\) blue in the first case. Exactly six triple conditions and at most 19 four-sets remain on 15 points. If a pair in \(S_{\LL}(x)\) misses \(y\), both its points remain available. Its only joint occurrence was in an \(\LL\)-list through \(x\), already satisfied. The two points therefore occur together in no remaining condition. Identify them. All remaining sets retain their sizes, and Lemma~\ref{lem:mix} applies on 14 points. Lifting the split gives a contradiction. Exchange signs for the second assertion.
+\end{proof}
+
+For each partner \(y\) use the cap \(u_{xy}\) on \(m_{xy}\) given by
+\[
+ u_{xy}=
+ \begin{cases}
+ K-6 & H\ge8,\\
+ \min(e,3e-15),\quad e=\min(d_x,d_y) & H<8 .
+ \end{cases}
+\]
+The second line reserves one occurrence for each of the 15 other partners at the point of smaller degree. A profile is a multiset of types. Reject a profile if any cap is below one or if, for some \(x\),
+\[
+ \Delta_x=\sum_{y\ne x}u_{xy}-3d_x<0 .
+\]
+In a realisation, \(\Delta_x\) is the sum of all deficits \(u_{xy}-m_{xy}\) at \(x\).
+
+Fix \(x\) and a sign. Form the multiset \(J\) of caps for partners with \(H\ge8\) admitting the corresponding orientation in Proposition~\ref{prop:identify}. For example, for \(\LL\) these are exactly those with \(H=\ell_x+r_y\ge8\). At least
+\[
+ z=\max\bigl(\operatorname{mult}_{J}(1),\, |J|-\Delta_x\bigr)
+\]
+of these partners attain their cap. Here \(\operatorname{mult}_{J}(1)\) counts the ones in \(J\). A cap of one must be attained, and each unattained cap uses at least one unit of the deficit. Every pair in the corresponding set \(S\) must contain all the attaining partners. With \(a\) the degree of \(x\) on this sign, we obtain
+\begin{equation}\label{eq:singleton}
+ |S|\le
+ \begin{cases}
+  3a & z=0,\\
+  \min(3a,2\max J) & z=1,\\
+  1 & z=2,\\
+  0 & z\ge3 .
+ \end{cases}
+\end{equation}
+Indeed, each list contributes at most three pairs. A required partner lies with \(x\) in at most \(\max J\) lists, each contributing at most two pairs containing that partner. Two required partners specify the pair.
+
+\subsection{The final finite sum}
+
+The following short enumeration uses only degree data. Its inputs and tests are included to make it possible to repeat this part separately from the local certificates.
+
+\begin{enumerate}
+\item Generate nondecreasing 17-tuples of degrees at least six summing to 132, with at most one six and at most eight sevens. At each step the largest next choice is the floor of the remaining sum divided by the remaining length.
+\item For each \(d\) try \(\ell=0,\ldots,d\), in nondecreasing order within equal degrees. Keep \(\ell\le3\) for sevens and \(3\ell\ge k\) for eights. Require \(4\mid\sum_x\ell_x\), since each \(\LL\)-list contributes four. Reject any pair with \(H\ge8\) and \(K\le6\).
+\item Test the deficits and sum the two bounds \eqref{eq:singleton} at each point. Maximise the total over all profiles that pass.
+\end{enumerate}
+
+There are 42 degree tuples and 531 signed profiles after step 2. The maximum in step 3 is \(147\). Table~\ref{tab:max} gives one maximiser of the bound, without assuming that any system realises it. The calculation is in \texttt{profiles.py}. An independent computation in \texttt{independent.py} enumerates the degrees above eight by partitions and tests the possible multiplicity sums at each point.
+
+\begin{table}[htbp]
+\centering
+\caption{A maximising profile. The last two columns bound the two sets per point. The weighted sum is \(6+8\cdot12+3\cdot15=147\).}\label{tab:max}
+\smallskip
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Type & Count & \(\Delta_x\) & \(z_{\LL}\) & \(z_{\RR}\) & \(|S_{\LL}|\) & \(|S_{\RR}|\)\\
+\midrule
+\((2,4)\)&1&24&0&3&6&0\\
+\((3,4)\)&8&35&5&0&0&12\\
+\((3,5)\)&5&1&3&14&0&0\\
+\((5,5)\)&3&5&11&0&0&15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maximum falls short of \eqref{eq:needed} by one. This proves Theorem~\ref{thm:main} subject to the four local lemmas.
+
+\section{Certificates for local splits}\label{sec:laws}
+
+\subsection{Integer weights}
+
+On \(n\) residual points write \(Z\) for the red set. We use a nonnegative integer weight on each allowed choice, of positive total mass \(W\). A choice can also specify a centre value. We call such a distribution a law. The mass of an event is the sum of the weights of its choices. Write \(P\) for the largest mass among
+\[
+  Z\cap e=\varnothing,\qquad e\subseteq Z
+  \qquad (e\text{ any residual four-set}).
+\]
+Each outside occurrence can fail on mass at most \(P\), for either sign.
+
+Some laws protect a collection of incident lists on their entire support and leave others to be counted. Write \(C\) for the maximum mass of a missed triple \emph{jointly} with its centre being blue, and \(D\) for the maximum mass of a contained triple jointly with its centre being red. The maxima range over every labelled triple. When a centre value is chosen by a rule depending on \(Z\), we use that rule in the event. In each application of \(C,D\) only one centre has unprotected incident lists.
+
+For \(M\) outside occurrences, \(u\) unprotected hits and \(v\) unprotected avoidances, it suffices to check
+\begin{equation}\label{eq:cost}
+    MP+uC+vD<W .
+\end{equation}
+The union of all failure events then has mass strictly less than \(W\). In a test with two free centres the allowed choices must admit a \emph{simultaneous} extension at both centres. Once the outside occurrences succeed, one such extension suffices. No independence of events is assumed.
+
+For example, on 15 points give weight one to each seven-set and each eight-set, with zero elsewhere. A fixed failure then has probability
+\[
+  \frac{\binom74+\binom84}{2\binom{15}4}=\frac1{26}.
+\]
+Thus 25 signed four-sets always admit a good split. Our local tests adapt the weights to the triples that must also succeed.
+
+We may pad a residual universe by unused points and restrict the resulting split back. Within either triple family delete duplicates and, when needed, add distinct triples to reach a specified size. We may do this because a solution of a strengthened system suffices. Triples in different families may coincide. Bounds on outside occurrences always include every occurrence still to be satisfied.
+
+\subsection{Completeness of the triple lists}
+
+Label the triples in each of several ordered families of sizes \(a_1,\ldots,a_j\). Write at each point the binary vector indicating the triples containing it. The multiset of these vectors, including the zero vectors, determines the labelled triples up to a permutation of points. Relabel triples within their own families. For equal hit and avoidance counts in a test invariant under sign exchange, allow the simultaneous interchange of the two families by complementing \(Z\).
+
+Suppose a representative has \(s\) distinct sorted images under these operations, with point multiplicities \(b_i\) for its distinct vectors. Each image gives \(n!/\prod_i b_i!\) labelled realisations. The checker verifies distinct triples of size three within each family, disjoint orbits, and
+\begin{equation}\label{eq:orbits}
+   \sum_{\text{representatives}} s\,\frac{n!}{\prod_i b_i!}
+   =\prod_{h=1}^j \left(\binom n3\right)_{\!a_h},
+\end{equation}
+where \((N)_a=N(N-1)\cdots(N-a+1)\). The right side counts all ordered choices, including overlaps across families. This proves exhaustion independently of the procedure used to find the representatives.
+
+In two applications a law may protect one or two additional triples chosen from an actual family. Delete their columns to reconstruct the initial systems and check \eqref{eq:orbits}. For each initial system lacking a law, test every possible first extra triple. If no actual single choice works, take two distinct actual extras. The checker tests every unordered pair for which neither single works, keeping the initial point labels fixed while forming the pair. Each application has at least two distinct extras available.
+
+\subsection{The mixed-triple threshold}
+
+Table~\ref{tab:T} lists unconditional tests. An entry \((h,k)\) means \(h\) hits and \(k\) avoidances, up to exchange of signs. Apart from the two cases described below, the \tagname{T} laws enforce the triples everywhere on the support and give \(MP<W\).
+
+\begin{table}[htbp]
+\centering
+\caption{Each test guarantees a good split for \(M\le M_0\) outside four-sets. We make no claim of sharpness. The first two rows imply Lemma~\ref{lem:mix}. The other rows treat specific centres.}\label{tab:T}
+\smallskip
+\begin{tabular}{@{}clrl@{}}
+\toprule
+\(n\) & Triple counts & Certified \(M_0\) & Test\\
+\midrule
+15 & All \(h+k=t\), \(0\le t\le5\) & \(25-t\) & \tagname{T}\\
+14 & All \(h+k=6\) & 19 & \tagname{T}, \tagname{B}\\
+14 & \((3,0)\) & 24 & \tagname{T}\\
+16 & \((3,2)\) & 20 & \tagname{T}\\
+16 & \((3,0),(4,0),(5,0)\) & \(23,22,21\) & \tagname{T}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For six triples on 14 points there are \(4\,262\) classes with six hits, \(22\,403\) with five, \(54\,063\) with four and \(36\,213\) with three, up to exchange of signs. Direct laws cover \(116\,939\) of the \(116\,941\) classes. The other two are given in Table~\ref{tab:B}. We write \(124\) for \(\{1,2,4\}\) and suppress unused points.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-triple systems requiring a choice of one outside list. The two middle counts give the eligible signed four-sets of each kind. The last column counts classes preserving each labelled triple.}\label{tab:B}
+\smallskip
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Hits & Avoidances & Root \(W\) & \(\LL\) & \(\RR\) & Classes\\
+\midrule
+\(124,135,236,456\)&\(236,456\)&\(564\,414\,368\)&212&100&13\\
+\(127,347,567\)&\(127,347,567\)&\(777\,386\,568\)&91&91&4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For either system take the first \tagname{B} law, called its root. It satisfies the triples. If 19 or fewer outside occurrences cover its support by their failures, at least one actual occurrence has failure mass \(w\) with \(19w\ge W\). Include equality. For a missed four-set the selected occurrence has sign \(\LL\), and for a contained four-set it has sign \(\RR\). Permuting points within equal incidence vectors gives the classes in Table~\ref{tab:B}, preserving the sign. The checker matches these classes exactly to the supplied child laws.
+
+Each child satisfies the six triple conditions and the selected occurrence on its whole support, with \(18P<W\) for its own masses. This handles the remaining outside occurrences. The child need not be supported on the root. A bad system would have to cover \emph{all} splits satisfying the six triples and the selected occurrence. Thus the two branches complete the second row of Table~\ref{tab:T}. For fewer than six conditions on 14 points we use the first row, adjoining one point, so the permitted number of four-sets remains \(25-t\). This proves Lemma~\ref{lem:mix}.
+
+\section{Fifteen colours}\label{sec:small}
+
+We prove Lemma~\ref{lem:small}. As \(132>15\cdot8\), take a centre of degree \(d\ge9\). Name the smaller sign \(\LL\) and its count \(a\), breaking ties arbitrarily. Each sign gives distinct tails on 14 points.
+
+\paragraph{Large degree or small minority.}
+For \(d\ge23\), with equal probabilities take a red centre and a uniformly chosen red five-set outside it, or a blue centre and a uniformly chosen red nine-set. For each sign the failure probabilities for an outside and an incident occurrence are, respectively,
+\[
+   \frac{\binom54+\binom94}{2\binom{14}4}
+       =\frac{131}{2002},\qquad
+   \frac{\binom53}{2\binom{14}3}=\frac{10}{728}.
+\]
+The sum over the \(33-d\) outside and \(d\) incident occurrences is less than one at \(d=23\) and decreases thereafter. Hence take \(9\le d\le22\). If \(a\le3\), set the centre blue and apply the three-hit row on 14 points in Table~\ref{tab:T}, since \(33-d\le24\).
+
+\paragraph{Four or five minority tails.}
+Use the \tagname{H} laws, in which the choice includes the value of the centre. When it is blue require all \(a\) hits. When it is red require \(b\) selected avoidances, \(0\le b\le2\). There are at least five \(\RR\)-tails. For \(a=4,5\) the test at \(d=a+5\) is
+\begin{equation}\label{eq:Hlow}
+   (28-a)P+(5-b)D<W,\qquad D\le P .
+\end{equation}
+Increasing \(d\) by one replaces a charge \(P\) by \(D\), so the test suffices at the actual degree. Among the 66 and 444 initial classes, respectively, 20 and 9 require a selected avoidance. The extension check of Section~\ref{sec:laws} tests \(7\,280\) and \(3\,276\) first choices, then \(171\,850\) and zero pairs.
+
+The narrowest relative margin in the strict tests occurs here. For hits \(126,348,569,789\) and \(b=0\), the two four-set maxima are \(20\,433\,489\) and \(20\,433\,524\), with \(D=3\,180\,620\). In integers,
+\[
+ 24\cdot20\,433\,524+5\cdot3\,180\,620
+       =506\,307\,676<506\,307\,981=W .
+\]
+
+\paragraph{At least six minority tails.}
+Now \(6\le a\le11\). Select six \(\LL\)-tails and enforce their hits when the centre is blue. At \(d=2a\) the required \tagname{H} test is
+\begin{equation}\label{eq:Hhigh}
+ (33-2a)P+(a-6)C+aD<W,\qquad D\le P .
+\end{equation}
+Again the test persists as \(d\) increases. For each \(a\) the checker finds a sufficient law for every one of the \(4\,262\) classes of six tails, with one class set aside when \(a\ge7\). A representative is
+\begin{equation}\label{eq:exception}
+  136,\ 145,\ 235,\ 246,\ 347,\ 567 .
+\end{equation}
+
+For \(a\ge7\), if any six tails lie outside this class, choose those six. Otherwise every six is a copy of \eqref{eq:exception}. These triples meet pairwise once, and any five cover all seven points. By retaining five and adding a seventh triple we see that it must use just those seven points. By varying the retained five it must meet each of the original six exactly once. Their 18 internal pairs leave just the pairs of \(127\). Hence that triple is forced, giving the seven lines of the Fano plane and precluding an eighth distinct triple.
+
+The \tagname{A} law enforces all seven hits when the centre is blue. It has \(D\le P\) and
+\[
+  19P+7D=19\cdot4\,089\,252+7\cdot2\,620\,612
+          =96\,040\,072<96\,138\,184=W .
+\]
+This covers \(a=7\) and every \(d\ge14\) in the exceptional case, finishing the proof of Lemma~\ref{lem:small}.
+
+\section{Low degrees and the largest palette}\label{sec:low}
+
+Take two centres \(x,y\) of the same degree \(d\), where \(d=6\) or \((q,d)=(16,5)\). Put \(n=q-2\). There are \(c=m_{xy}\ge1\) common occurrences. On removing the centres, the resulting \(c\) pairs have union \(U\) of size \(2c-h\). Each centre has \(r=d-c\) exclusive triples, the tails of occurrences containing it and missing the other centre. For each centre these triples cover all \(v=n-2c+h\) points outside \(U\), by pair coverage. The number of outside four-sets is \(M=33-2d+c\). In particular
+\begin{equation}\label{eq:range}
+ 2\le2c-h\le\min(2c,n),\qquad v\le3r,\qquad
+ 0\le h\le\min(2c-2,3d-n-c).
+\end{equation}
+Table~\ref{tab:grid} lists the resulting possibilities. The final column counts laws used in the partition argument. At \(q=16,d=6,c=2\) it counts only the mixed common signs. Section~\ref{sec:common} handles the one-sign cases for \(q=16,d=6,c=1,2\).
+
+\begin{table}[htbp]
+\centering
+\caption{Pairs of centres. Rows with several \(h\) values combine their counts. The coincident case reuses the first row with a smaller \(M\).}\label{tab:grid}
+\smallskip
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(q\)&\(d\)&\(c\)&\(h\)&\(M\)& Matrices & \tagname{G} laws\\
+\midrule
+16&5&1&0&24&12&12\\
+16&6&1&0&22&\multicolumn{2}{r}{Section~\ref{sec:common}}\\
+16&6&2&\(0,1\)&23&117&\(1\,076\)\\
+16&6&2&2&23&\multicolumn{2}{r}{coincident pairs}\\
+16&6&3&\(0,1\)&24&15&180\\
+16&6&4&0&25&2&16\\
+17&6&1&0&22&385&\(4\,615\)\\
+17&6&2&\(0,1\)&23&46&296\\
+17&6&3&0&24&5&20\\
+18&6&1&0&22&129&516\\
+18&6&2&0&23&12&24\\
+19&6&1&0&22&30&30\\
+\midrule
+\multicolumn{5}{@{}l}{Distinct entries used}&753&\(6\,785\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two partitions}\label{sec:grid}
+
+For \(h=0\) the common pairs are disjoint. For \(h=1\) order the two pairs sharing a point first, with all others disjoint. Set aside \(h=2\) for the moment. Every row using partition matrices has \(3r-v\le2\). Any \(j\ge1\) exclusive triples at a centre cover at least
+\[
+    v-3(r-j)\ge3j-2\ge j
+\]
+points outside \(U\). By Hall's theorem choose distinct representatives there. Assign the remaining points outside \(U\) to any triple containing them, once at each centre. This shortens each family to a partition of the same \(v\) points into \(r\) nonempty blocks of size at most three.
+
+A block stays attached to its own centre. Require the shortened list to succeed on its actual sign. Restoring deleted points preserves that success. For full blocks we may strengthen the requirement to both signs, meaning that the four-set including its centre must be split. For common lists keep both centres and the pair. Exchange signs to make the first common sign \(\LL\). When \(d=5\) or \(q=19\) also require the common four-set to be split.
+
+For ordered block sizes \(A,B\) in nonincreasing order, let \(m_{ij}\) be the number of points common to block \(i\) of the first partition and block \(j\) of the second. The matrix and common pairs determine all remaining incidences up to point permutation. Order the two shapes using centre exchange. Permute equal-sized blocks and, for equal shapes, allow transposition. An orbit of \(s\) distinct matrices contributes \(s v!/\prod_{ij}m_{ij}!\) labelled pairs of partitions. The checker sums these contributions over disjoint orbits and requires
+\[
+     \frac{v!}{\prod_i A_i!}\,\frac{v!}{\prod_j B_j!}
+\]
+for each pair of shapes permitted by \eqref{eq:range}.
+
+For each matrix a law fixes signs for the shortened lists and the common lists. It may also fix actual signs at some full blocks, requiring both signs at each of the others. If \(j\) full blocks are required to split, the law covers \(2^j\) choices of their actual signs. The checker requires these sets of assignments to be disjoint, by finding a conflicting fixed sign for each pair of laws, and checks their total size. There are \(2^{c-1+2r}\) choices after the first common sign is fixed. For \(q=16,d=6,c=2\) the second common sign is fixed to \(\RR\) here, halving that number. Each \tagname{G} law admits, at every supported \(Z\), one assignment of both centre values satisfying all its requirements and gives \(MP<W\).
+
+\paragraph{Coincident common pairs.}
+For \(h=2\) the table forces \(q=16,d=6,c=2\). The two common pairs coincide, so the common four-set occurs with both signs. The four exclusive triples at each centre partition the other twelve points. After coalescing the two common occurrences into a single split requirement, this is precisely the first row of Table~\ref{tab:grid}, with one fewer outside occurrence. This use of the first row requires \emph{both} signs of the common four-set. All twelve laws enforce them and allow 24 outside occurrences.
+
+\subsection{Common occurrences of one sign on 16 colours}\label{sec:common}
+
+Now \(d=6\), \(c=1\) or \(2\), and all common occurrences have sign \(\LL\) after exchange. Choose \(x\) to have at most as many exclusive \(\LL\)-tails as \(y\). Let \(X\) be these tails at \(x\), put \(a=|X|\) and \(k=6-c-a\). There are \(k\) exclusive \(\RR\)-tails at \(x\) and \(k_0\le k\) at \(y\). Extend the latter to a family \(Y\) of \(k\) distinct triples with maximum possible union on the 14 residual points. Keep \(y\) red, so all common lists succeed.
+
+If \(x\) is blue, it suffices to hit \(X\) and avoid \(Y\). Test this with \(MP<W\), where \(M=21+c=27-a-k\). If no such fixed law is supplied, still avoid \(Y\) and make \(x\) red exactly when some member of \(X\) is missed. Now the \(k\) exclusive \(\RR\)-tails at \(x\) incur a charge only on this change to red. The \tagname{D} test is
+\[
+   MP+kD<W .
+\]
+
+At totals \(a+k=5,4\), the fixed tests have \(5\,614\) and 403 classes, of which 69 and 12 are marked \tagname{X} for further treatment. Complementation exchanges the two families in the fixed test. For the conditional rule we check both assignments of their roles. Of the \(2(69+12)=162\) ordered cases, 152 have \tagname{D} laws. The ten remaining cases have the following properties, checked from their incidence vectors.
+
+\begin{enumerate}
+\item In seven cases \(c=1,\ k=4\) and \(|\bigcup Y|\le7\). The centre \(y\) has excess three, so \(j\) actual exclusive triples cover at least \(3j-3\) points. We can add three fresh points per new triple until fewer than three remain unused, and then cover the rest. Hence the maximum union for \(k=4\) is at least nine. In one case \(c=2,\ k=3\) and \(|\bigcup Y|<7\). The repeated partner \(x\) already uses one unit of excess. The same argument gives at least \(3k-2=7\) points.
+\item In two cases \(c=1,\ k=3,\ |\bigcup Y|=6\), and the two triples of \(X\) intersect. If \(k_0\le2\), maximising gives at least seven points, since two distinct triples cover at least four. Thus \(k_0=k\). Both centres have two exclusive \(\LL\)-tails and three exclusive \(\RR\)-tails, so we may choose the other centre in the tie. If that test also leaves an exception, the original \(x\) has three \(\RR\)-tails covering only six points. Its intersecting \(\LL\)-tails contribute at most five further points and the common pair at most two. This covers at most 13 of the required 14 partners outside the centres.
+\end{enumerate}
+
+This completes the proof for pairs of low degree.
+
+\subsection{A unique six on 19 colours}\label{sec:unique}
+
+All degrees are at least six and \(19\cdot7>132\). The case of two sixes has just been excluded. If \(x\) is the only six, the other 18 degrees are all seven. Its six tails partition those 18 points. On deleting the six occurrences, each point has degree six. Some \(y\) has at most two remaining occurrences on one sign. Otherwise each would have three on each sign, forcing \(4\mid54\). Call the chosen sign \(\LL\), and set \(y\) blue.
+
+The common pair \(Q\) and the five exclusive \(x\)-triples partition the 17 residual points. Require the at most two hits at \(y\), split each full exclusive list through \(x\), and require the common list to meet red. This last requirement is safe even if its sign is \(\RR\), since \(y\) is blue. Thus one may take \(x\) red if every one of its five triples contains blue, or \(x\) blue if every one of them and \(Q\) meet red.
+
+When there are two hits, together they use at least three distinct points outside \(Q\). Indeed, \(y\) has excess three, and both points of \(Q\) already occur with \(y\) in the common list. Of the six positions in the two hits, at least three must therefore be new. With fewer hits pad to two by triples on the fifteen points outside \(Q\).
+
+The \tagname{Y} check ranges over all \(\binom{17}{3}^2\) ordered choices, allowing repetition. Exactly \(460\,915\) meet the union condition. Permuting the five blocks, their internal points, the points of \(Q\) and the two hits gives 100 classes. Their laws enforce the stated extension rule and give \(21P<W\). There are \(33-6-7+1=21\) outside occurrences. This proves Lemma~\ref{lem:low}.
+
+\section{Choosing two colours of degree seven}\label{sec:seven}
+
+This section proves Lemma~\ref{lem:seven}. We work throughout on \(16\le q\le18\). Once two centres are removed, the residual universe can be padded to 16 points.
+
+\subsection{One common occurrence}
+
+Let \(d_x=7,\ d_y\ge7,\ \ell_x,\ell_y\le3\) and suppose the only common occurrence is on \(\RR\). There are at most \(33-7-7+1=20\) outside occurrences. Set both centres blue. Up to five distinct hits are covered by the five-hit test in Table~\ref{tab:T}. Six distinct hits require \(\ell_x=\ell_y=3\). In particular \(x\) has exactly three exclusive \(\RR\)-tails.
+
+Of the \(4\,277\) systems of six hits on 16 points, \(4\,275\) have a direct \tagname{T} law with \(20P<W\). The exceptions are \eqref{eq:exception} and
+\[
+  135,\ 146,\ 234,\ 256,\ 347,\ 567 .
+\]
+Keep \(y\) blue and enforce all three of its hits. Let \(x\) turn red if and only if one of its three hits is missed. The common occurrence stays safe, and the \tagname{F} laws give \(20P+3D<W\) for each of the \(\binom63=20\) choices of the mandatory three hits in each system. This proves part 1, including its use with a seven and an eight.
+
+\subsection{More common occurrences}
+
+Let \(x,y\) both have type \((3,4)\), sharing \(m\ge2\) occurrences, all on \(\RR\). For \(m=4\), take \(x\) blue and \(y\) red. Only the three hits of \(x\) remain, with 23 outside four-sets, covered by Table~\ref{tab:T}.
+
+For \(m=2,3\) set \(r=4-m\). Keep \(x\) blue and require its three hits. Set \(y\) red unless one of its \(r\) exclusive \(\RR\)-tails is contained in \(Z\). In that event set \(y\) blue and enforce \(b\) selected hits at \(y\), \(0\le b\le2\). The other \(3-b\) hits incur a charge only then. The common occurrences are safe through \(x\). With \(33-14+m=23-r\) outside occurrences, the \tagname{J} test is
+\begin{equation}\label{eq:J}
+    (23-r)P+(3-b)C<W .
+\end{equation}
+No triple repeats within a family. The three families may overlap one another. For \(r=1,2\) there are 180 and \(3\,381\) initial classes. Of these 11 and 21 need at least one selected hit. The checker tests \(6\,160\) and \(11\,760\) first choices, then \(11\,325\) and zero pairs as in Section~\ref{sec:laws}. There are three actual distinct hits at \(y\) from which to choose.
+
+\subsection{Finding a suitable pair}
+
+Suppose there are at least nine sevens of the same type at \(q=16,17\), or at least ten sevens at \(q=18\). Each has excess \(22-q\) and a unique smaller sign. At \(q=18\) first consider the case where both smaller signs occur. Take \(x\) from the smaller group. At least five sevens have the opposite smaller sign, and at most four partners of \(x\) are repeated. Choose a singly occurring partner \(y\) among those five or more. Give each centre the value satisfying its larger sign. The values are opposite, and the common list uses one smaller-sign position. Up to sign exchange there are at most three hits and two avoidances, with 20 outside occurrences. Table~\ref{tab:T} applies.
+
+It remains to consider sevens with the same smaller sign, say \(\LL\).
+
+\paragraph{A minority of size at most two.}
+Suppose some such \(x\) has \(\ell_x\le2\). At most six partners occur with \(x\) on \(\LL\). At \(q=18\) at least three other sevens share no \(\LL\)-list with it. One shares at most two \(\RR\)-lists, by excess four. Both blue require at most five hits with at most 21 outside four-sets.
+
+At \(q=16,17\) the sevens under consideration have identical types. We can find a seven with three other sevens sharing no \(\LL\)-list unless there are just nine in the group and \(\ell_x=2\). Even then, if each had at most two such partners, all its six \(\LL\)-positions for partners would go to six different members of the group. Every \(\LL\)-list meeting the nine would be wholly among them, forcing \(4\mid18\). Thus three partners exist for some \(x\). Excess at most six gives one with at most three common occurrences. Both blue now require at most four hits with at most 22 outside four-sets. These bounds are in Table~\ref{tab:T}.
+
+\paragraph{Nine points of type \((3,4)\).}
+We claim that among any nine such points there are two sharing no \(\LL\)-list. Suppose every pair shares one. Each point has nine \(\LL\)-positions to cover its eight partners. Hence every \(\LL\)-list meeting the nine contains at least three of them, and each point lies in at most one list with exactly three. If \(b\) is the number of these latter lists, then
+\[
+  0\le b\le3,\qquad 4\mid(27-3b),\qquad\text{so }b=1 .
+\]
+The three points in this list can repeat none of their eight partners. Each must lie in two further lists internal to the nine. There are six internal lists and each contains at most one of the three. Consequently each contains exactly one.
+
+At each of the three points, its two internal lists split the six points outside the chosen three into two triples. Label the triples of each partition 0 and 1. Each of the six points now has a three-bit word. Two complementary words would give points sharing no \(\LL\)-list. Two equal words would repeat a partner twice, exceeding the one spare position. There are just four complementary pairs of words, so six distinct words with no complementary pair are impossible.
+
+The resulting pair shares between one and four \(\RR\)-occurrences and no \(\LL\)-occurrence. The preceding tests prove part 2 of Lemma~\ref{lem:seven}, completing the proof of Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\section{Verification and scope}\label{sec:check}
+
+The numerical part of the proof consists of finite inequalities, the coverage checks supporting them and the degree calculation in Section~\ref{sec:main}. Table~\ref{tab:rows} gives the inventory. The initial weights were found by numerical searches and converted to bounded integers. For the weights and programs see \href{https://github.com/acastro98/research/releases/download/ep0629-checks-v1/EP0629-checks-v01.zip}{\texttt{EP0629-checks-v01.zip}} on GitHub (\texttt{acastro98/research}, tag \texttt{ep0629-checks-v1}). The archive and section numbers are unchanged from v01. Verification requires no optimisation or result for an earlier order.
+
+\begin{table}[htbp]
+\centering
+\caption{Integer laws in the companion archive. The two roots in \tagname{B} select a branch. The other 17 laws in that row close the branches. The 81 \tagname{X} markers contain no law.}\label{tab:rows}
+\smallskip
+\begin{tabular}{@{}crl@{}}
+\toprule
+Tag & Laws & Use\\
+\midrule
+\tagname{T}&\(137\,130\)& Fixed triple requirements\\
+\tagname{B}&19& Outside occurrences in Table~\ref{tab:B}\\
+\tagname{H}&\(10\,286\)& Centre of degree at least nine\\
+\tagname{A}&1& Seven lines in Section~\ref{sec:small}\\
+\tagname{G}&\(6\,785\)& Pairs of partitions in Table~\ref{tab:grid}\\
+\tagname{D}&152& Conditional choice in Section~\ref{sec:common}\\
+\tagname{Y}&100& Unique six on 19 colours\\
+\tagname{F}&40& One common occurrence, six hits\\
+\tagname{J}&\(4\,729\)& Two or three common occurrences in \eqref{eq:J}\\
+\midrule
+ & \(159\,242\) & Total\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducing the arithmetic}
+
+Extract the archive into a writable directory. From its root run
+\begin{center}
+\texttt{python3 -B v39/verify.py}
+\end{center}
+with Python 3.9 or later, standard library \texttt{lzma}, assertions enabled, and a C++17 compiler supporting the GCC or Clang bit operations. The included \texttt{README.md} specifies the order of the integer weights, the encodings of the families and the optional checks. The five compressed tables occupy \(126\,651\,680\) bytes. The verifier checks their digests before use.
+
+For the full replay with auxiliary checks use \texttt{python3 -B check\_all.py}. The archive's SHA-256 digest, read across the two lines, is
+\begin{center}
+\ttfamily
+645bc20f32a4342aee8d81b384a15bf2\\
+a7a1381aaea38687987f3ca271bf89be
+\end{center}
+
+For each law, \texttt{price.cpp} reconstructs the permitted states and expands weights to individual labelled sets. An omitted state has mass zero. The same weight may apply at several sets, in which case it is added once for each. All entries lie between zero and \(10^6\). There are at most \(2^{17}\) residual sets, with at most two contributions per set, so nonnegative partial sums and even \(19W\) fit in signed 64-bit integers. The subsequent comparisons in Python use integers or exact fractions.
+
+Two algorithms compute all four-set event masses and all triple event masses used for charges. The first adds the mass of each state to the relevant subsets of its red or blue points. The second starts from an array \(a(S)\) of state masses on the required colour, restricted to the active centre value for a triple charge. For each point \(i\) in turn, it performs
+\[
+  a(S)\ \gets\ a(S)+a(S\cup\{i\})\qquad (i\notin S).
+\]
+After all points, \(a(S)\) is the original mass of all supersets of \(S\). The two calculations must agree on every event, including zero events, before taking maxima. They share the expansion of a law. The \(359\,473\,268\) event masses yield the maxima used by \texttt{census.py} to check the bounds and coverage. A separate program, \texttt{profiles.py}, checks the degree calculation, including \(147<148\).
+
+\subsection{A separate computation by cell counts}
+
+A second implementation, \texttt{audit/cells.cpp}, reads the original weights without the preceding expansion. Partition the points into cells of identical incidence, including membership in any selected outside list. For uncompressed data take singleton cells. Let \(b_i\) be the sizes of the cells and \(a_i\) the counts of points of the failure colour, blue for a miss and red for containment. Consider a fixed event using \(e_i\) points of each cell. At one supported count vector with weight \(w\) per labelled set, its contribution is
+\begin{equation}\label{eq:cells}
+  w\,\frac{\displaystyle\prod_i\binom{b_i}{a_i}\binom{a_i}{e_i}}
+            {\displaystyle\prod_i\binom{b_i}{e_i}} .
+\end{equation}
+The numerator counts pairs of a state and a target contained in its failure colour, with the given cell counts. Permutations within cells make the contribution equal for every target counted by the denominator. The test includes only states with the required centre value for a conditional charge.
+
+For a small example take the \tagname{T} row on 15 points with a single hit. The cells are the hit triple and its complement. For each of one, two or three red points on the triple, the weights per labelled set of total red size seven and eight are, respectively,
+\[
+   (10\,000,8\,439),\quad (8\,066,6\,731),\quad (7\,099,7\,068).
+\]
+All other states have weight zero. Summing over the six possibilities gives \(W=94\,706\,073\). A four-set meets the triple in \(j=0,1,2,3\) points. Formula~\eqref{eq:cells}, with \((e_1,e_2)=(j,4-j)\), gives maximum miss and containment masses \(3\,869\,328\) and \(3\,933\,213\), both at \(j=1\). Hence \(24P=94\,397\,112<W\).
+
+The program accumulates numerators, checks divisibility and compares the resulting total masses and separate event maxima with the primary output for every law. It also recovers the full lists of eligible signed four-sets in Table~\ref{tab:B}. Run \texttt{audit/recount.py} as specified in the archive. This tests the interpretation of weights and signs by a different calculation.
+
+\subsection{Coverage and controls}
+
+The archive includes additional checks of individual risks. A direct enumeration of labelled point sets in \texttt{direct.py} checks the two branching trees and selected narrow inequalities. The program \texttt{unsigned.py} checks the twelve matrices with a split common set. The test \texttt{negative.py} deliberately corrupts weights, signs and orbit coverage and requires rejection. The separate degree computation is described in Section~\ref{sec:main}.
+
+A check by Burnside's lemma in \texttt{fixed.py} predicts the counts for 33 families of systems, 17 partition shape pairs and the unique-six case before comparing them to the census. For instance, for a permutation \(g\) of points the number of invariant families of \(a\) triples is
+\[
+  [z^a]\prod_O (1+z^{|O|}),
+\]
+where \(O\) runs through the orbits of \(g\) on triples. For two named families multiply the fixed counts. For equally sized interchangeable families the term for an interchange is the single-family count for \(g^2\), since the second family must be the image of the first. These counts check the size of the census. The actual representative, sign and mass tests remain necessary.
+
+All implementations still rely on the same mathematical reduction. A correct sum cannot repair a missing hypothesis when passing from a graph to a local test. In particular, the coincident pairs in Section~\ref{sec:grid} require protection of both signs, and the two root laws in Table~\ref{tab:B} require separate child tests. The proof uses the stated reductions as well as the accompanying finite data. It does not determine \(n(4)\) exactly or address the general function \(n(k)\).
+
+\clearpage
+\section*{Contributions and use of AI}
+Adrián Castro Puertas chose the question and authorised the preparation of this manuscript. OpenAI Codex developed the argument, produced the certificate data and verification programs, ran the checks and drafted the manuscript. The separate implementations are computational cross-checks from the same investigation.
+
+In a single conversation, ChatGPT Pro reviewed the first draft and its archive, then rechecked a revised draft with the same archive. The reviewer reported general prior context about related research and successful replays of the finite checks. The revision made the hypotheses of Proposition~\ref{prop:identify} and the scope of Table~\ref{tab:T} explicit. The proof has not undergone independent human review or formal proof checking.
+
+\begin{thebibliography}{9}
+
+\bibitem{EP}
+T.~F. Bloom, \emph{Erd\H{o}s problem \#629}, Erd\H{o}s Problems,
+\url{https://www.erdosproblems.com/629}, accessed 20 December 2026.
+
+\bibitem{ERT}
+P.~Erd\H{o}s, A.~L. Rubin and H.~Taylor,
+\href{https://users.renyi.hu/~p_erdos/1980-07.pdf}{Choosability in graphs},
+\emph{Congressus Numerantium} \textbf{26} (1980), 125--157.
+
+\bibitem{HMT}
+D.~Hanson, G.~MacGillivray and B.~Toft,
+\href{https://combinatorialpress.com/article/ars/Volume\%20044/volume-44-paper-14.pdf}{Choosability of bipartite graphs},
+\emph{Ars Combinatoria} \textbf{44} (1996), 183--192.
+
+\bibitem{Plasma}
+Plasma,
+\href{https://erdosproblems.ai/wiki/theory/combinatorics/L275_bipartite_order_30_four_choosable}{Proof that bipartite graphs of order at most 30 are 4-choosable},
+Erd\H{o}s Problems AI, L275, 4 November 2026.
+
+\bibitem{K31}
+N.~Kadalge, Every bipartite graph on at most 31 vertices is 4-choosable,
+preprint, 13 December 2026.
+\href{https://doi.org/10.5281/zenodo.25167013}{doi:10.5281/zenodo.25167013}.
+
+\bibitem{K32}
+N.~Kadalge, Every bipartite graph on at most 32 vertices is 4-choosable,
+preprint, version 2, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25176576}{doi:10.5281/zenodo.25176576}.
+
+\bibitem{KP}
+N.~Kadalge, Jams of total at most 39: lower bounds on small and large palettes (Erd\H{o}s problem 629, \(k=4\)), preprint, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25210874}{doi:10.5281/zenodo.25210874}.
+
+\end{thebibliography}
+\end{document}

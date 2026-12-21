@@ -46,6 +46,14 @@ How many equal coins can you keep if no two kept coins may touch? In one packing
 
 *Hexagon v1 · 18 December 2026 · Preprint · Independent human review pending*
 
+**[Four-choosability of bipartite graphs on at most 33 vertices](mathematics/combinatorics/bipartite-lists-33/)**
+
+Each vertex has its own list of four colours. Can neighbours always choose different colours? For bipartite graphs with **at most 33 vertices in total**, the answer is yes. The smallest possible counterexample has **34 to 40 vertices**.
+
+[Read the preprint](https://hexagonmath.org/2612.05304v1) · [PDF](mathematics/combinatorics/bipartite-lists-33/v1/bipartite-lists-33-v1.pdf) · [Reproduce the results](mathematics/combinatorics/bipartite-lists-33/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/bipartite-lists-33/v1/) · [Download the checks](https://github.com/acastro98/research/releases/download/ep0629-checks-v1/EP0629-checks-v01.zip)
+
+*Hexagon v1 · 21 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**
