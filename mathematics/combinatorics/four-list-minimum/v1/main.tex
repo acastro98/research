@@ -1,0 +1,1285 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{The minimum order of a bipartite graph\texorpdfstring{\\}{ }that is not 4-choosable}{\ResearchAdrian}{Four-list colouring of bipartite graphs}{Graph theory}{Preprint}
+\renewcommand{\ResearchAuthor}{\ResearchAdrian\\[2pt]
+  {\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{computation}[theorem]{Finite check}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\op}{\mathrm{opp}}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+A bipartite graph can fail to be colourable from lists of four colours
+on 40 vertices, as shown by Hanson, MacGillivray and Toft.
+We prove that every bipartite graph on at most 39 vertices is
+4-choosable. Thus the minimum total order is 40.
+Our computer-assisted proof treats two families of signed lists
+simultaneously with their shorter restrictions. A proposed table of
+necessary conditions on the six list counts is certified by descent
+on the palette size and a weight. To distinguish families with the
+same counts we track incidences on up to six marked colours.
+Extending a marked set by one colour gives an exact vector sum.
+Integer tests on such sums exclude all remaining cases. We specify
+the finite checks and the conditions under which information may
+be shared between equal incidence types.
+\end{abstract}
+
+\section{The question}
+
+Give each vertex of \(K_{19,20}\) a list of four distinct colours. The
+lists may be different at every vertex, and the number of colour
+names is unrestricted. Can we always choose a colour from each list
+so that adjacent vertices receive different colours? The analogous
+question for \(K_{20,20}\) has a negative answer. Even a positive
+answer for \(K_{19,20}\) would leave the other bipartitions of 39 to
+consider.
+
+A graph is \emph{4-choosable} if such a proper colouring exists for
+every assignment of four-element lists. Write \(n(4)\) for the least
+\emph{total} number of vertices of a bipartite graph that is not
+4-choosable. This is the four-colour case of Erd\H{o}s problem
+\#629 \cite{problem,ert}.
+
+\begin{theorem}\label{thm:main}
+Every bipartite graph on at most 39 vertices is 4-choosable.
+Consequently \mbox{\(n(4)=40\)}.
+\end{theorem}
+
+This is a computer-assisted theorem. The proof uses the three
+finite checks stated below. The mathematical argument specifies
+what each check must establish and why the exclusions suffice.
+Section~\ref{sec:replay} describes the separate verification files
+and the scope of the tests.
+
+\subsection{Earlier work and the difference at order 39}
+
+Erd\H{o}s, Rubin and Taylor \cite[pp.~128--129]{ert} related the
+problem to Property~B. A two-colouring of the colour names in
+which every list uses both colours certainly suffices. For lists on
+two sides we need only one of the two colours in each list, prescribed
+by its side. Consequently, an unsigned hypergraph with no such
+two-colouring does not by itself give a bad assignment of the same
+size. One can put every edge on both sides at a cost of two vertices
+per edge.
+
+The upper bound is due to Hanson, MacGillivray and Toft
+\cite[Theorem~3 and Corollary~3.1]{hmt}. We recall their construction
+in Section~\ref{sec:upper}. Kadalge \cite{order} proved 4-choosability
+through order 32. In a separate preprint \cite[Theorems~1--4 and
+Corollary~5]{palette} he showed that any failure through 39 would
+give one on 12 to 21 colours with every pair of colours occurring
+together. For instance, the lower bounds on the total for 12 and
+21 colours in that reduction are 36 and 37, respectively. Neither
+excludes total 39. Kadalge \cite[Section~6.4]{palette} also records
+both examples in Section~\ref{sec:upper}. Castro Puertas \cite[Theorem~1]{c33} proved
+4-choosability through 33, using, in particular, identifications of
+colours after fixing others. We use the classical
+split and identification arguments \cite{ert,hmt} and the terminology
+of a \emph{jam} from this line of work.
+
+Our contribution is the lower bound through 39. We do not import
+the lower bounds or computational certificates in
+\cite{order,palette,c33}. We prove a single statement that includes
+the necessary smaller-palette claims. The extra statements concern
+lists of lengths two and three arising in the proof. They give no
+claim here about the minimum order for any other list size.
+
+\subsection{A guide to the argument}
+
+A small obstruction has two competing features. Identifying colours
+can make its palette small, while assigning colours can make its lists
+short. We allow short lists from the outset. A table records which
+numbers of lists of each length and sign we are prepared to leave
+open. There is no need to realize a single row of this table. One
+must instead exclude a least counterexample to its necessity and
+also exclude a least all-four counterexample, whether listed or not.
+
+The main local calculation is a count in two orders.
+For example, if exactly three positive four-lists meet a marked set
+in precisely the same pair, they contribute six incidences outside
+the marked set. Each possible new colour must give one of a set of
+vectors of contributions, with many similar demands to meet
+simultaneously. Even when each coordinate separately can sum to its
+target, a linear combination may make the joint demand impossible.
+We use this observation successively on larger marked sets.
+The delicate point is that distinct colours may make identical
+contributions. Our tests allow repetitions and only remove a type
+when its presence would violate a necessary condition.
+
+\section{Signed lists and the upper bound}\label{sec:upper}
+
+Complete the graph between its two shores. Write a positive occurrence
+for each list on the first shore and a negative one for each on the
+second. The points of the palette are the original colour names.
+A \emph{split} assigns red or blue to each point so that every positive
+occurrence contains a red point and every negative occurrence a blue
+point. An instance with no split is a \emph{jam}. We count occurrences
+with multiplicity, even when the underlying sets coincide.
+
+A split colours the completed graph by choosing a point of the required
+colour at each vertex. Conversely, in a proper colouring of the
+complete bipartite graph the points used on the two shores are disjoint.
+Colour them red and blue, respectively, and assign the rest arbitrarily.
+Thus it suffices to rule out jams for the lower bound. For the upper
+bound a jam gives an obstruction on the complete bipartite graph itself.
+An empty shore can never give a jam of nonempty lists.
+
+We spell out two instances of the even construction of Hanson,
+MacGillivray and Toft \cite[pp.~190--191]{hmt}, who trace the
+construction to Abbott and Hanson. Start with the pairs
+\[
+  \{0,1\},\quad \{2,3\},\quad \{4,5\},\quad \{6,7\}.
+\]
+Of their sixteen transversals, give those with odd sum positive sign
+and those with even sum negative sign. For each original pair \(P\)
+and each signed auxiliary pair \(Q\), add \(P\cup Q\) with the sign of
+\(Q\). Either choice below supplies six auxiliary occurrences.
+\begin{itemize}
+\item On \(\{8,9,10\}\) use all three pairs on each side. The two
+shores have sizes \(8+4\cdot3=20\) and \(20\).
+\item Use \(\{8,9\}\) and \(\{10,11\}\) on the positive side and their
+four transversals on the negative side. The shore sizes are \(16\)
+and \(24\).
+\end{itemize}
+If some original pair is entirely blue and another entirely red,
+the auxiliary pairs must themselves admit a split. This fails by
+majority in the first system. In the second, a red point chosen in
+each positive pair gives an all-red negative pair.
+
+Otherwise some colour is available in all four original pairs. If
+one of them has both points of that colour, we can form transversals
+of that colour of either parity. One violates its sign. In the remaining
+case each pair is split. The all-red and all-blue transversals have the
+same parity since they differ in all four choices. Again one violates
+its sign. This proves \(n(4)\le 40\) without computation.
+
+\section{A simultaneous induction}\label{sec:induction}
+
+From now on allow lengths \(2,3,4\), still with distinct points in
+each occurrence, and at most 39 occurrences in total. The
+\emph{signature} and its cumulative vector are
+\begin{align*}
+ t&=(p_2,p_3,p_4,n_2,n_3,n_4),\\
+ c(t)&=(p_2,p_2+p_3,p_2+p_3+p_4,\ n_2,n_2+n_3,n_2+n_3+n_4).
+\end{align*}
+Here \(p_k,n_k\) count the occurrences of length \(k\) on the two
+sides. Write \(s\preceq t\) if \(c(s)\le c(t)\) coordinatewise.
+Adding an occurrence or shortening one, within our domain, moves
+upwards in this order.
+
+\subsection{The table and the claim}
+
+A row of the table consists of an integer \(r\) and a signature \(s\).
+Use the union of the 42 rows of \file{five.txt} and the 8,553 rows
+of \file{envelope.txt} in the verification files, together with all
+their sign exchanges. The exact files are specified in
+Section~\ref{sec:replay}. Define
+\[
+ \rho(t)=\min\{r:(r,s)\text{ is a row and }s\preceq t\},
+ \qquad \min\varnothing=+\infty .
+\]
+Call \(t\) \emph{admitted at \(q\)} if \(\rho(t)\le\max(5,q)\).
+Admission is preserved by increasing \(q\) and by increasing \(t\)
+in the cumulative order. It is an allowance for a possible jam.
+An admitted signature need never occur in one. In particular,
+\(\rho(t)=5\) gives no lower bound of five on the number of used
+points.
+
+The second file is a proposal for the induction statement. To see the freedom in choosing it,
+adding a row can spare some direct exclusions but can also weaken
+tests on every larger palette. We verify the following two assertions
+together, for the \emph{given} table.
+\begin{proposition}\label{prop:induction}
+On at most 22 points, within the above domain, every jam is admitted
+at its palette size. There is no jam consisting solely of four-sets,
+including among the admitted signatures.
+\end{proposition}
+
+The size restriction suffices. Identify any two points occurring
+together in no list. Lengths are unchanged and any split after the
+identification lifts by giving the two points the same colour. Remove
+unused points. Iterate until every pair occurs together. If \(q\)
+points remain, each has degree at least \(\lceil(q-1)/3\rceil\).
+There are at most \(4\cdot39=156\) incidences, whereas
+\(23\cdot8>156\). This reduces a jam to at most 22 points. For a jam
+of four-sets the reduction preserves all lengths and both shore sizes.
+
+\subsection{The base}
+
+Pad a palette of size at most five to size five. In the all-four case
+a partition into two and three points always works. For the other
+assertion index the \(2^5\) binary assignments by their sets of red
+points. For each signed list \(A\) let \(V(A)\) comprise the assignments
+violating it, and put \(e(A)=c(t_A)\) for its one-list signature.
+A jam is exactly a cover by the sets \(V(A)\).
+
+For a set \(U\) of assignments, let \(M(U)\) be the componentwise
+minimal cumulative costs of covers of \(U\). With \(M(\varnothing)
+=\{0\}\), choose any \(u\in U\) when \(U\ne\varnothing\) and use
+\[
+ M(U)=\min_{\le}\!
+ \bigcup_{A:\,u\in V(A)}
+ \{e(A)+w:w\in M(U\setminus V(A))\}.
+\]
+Indeed every cover has a member violating \(u\), and every such
+completion covers \(U\). Discarding dominated costs before addition
+is valid by translation invariance. The argument strictly decreases
+\(|U|\), and repeated lists cannot improve a cost.
+
+\begin{computation}[Base]\label{check:base}
+For all 32 assignments the recurrence gives 42 minimal vectors.
+Converting each cumulative triple to successive differences and
+prefixing \(5\) reproduces \file{five.txt}.
+\end{computation}
+It follows that any jam on at most five points is admitted. No
+assumption about the second input file is needed here.
+
+\subsection{What a least violation would imply}
+
+Suppose Proposition~\ref{prop:induction} fails. Among jams witnessing
+either failure, choose one minimizing first the number \(q\) of
+\emph{used} points and then the integer
+\[
+                  W=\sum_A 5^{4-|A|}.
+\]
+Thus \(6\le q\le22\). Any jam obtained within the domain on a
+smaller palette must be admitted, even if its weight has increased.
+If a modification leaves \(q\) unchanged but decreases \(W\), the
+same conclusion holds.
+
+\begin{lemma}\label{lem:minimal}
+Every pair occurs together. Every occurrence is essential. On each
+sign the lists form an antichain without repetitions. Each point occurs
+on both signs. For every occurrence \(A\) and every \(x\in A\), some
+opposite occurrence \(B\) has \(A\cap B=\{x\}\).
+\end{lemma}
+\begin{proof}
+A merger of a missing pair would preserve a violation. If deleting a
+list left a jam, non-admission would persist by the cumulative order
+when that was the failure, and uniform length four would persist in
+the other case. Deletion decreases \(W\) if it does not decrease \(q\).
+This gives essentiality and rules out repetitions and containments
+on one side. At a point occurring on only one side, all incident
+lists could be met simultaneously by that point, making their removal
+harmless to failure.
+
+Take a split after deleting \(A\). It must miss \(A\). Change just
+\(x\) to the colour required by \(A\). A newly violated opposite list
+contains \(x\) and avoids \(A\setminus\{x\}\), since all those other
+points still have the colour required by the opposite sign.
+\end{proof}
+We call the last conclusion the \emph{private singleton condition}.
+These conclusions concern the chosen minimum. We do not assume them
+for an arbitrary restriction.
+
+\begin{lemma}[Forced intersections]\label{lem:cross}
+Let \(A,B\) have opposite signs, lengths \(i<4\) and \(j\), respectively.
+Consider the signature obtained by replacing one occurrence of the
+class of \(A\) by \(j\) occurrences of its sign and length \(i+1\).
+If the new total is at most 39 and this signature is not admitted
+at \(q\), every occurrence of the first class meets every occurrence
+of the second.
+\end{lemma}
+\begin{proof}
+For disjoint \(A,B\), replace \(A\) by all \(A\cup\{b\}\), \(b\in B\).
+Every split meeting \(B\) gives at least one such \(b\) the colour
+wrong for \(A\), so a split of the new family would meet \(A\).
+The resulting jam has weight contribution from these new occurrences
+equal to \(j/5<1\) times the old contribution of \(A\). This contradicts
+minimality.
+\end{proof}
+This test at the current \(q\) uses the weight. An induction on the
+number of occurrences would not justify it. We may try either order
+of the two classes when its hypotheses hold.
+
+\section{Tests on a marked set}\label{sec:local}
+
+We now give necessary conditions for this least violation. A failed
+condition excludes a possibility. Passing any collection of tests
+need not produce a set system.
+
+\subsection{Restrictions}\label{sec:children}
+
+Fix red or blue on some marked points and, optionally, identify
+other marked points in disjoint blocks. Discard each list meeting
+a fixed point of its required colour. In any other list delete
+fixed points and count each block it meets just once. A split of the
+result would lift to one of the original family. Every nontrivial
+operation here decreases the palette. With \(f\) points fixed and
+blocks \(B\) of size at least two, use
+\[
+                       r=q-f-\sum_B (|B|-1)
+\]
+as an upper bound on the new size. Some points may have become
+unused. Lists may now repeat, coincide across signs, or even have
+size zero or one.
+
+\begin{lemma}\label{lem:child}
+Suppose \(r<q\). Every such restriction of a least violation passes
+the following test. To retain a restriction is to end the test
+without exclusion.
+\begin{enumerate}
+\item Retain if a list is empty or both signs have a singleton.
+\item With no singleton and no empty list, require admission at \(r\).
+\item With singletons of just one sign, require a nonempty opposite
+family. Retain if there are at least two singletons or an opposite
+list of length two.
+\item In the remaining case remove the unique singleton, keep all
+other counts of its sign and shorten all opposite lists by one in
+the counts. Require admission at \(r-1\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first two rules follow from permissiveness and descent,
+respectively. With only one sign and no empty list, a constant
+assignment would suffice. For the last rule fix the forced point.
+Remove the lists it meets correctly and delete it from the opposite
+lists. Also shorten by one each opposite list that did not contain
+it, choosing any member to delete. This only makes the requirements
+harder. The resulting jam still has lengths at least two, has total
+at most 39 and uses at most \(r-1\) points. It is admitted by descent.
+Restoring in the counts the discarded non-singletons of the first
+sign increases the cumulative vector. This justifies the test even
+when those restored counts cannot be realized on \(r-1\) points.
+\end{proof}
+
+There is an extra test after fixing just one point without producing
+a singleton. If \(q>6\) and the residual signature is not admitted
+at \(q-2\), the restriction must use all \(q-1\) points, cover all
+their pairs and use both signs at each point. Otherwise drop an
+unused point, merge a missing pair or satisfy a point used by only
+one sign. This would give a jam on at most \(q-2\) points with a
+weakly smaller signature, contradicting descent and upward closure.
+We use this conclusion only in this circumstance.
+
+\subsection{Counting lists and assignments}
+
+Index the six classes by \(j\), with length \(k_j\), sign as in \(t\),
+and count \(t_j\). Write \(kt\) for the vector with entries \(k_jt_j\),
+and similarly for other coordinatewise products. Pair coverage and
+coverage of each layer of the binary cube imply
+\begin{align}
+ \sum_j \bin{k_j}{2} t_j &\ge \bin q2, \label{eq:pairs}\\
+ \sum_{k=2}^4\left(p_k\bin{q-k}{b-k}
+           +n_k\bin{q-k}b\right)&\ge \bin qb \qquad(0\le b\le q).
+ \label{eq:layers}
+\end{align}
+A binomial coefficient outside its range is zero. In
+\eqref{eq:layers} there are \(b\) blue points. A violated positive
+list must be entirely blue, a violated negative one entirely red.
+Every assignment contributes at least once on the left.
+
+For a marked set \(X\) and \(S\subseteq X\), write \(H(S)\) for
+the vector counting lists containing \(S\), and \(h_X(S)\) for the
+vector counting lists whose intersection with \(X\), their
+\emph{trace}, equals \(S\). In particular \(H(\varnothing)=t\).
+Recover exact traces by decreasing subset size, using
+\begin{equation}\label{eq:invert}
+          h_X(S)=H(S)-\sum_{S\subsetneq T\subseteq X}h_X(T).
+\end{equation}
+Every entry must lie between zero and \(\bin{q-|X|}{k_j-|S|}\).
+For fixed \(S\) and one sign there is the stronger condition
+\begin{equation}\label{eq:chain}
+ \sum_{j\text{ of this sign}}
+ \frac{h_X(S)_j}{\bin{q-|X|}{k_j-|S|}}\ \le\ 1 ,
+\end{equation}
+omitting terms of zero capacity after requiring zero count.
+The exterior parts of lists with this trace form an antichain by
+Lemma~\ref{lem:minimal}. Initial segments of a random ordering of
+the exterior meet it at most once in total, and the sum is the
+expected number of hits. The same lemma forbids a proper same-sign
+superset of a whole list inside \(X\). If a list contains \(X\),
+each singleton of \(X\) must occur as an exact opposite trace.
+
+Crucially, the trace counts also suffice to compute all the residual
+lengths for any specified restriction on \(X\). A list of length \(k\)
+and trace \(S\) that is not discarded has length \(k-|S|\) plus
+the number of free blocks met by \(S\), with unassigned single points
+counted as singleton blocks. Thus no knowledge of the exterior names
+is needed for Lemma~\ref{lem:child}.
+
+\subsection{Extending by one point}
+
+\begin{lemma}[Extension sum]\label{lem:sum}
+For every class \(j\) and every \(S\subseteq X\),
+\begin{equation}\label{eq:extend}
+ \sum_{z\notin X} h_{X\cup\{z\}}(S\cup\{z\})_j
+             =(k_j-|S|)h_X(S)_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each list counted on the right has exactly \(k_j-|S|\) exterior
+points, each giving one term on the left.
+\end{proof}
+This includes \(S=\varnothing\). All coordinates must be met by
+the \emph{same} \(q-|X|\) choices. In particular any positive entry
+of \(h_X(S)\) for \(|S|<k_j\) needs at least one extension positive
+there. There is no distinctness condition on the vectors supplied
+by different exterior points.
+
+\section{Certifying impossible sums}\label{sec:cuts}
+
+We give the arithmetic behind the exclusions separately from the
+generation of rows. This distinction matters because a list of
+directions in a data file would be useless as a certificate if it
+could eliminate a row on its own.
+
+\begin{lemma}\label{lem:cut}
+Suppose \(g\) is a sum of \(m>0\) rows, with repetition, from a
+nonempty finite set \(V\subset\Z^d\). For any integer linear form
+\(L\), put \(l=\min_{v\in V}L(v)\), \(u=\max_{v\in V}L(v)\) and
+\(d_L=\gcd_{v\in V}(L(v)-l)\). Then
+\begin{align}
+ ml\le L(g)&\le mu, &
+ L(g)-ml&\equiv0\pmod{d_L}\quad(d_L>0).\label{eq:cut}
+\end{align}
+Every row \(v\) used in this sum satisfies
+\begin{equation}\label{eq:delete}
+       L(g)-(m-1)u\le L(v)\le L(g)-(m-1)l.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum the intervals and the congruences for the \(m\) terms. For
+\eqref{eq:delete} sum the intervals for all terms other than one
+specified occurrence of \(v\).
+\end{proof}
+
+It is therefore sound to reject on failure of~\eqref{eq:cut}, or
+on an empty set of available rows, and to delete individual rows
+failing~\eqref{eq:delete}. After each deletion the argument applies
+afresh. The checker tries coordinates, sums and differences of two
+coordinates in dimensions at most 12, and selected integer linear
+forms. A test may be omitted. For example, the congruence need only
+be tried when the interval test cannot delete anything. Every
+effective test uses the current rows and required sum.
+
+We also need sums constrained by inequalities. For a required sum
+\(b\) in some coordinate replace its value \(a\) on each row by
+\(ma-b\), reversing the sign for a lower bound. Now the total in
+each coordinate must be zero for an equality and nonpositive for
+an inequality. A linear combination strictly positive on every
+available row is a contradiction if its coefficients at inequality
+coordinates are nonnegative. Also, a nonnegative coordinate with
+nonpositive required total must vanish on all used rows. Equality
+coordinates admit the reversed test too.
+
+The routines \file{has\_mean} and \file{joint} search for these
+strict separators by adding a row of least current score to the
+coefficient vector, truncating negative coefficients at inequality
+coordinates to zero. A contradiction requires a strict integer test
+on all available rows. The number of attempts affects which
+contradictions are found. Exhausting the attempts proves nothing.
+
+\section{The general check}\label{sec:general}
+
+The general computation is organized by \((q,t)\). We first
+describe the division of labour between the two remaining checks.
+Reserve the following grid of all-four instances, where \(a\) is the
+smaller shore size and \(N\) the total,
+\begin{equation}\label{eq:grid}
+    N\in\{38,39\},\qquad 12\le q\le22,\qquad
+    16\le a\le19,\qquad t=(0,0,a,0,0,N-a).
+\end{equation}
+This is convenient even though some of these entries are not
+admitted. Indeed, the only table generators capable of admitting
+an all-four signature themselves contain no shorter list. Up to
+sign exchange their triples \((r,p_4,n_4)\) are
+\[
+             (12,18,21),\ (12,19,20),\ (13,17,22),\ (14,16,23).
+\]
+Each has total 39. In our domain a uniform signature above one of
+them must have exactly the indicated shore sizes. Thus 41 of the
+88 grid entries are admitted, all at total 39. The other 47 go
+through the same separate test.
+
+For \(6\le q\le22\), outside~\eqref{eq:grid}, only non-admitted
+signatures could now give a least violation. We describe the general
+test for these, retaining both signs and all three lengths as
+separate coordinates. A \emph{label} records counts on a small
+number of points. It may stand for many placements in one or more
+families. The tests will require \emph{necessary} local extensions
+of a placement, without requiring that a choice of these extensions
+can be made globally consistent.
+
+\subsection{One point and two points}
+
+Apply~\eqref{eq:pairs} and~\eqref{eq:layers}. A point \(u\) has profile
+\(x=H(\{u\})\). Enumerate \(0\le x\le t\), requiring both signs,
+\(\sum_j(k_j-1)x_j\ge q-1\), the two trace chain bounds on each
+sign and both assignments of \(u\). Put \(D=kt\). The \(q\) point
+profiles must sum to \(D\).
+
+For points \(u,v\) with profiles \(x,y\), form a pair label from
+the unordered endpoint profiles and \(m=H(\{u,v\})\). Allow \(x=y\).
+The four traces in the order neither, \(u\) only, \(v\) only, both
+are
+\begin{equation}\label{eq:pairtrace}
+              t-x-y+m,\qquad x-m,\qquad y-m,\qquad m .
+\end{equation}
+Enumerate every \(m\) making these counts nonnegative and within
+their capacities. Require the chain bounds and \(m\ne0\).
+The slots at \(u\) for other points must satisfy
+\[
+             \sum_j(k_j-1)x_j\ \ge\ q-2+\sum_j m_j
+\]
+since \(v\) takes \(\sum_jm_j\) slots. Apply the same rule at \(v\).
+Any occurrence through this pair needs, on the opposite sign, a
+list through \(u\) avoiding \(v\) and one through \(v\) avoiding \(u\).
+A whole two-list forbids longer same-sign lists through the pair.
+Test the identification of \(u,v\) and, for \(q\ge7\), all four
+assignments. When the extra test of Section~\ref{sec:children}
+applies at one endpoint, the other must still have both signs and
+at least \(q-2\) slots in that restriction.
+
+With \(u\) fixed, the \(q-1\) neighbours supply a sum
+\begin{equation}\label{eq:neighbour}
+           \sum_{v\ne u}(y,m)=\bigl(D-x,(k-1)x\bigr).
+\end{equation}
+The second component counts each occurrence through \(u\) once
+for each of its other points.
+
+Two additional inequalities couple opposite signs. Write
+\(x_{\op(i)}\) for the number of opposite lists through \(u\) for
+class \(i\). For \(x_i>0\),
+\begin{equation}\label{eq:charge}
+ \sum_{v\ne u}\ \sum_{j\text{ opposite }i}
+ \frac{m_i m_j}{\min(k_i-1,k_j-1)}
+ \ \le\ x_i\bigl(x_{\op(i)}-1\bigr).
+\end{equation}
+For an \(i\)-list through \(u\) and an opposite \(j\)-list through
+\(u\), the numerator counts their common points other than \(u\).
+The contribution of this pair is at most one. For each first list
+there is at least one choice of the second contributing zero, by
+the private singleton condition. Multiplication by six clears all
+denominators.
+
+If classes \(i,j\) must intersect by Lemma~\ref{lem:cross}, then
+\begin{equation}\label{eq:forced}
+       \sum_u x_i x_j\ge t_i t_j,\qquad
+       \sum_{v\ne u}m_i(y_j-m_j)\ge x_i(t_j-x_j).
+\end{equation}
+The first inequality counts an intersecting pair once for each
+common point. The second counts pairs with \(u\) in the first member
+only, using their common points \(v\). Use both orders in the second.
+These constraints can be combined with the global and local profile
+sums by the signed separation test of Section~\ref{sec:cuts}.
+
+\subsection{Triangles and their orientations}\label{sec:triangles}
+
+For \(q\ge8\), when necessary, extend the pair \(uv\) to \(uvw\).
+Let \(z\) be the profile at \(w\), let \(\alpha,\beta\) denote the
+multiplicity vectors at \(uw,vw\), and put \(b=H(\{u,v,w\})\).
+The four parts of~\eqref{eq:pairtrace} that contain \(w\) are
+\[
+                   z-\alpha-\beta+b,\qquad \alpha-b,\qquad \beta-b,\qquad b .
+\]
+Try all compatible pair labels and every \(b\) for which these are
+between zero and their respective totals, subject to the capacity
+at the top. Subtraction gives the other four traces. Check the
+chains, private singletons for a common list, the eight assignments,
+the merger of all three and each merger of two while fixing the
+third. For the \(q-2\) choices of \(w\) the sum is
+\begin{equation}\label{eq:triangles}
+ \sum_{w\notin\{u,v\}}(z,\alpha,\beta,b)
+       =\bigl(D-x-y,(k-1)x-m,(k-1)y-m,(k-2)m\bigr).
+\end{equation}
+For example, each occurrence counted by \(m\) has \(k_j-2\)
+further points in its class \(j\).
+
+A triangle label consists of the multiset of the three pair labels
+and the top count \(b\). The following fact is why exclusions at a
+specified incidence can sometimes be applied to a whole label.
+
+\begin{lemma}\label{lem:roles}
+The triangle label determines the profiles and pair data up to
+permutation of the three points. Every actual copy realizes each
+compatible choice of base edge and orientation used to represent
+this label, after naming its points.
+\end{lemma}
+\begin{proof}
+Halve the multiset of all six endpoint profiles to get the three
+vertex profiles with multiplicity. Subtract the endpoints of any
+edge to recover the opposite vertex profile. Every permutation of
+the three edge positions is induced by a vertex permutation.
+Matching two equal edge labels in either order therefore causes no
+loss. For an oriented base whose endpoint profiles agree, exchanging
+the two endpoints realizes the reversed order of the adjacent labels.
+The top count is unchanged.
+\end{proof}
+
+The general generator can start at a least pair label, ordering the
+other two only for equal base profiles. It registers the resulting
+triangle at all three bases, with the reversed adjacent order too
+when needed. For an actual triangle at a given base, its row must
+occur in the actual sum~\eqref{eq:triangles}. Hence exclusion of
+such an incidence rules out the triangle label by
+Lemma~\ref{lem:roles}. The same reasoning applies to a pair at either
+endpoint in~\eqref{eq:neighbour}. It would not be enough to store
+only the total numbers of lists through each point.
+
+\subsection{Four points and iteration}\label{sec:four}
+
+Join triangles \(uvw\) and \(uvd\) at the \emph{same ordered} base
+\(uv\). Choose any compatible pair label at \(wd\), and enumerate
+the remaining two triangles \(uwd,vwd\) with those edge labels.
+The two triangles at the base can be identical in type. For the
+four-set itself there are four possible occupations, encoded by a
+two-bit mask. Each sign may be absent or present once. Presence
+requires a four-list of that sign through each of the four triangles.
+Try every compatible mask, including zero and, when possible, both
+signs. This specifies all containing counts. Use~\eqref{eq:invert},
+the chain bounds, the prohibition of proper same-sign supersets of
+contained short lists, the private singleton test and all sixteen
+assignments.
+
+If a triangle has a positive common four-list count on a sign,
+it must extend to an occupied four-set of that sign. One extension
+can witness this requirement for all four of its faces. Separately,
+test~\eqref{eq:extend} at a triangle for the \(q-3\) remaining points,
+using \emph{all} extensions, including unoccupied ones. Coordinates
+with \(|S|=k_j\) have zero target and need not be included.
+
+Iterate these tests, propagating each impossibility to the labels
+that require it. The justification is induction over the deletions.
+At the start every label of an actual minimum is available. If this
+holds before a test, its actual extensions, with repetitions, supply
+the required sums and occupied witnesses. By the preceding lemmas
+no such label is deleted. This suffices at any stage where a
+necessary sum becomes impossible. In particular at \(q=6,7\) only
+the earlier tests on points and pairs are needed. A size guard
+that prevents generating triangles while a case remains possible
+reports that case as unresolved.
+
+\subsection{Coverage of the general check}
+
+There are \(\bin{45}6=8{,}145{,}060\) nonnegative signatures of
+total at most 39 by stars and bars. Of these
+\(2\bin{42}3-1=22{,}959\) have an empty side. Among the rest
+\(\bin{22}3-1=1{,}539\) have equal triples, since the total of
+one triple is at most 19. There are therefore
+\[
+       (8{,}145{,}060-22{,}959+1{,}539)/2=4{,}061{,}820
+\]
+two-sided representatives after exchanging signs, for each \(q\).
+The program orders triples by total and then by the first two
+entries. It intersects six sets of table rows, one per cumulative
+bound, in order of \(r\) to evaluate \(\rho\).
+
+\begin{computation}[General pass]\label{check:general}
+For \(5\le q\le22\) there is no admitted all-four signature outside
+\eqref{eq:grid}. For \(6\le q\le22\), every non-admitted two-sided
+representative outside that grid is excluded by the necessary
+tests. The 2,693,153 direct tests are distributed as in
+Table~\ref{tab:general}.
+\end{computation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{General check by palette size. The last two columns count
+entries reaching pair tests and triangle generation, respectively.
+The first count treats the two nonempty shores as ordered.}
+\label{tab:general}
+\begin{tabular}{rrrrr}
+\toprule
+\(q\)& Non-admitted off grid & Direct tests & Pairs & Triangles\\
+\midrule
+ 6&705,768&353,028&986&0\\
+ 7&443,982&222,073&3,461&0\\
+ 8&337,512&168,838&5,544&568\\
+ 9&296,508&148,321&5,316&1,189\\
+10&281,324&140,729&4,850&983\\
+11&277,516&138,824&4,554&794\\
+12&276,683&138,406&4,031&626\\
+13&276,507&138,318&3,295&487\\
+14&276,465&138,297&2,769&387\\
+15&276,457&138,293&2,161&276\\
+16&276,453&138,291&1,473&197\\
+17&276,451&138,290&839&142\\
+18&276,449&138,289&515&93\\
+19&276,449&138,289&220&39\\
+20&276,449&138,289&24&7\\
+21&276,449&138,289&1&0\\
+22&276,449&138,289&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The 88 all-four checks}\label{sec:uniform}
+
+Fix \((N,q,a)\) in~\eqref{eq:grid}. Work directly with \(a\)
+positive and \(N-a\) negative four-sets, with no condition on
+admission of this starting signature. We may suppose we have the
+least violation of Section~\ref{sec:induction}. The test continues
+to use the table on restrictions to smaller palettes.
+
+\subsection{Starting labels and restrictions}
+
+Only two coordinates, one for each sign, are needed for original
+counts. Try every profile with positive entries bounded by the shore
+sizes and total degree at least \(\lceil(q-1)/3\rceil\). For any
+two profiles try all pair counts up to their componentwise minimum,
+excluding the zero vector. Use the incident slot bounds, trace
+capacities and private singletons as before. In particular, if a
+pair occurs on one side, its multiplicity on the other side must
+be strictly smaller than the degree on that other side at each
+endpoint.
+
+Try every compatible ordered pair of adjacent edges at each base.
+For each multiset of three edge labels compute the triangle types
+on its first visit. On each sign the common count ranges from zero
+to the minimum of the three pair counts and \(q-3\). Check exact
+traces, restrictions and private singletons. Register all compatible
+orientations at each base by Lemma~\ref{lem:roles}. Apply the
+two-coordinate versions of the sums for points, pairs and triangles.
+In particular the global target for \(q\) point profiles is
+\((4a,4(N-a))\). Propagate failure of these tests and require
+occupied extensions of the signs indicated by common counts.
+
+For one through four marks the following rule generates \(2,5,15,52\)
+restriction patterns, respectively. In order, each mark receives
+red, blue, a previously used free block, or the next new block.
+Retain only patterns in which every free block has size at least
+two. This orders the blocks by first appearance. On four marks the
+program sometimes tests just the sixteen assignments. Auxiliary
+lookups at \(q-3\), including one for the original signature, serve
+only to turn on additional valid tests on four marks. None of those
+lookups by itself excludes anything.
+
+On four, five and six marks one can check the binary assignments by
+subset sums. For each sign place the count of exact trace \(S\)
+in byte \(|S|\) of a word indexed by \(S\), starting with byte zero.
+Sum over all subsets of each index. A shore here has at most 23
+occurrences, so no sum produces a carry. For a blue set \(B\) of
+marked points read the positive counts at \(B\) and the negative
+counts at its complement. These are precisely the surviving lists,
+byte \(j\) giving residual length \(4-j\). Apply Lemma~\ref{lem:child}.
+This includes the balanced assignments on six marks.
+
+\subsection{A dictionary of four-point extensions}\label{sec:dictionary}
+
+We give details of the information shared between different tests.
+For a triangle \(F\) enumerate the extensions to four marks by
+Section~\ref{sec:four}. Use every occupation mask allowed by its
+faces and by the preceding sweep, initially all masks. After the
+local tests use~\eqref{eq:extend} with 16 coordinates, one per
+sign and subset of \(F\). This is a sum of \(q-3\) rows including
+extensions with empty mask. Rows failing~\eqref{eq:delete} are
+unavailable for further use at this face.
+
+For an extension on \(X\) with distinguished face \(F\), let
+\(f_1\le f_2\le f_3\le f_4\) be its sorted triangle labels, with
+repetition, and let \(b\in\{0,1,2,3\}\) be its occupation mask.
+The following two operations define the dictionary.
+\begin{enumerate}
+\item On accepting the extension from \(F\), in the slot for
+\((f_1,f_2,f_3,f_4)\) and mask \(b\), set every bit \(i\) for which
+\(f_i\) is the label of \(F\).
+\item On a later lookup allow \(b\) if all four bits for that mask
+are set in the previous completed sweep. Write the new sweep into
+a separate, initially empty dictionary.
+\end{enumerate}
+For instance, on labels \((2,2,5,7)\) a visit from label 2 records
+both first positions. We need evidence that a mask could survive
+from every face. We do not infer that the four records used the
+same underlying points or even the same orientation. The dictionary
+maps the label tuple to a bucket and takes the union of bits there.
+A collision can only allow additional masks.
+
+In later sweeps selected occupied extensions must also pass the
+tests below. These tests are made on specific records, keeping their
+edge labels and their orientations. They do not reconstruct an
+oriented four-set from the sorted multiset.
+
+\subsection{The fifth point}\label{sec:fifth}
+
+Fix a candidate \(X=F\cup\{d\}\) from the current list of extensions
+of \(F\). For an exterior \(z\), let \(F\cup\{z\}\) range over that
+list of available alternatives. In particular it can have the same
+record as \(F\cup\{d\}\). Choose the label on \(dz\) and, for
+each \(i\in F\), a compatible triangle on \(idz\), in all ways.
+Two four-faces of the five points are now specified. For each of
+the other three faces take every mask permitted by the previous
+dictionary for its four triangle labels. The containing count of
+all five points is zero. Hence~\eqref{eq:invert} gives all 32 trace
+counts on each side. Check their bounds and all 32 assignments.
+
+Write \(h(S)=h_X(S)\), suppressing the sign, and let \(R_z(S)\)
+count the lists in \(h(S)\) containing \(z\). Retain the labels as
+well as these subcounts in a fifth-point record. We must have
+\begin{equation}\label{eq:fifth}
+              \sum_{z\notin X}R_z(S)=(4-|S|)h(S).
+\end{equation}
+This is a sum of \(q-4\) terms in 30 coordinates, since \(R_z(X)=0\)
+on each side. A record excluded as a summand by
+Lemma~\ref{lem:cut} cannot be the record of an actual \(z\) for
+this candidate.
+
+\subsection{Two exterior points}\label{sec:sixth}
+
+We need a further compatibility test even when the sum
+\eqref{eq:fifth} has not been ruled out. Fix one surviving record
+for \(z\). For another point \(w\notin X\cup\{z\}\), allow \emph{every}
+surviving record, including the record for \(z\) itself. The points
+are distinct but their records need not be.
+
+Let \(D_{zw}(S)\) count lists of the chosen sign meeting \(X\)
+in \(S\) and containing both exterior points. Abbreviate it to
+\(D(S)\) in this subsection. Overlap and simplicity give
+\begin{equation}\label{eq:overlap}
+ \max(0,R_z(S)+R_w(S)-h(S))\le D(S)
+ \le\min\left(R_z(S),R_w(S),\bin{q-6}{2-|S|}\right).
+\end{equation}
+Indeed, after fixing \(S,z,w\) the remaining \(2-|S|\) points must
+lie outside all six marks. Thus \(D(S)=0\) for \(|S|\ge3\), and
+at size two it is zero or one.
+
+To enumerate the joint records first try the six two-point values
+of \(D\) on each side, at most twelve free bits. Choose all compatible
+labels for \(zw\) and then all compatible triangles \(izw\) for the
+four \(i\in X\). The remaining values are forced by
+\begin{align*}
+ D(\{i\})&=H(\{i,z,w\})-\sum_{j\in X\setminus\{i\}}D(\{i,j\}),\\
+ D(\varnothing)&=H(\{z,w\})-\sum_{i\in X}D(\{i\})
+                           -\sum_{\substack{S\subseteq X\\ |S|=2}}D(S).
+\end{align*}
+Require~\eqref{eq:overlap} throughout and require each mask on
+\(ijzw\) to be allowed by the previous dictionary. For each \(S\),
+the counts according as neither exterior point, just \(z\), just
+\(w\), or both occur are
+\[
+             h-R_z-R_w+D,\qquad R_z-D,\qquad R_w-D,\qquad D .
+\]
+This determines the six-mark traces. Check all 64 assignments.
+
+For fixed \(z\), sum over \(w\notin X\cup\{z\}\). On each sign
+we obtain from Lemma~\ref{lem:sum}
+\begin{align}
+ \sum_w (R_w(S)-D_{zw}(S))
+     &=(4-|S|)(h(S)-R_z(S)) &&(|S|\le3),\label{eq:noz}\\
+ \sum_w D_{zw}(S)
+     &=(3-|S|)R_z(S) &&(|S|\le2).\label{eq:yesz}
+\end{align}
+These count the exterior points remaining on lists avoiding and
+containing \(z\), respectively. There are \(q-5\) terms in
+\(2(15+11)=52\) coordinates. Test them jointly by
+Lemma~\ref{lem:cut}.
+
+Two shortcuts are useful. First, for any positive \(R_z(S)\) with
+\(|S|\le2\), equation~\eqref{eq:yesz} requires a positive \(D_{zw}(S)\).
+Try a coordinate with few possible \(w\), examining first only \(w\)
+with \(R_w(S)>0\). If none allow a positive overlap, the record
+for \(z\) fails. Otherwise include all other \(w\) as well in the
+joint sum.
+
+Second, for each sign and each positive \(h(S)\) with \(|S|<4\),
+\emph{including the empty trace}, there must be a surviving \(z\)
+positive there by~\eqref{eq:fifth}. Search first where the fewest
+records can witness this fact. A successful record can witness every
+coordinate on which it is positive. Keeping credits already obtained
+even if other records disappear is permissive. Failure to find a
+witness on a required coordinate excludes the four-point candidate.
+
+\subsection{When a face can be deleted}\label{sec:sweeps}
+
+In the first two sweeps use fourth-point tests only. In each
+subsequent sweep order the surviving triangle labels by increasing
+number of accepted extensions in the preceding sweep, breaking ties
+by decreasing integer label. Test an occupied candidate more deeply
+at its earliest face in this order. A successful candidate credits
+its occupied signs to all four face labels. If all those credits are
+already present, the deeper test may be skipped. At the end of a
+face's turn it must have an available extension and credits for each
+sign of its positive common counts. In the first two sweeps use the
+masks at that face itself for this requirement.
+
+The deeper test uses Section~\ref{sec:fifth}, and also
+Section~\ref{sec:sixth} if the number of generated fifth records
+passing the local five-point tests does not exceed the sweep's
+threshold. The successive thresholds are
+\[
+             120,\quad 300,\quad 700,\quad
+             200{,}000,\quad 200{,}000,\quad 200{,}000,\quad 200{,}000.
+\]
+Omitting a test retains an option. After a sweep propagate deletions
+by the smaller sums on points, pairs and triangles.
+
+\begin{lemma}\label{lem:safe}
+If a least violation in the grid exists, then every one of its
+point, pair and triangle labels survives. At the end of each sweep
+the dictionary allows the true mask of every actual four-set at
+all four roles.
+\end{lemma}
+\begin{proof}
+At initialization the enumeration includes all actual labels by
+Sections~\ref{sec:local} and~\ref{sec:general}. A positive common
+count has a genuine occupied witness. Initially no dictionary
+restriction is imposed.
+
+Assume that all actual labels and masks are available at the start
+of a sweep. Visit an actual triangle in the stored orientation,
+which is possible by Lemma~\ref{lem:roles}. Every exterior point
+supplies a choice in the oriented join. All such choices pass the
+local tests by descent, and together they supply the required sum
+at this face. Thus each actual term survives the individual row
+tests too.
+
+If an actual term is tested further, every actual fifth point is
+reached by the second join on this same oriented triangle. All its
+four-faces have allowed masks by the induction hypothesis. The
+actual records give~\eqref{eq:fifth}. For each such \(z\) and each
+other exterior point \(w\), the actual double counts are among
+the choices in~\eqref{eq:overlap} and the ensuing subtractions.
+Together they supply~\eqref{eq:noz} and~\eqref{eq:yesz}. The rare
+coordinate test cannot reject an actual record, nor can the
+successive removals of failed records, since all actual partners
+remain. Hence every required coordinate has a witness. This also
+proves preservation when \(z,w\) give identical records.
+
+For an occupied four-set, its earliest face has been visited by
+the end of the turn of any of its faces, allowing equality of face
+labels. At that earliest visit either the required credits already
+existed or the true candidate supplied them. Hence no actual label
+fails for lack of a credit. This argues inductively within the
+sweep, so immediate removals do no harm. Delayed removals only
+leave extra choices.
+
+Every actual four-set, occupied or not, is therefore recorded from
+every face. Equal labels set all their corresponding bits. Taking
+unions can erase none of them. The next dictionary thus has the
+claimed property, and the smaller sums preserve all actual labels
+as before.
+\end{proof}
+
+\begin{computation}[Uniform grid]\label{check:uniform}
+Every cell of~\eqref{eq:grid} ends in a contradiction to a necessary
+sum. In each case the final global test cannot supply \(q\) point
+profiles with sum \((4a,4(N-a))\). Table~\ref{tab:grid} records the
+stage of failure.
+\end{computation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{All 88 cells, indexed by palette size \(q\), total \(N\)
+and smaller shore \(a\). A dash is a contradiction before the
+first sweep. An integer is the last sweep reached. The last column
+counts nonempty sum calls over the eight cells.}
+\label{tab:grid}
+\begin{tabular}{r*{8}{r}r}
+\toprule
+ & \multicolumn{4}{c}{\(N=38\)} & \multicolumn{4}{c}{\(N=39\)} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\(q\)& \(a=16\)&17&18&19& \(a=16\)&17&18&19 & Calls\\
+\midrule
+12&--&--&--&--&--&--&1&1&5,700\\
+13&--&--&--&--&--&3&3&3&268,705\\
+14&--&--&--&3&3&3&4&4&1,103,541\\
+15&--&--&1&3&3&4&4&5&1,500,697\\
+16&--&1&1&3&3&4&5&5&1,653,926\\
+17&--&--&1&3&3&4&5&5&1,569,663\\
+18&--&--&2&3&3&4&5&6&1,387,369\\
+19&--&--&--&3&3&4&5&5&974,802\\
+20&--&--&--&--&1&4&4&4&157,064\\
+21&--&--&--&--&--&3&1&--&5,012\\
+22&--&--&--&--&--&--&--&--&56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program reports an open case and fails verification if it
+reaches the end of the schedule without a contradiction. It reached
+a third sweep in 37 cells and invoked the sixth-point test in 35.
+This does not show that six points are indispensable.
+
+\subsection{Conclusion of the proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:induction} and Theorem~\ref{thm:main}]
+By Finite check~\ref{check:base} and the two-three split there is
+no violation on at most five points. A least violation on six to
+22 points has two nonempty shores. If it is outside the grid it
+must be non-admitted by Finite check~\ref{check:general}, which
+also excludes each such signature by necessary conditions. If it
+is in the grid, Lemma~\ref{lem:safe} contradicts Finite
+check~\ref{check:uniform}. These alternatives prove the simultaneous
+statement. The induction uses only smaller palettes and, for
+Lemma~\ref{lem:cross}, strictly smaller weight at the same palette.
+The order of execution of the grid cells supplies no hypothesis.
+
+Merger of missing pairs now excludes a jam of four-sets of any
+palette size and total at most 39. The reduction of
+Section~\ref{sec:upper} gives the claimed graph colouring for every
+bipartition. The examples there supply the matching upper bound.
+\end{proof}
+
+\section{Verification and scope}\label{sec:replay}
+
+The three finite checks are computational parts of the proof.
+The argument above reduces the theorem to those checks. This section
+identifies the inputs, the correspondence with the programs and
+the tests needed to repeat the computation.
+
+\subsection{Verification files}
+
+The companion \file{Four-list-checks-v1.zip} contains two drivers,
+16 source files, four inputs, 89 binary direction files, instructions
+and manifests. Download it from
+\begin{center}\small
+\url{https://github.com/acastro98/research/releases/download/ep0629-n4-checks-v1/Four-list-checks-v1.zip}
+\end{center}
+Before extraction, check that the SHA-256 digest of the complete ZIP is
+\begin{center}\small\ttfamily
+1d4853ff52357d1e4ddc51ebc7cd440c4b9c2fa5eedeed1a29e812f6926818c4
+\end{center}
+Stop on a mismatch. Extract into a clean directory and inspect the files.
+The SHA-256 digest
+of \file{payload.sha256}, joining the two lines below, is
+\begin{center}\ttfamily
+fa1efcf2d7c84d163bc273c0217d4991\\
+5b0e084484367560c2970e9958fee602
+\end{center}
+This manifest lists just the 111 computational files in increasing
+path order, one lowercase SHA-256 digest, two spaces, a path beginning
+with \file{./} and a line feed per file. The two tables in
+\file{inputs/} give \(r\) followed by the six ordinary counts in
+the order of \(t\), one row per line. The other inputs are the
+two explicit examples of Section~\ref{sec:upper}. The programs use
+no earlier-order computation or external optimization software.
+No inference depends on the method used to propose a row or a
+direction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Where to inspect the finite proof. Source names without
+a directory are relative to \file{src/}, except for the two drivers
+in the final row, which are in the top directory.}
+\label{tab:code}
+\begin{tabular}{@{}p{0.40\linewidth}p{0.54\linewidth}@{}}
+\toprule
+Obligation & Implementation\\
+\midrule
+Upper examples and five-point base &
+\file{upper.py}, \file{five.py}\\
+Admission and residual lengths &
+\file{common.hpp}, especially \file{init} and \file{Child::open}\\
+General census and pair projections &
+\file{mixed.cpp}, \file{layers.hpp}\\
+Forced intersections and inequalities &
+\file{audit.hpp}, especially \file{forced}, \file{joint}, \file{local}\\
+Triangles, four-sets and their sums &
+\file{extension.hpp}, \file{full.hpp}, \file{mean.hpp}\\
+Individual deletions and directions &
+\file{cuts.hpp} (\file{realise}), \file{hints.hpp}\\
+Uniform labels and schedule &
+\file{facts.hpp}, \file{uniform.cpp}\\
+Binary assignments and role bits &
+\file{mark.hpp} (\file{words}, \file{Member})\\
+Oriented joins and sweeps &
+\file{engine.hpp} (\file{collect}, \file{more}, \file{cycle})\\
+Two exterior points &
+\file{last.hpp} (\file{unions}, \file{nextpoint}, \file{require6})\\
+Execution and completeness of logs &
+\file{verify.py}, \file{gather.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the direction files can do}
+
+Table~\ref{tab:code} separates generation of rows from testing their
+sums. Calls of \file{realise} with nonempty row sets are numbered
+from one in each run. Each file in \file{hints/} selects some of
+these calls. At a gap the call leaves everything possible. At a
+selected call perform the elementary cuts of Section~\ref{sec:cuts},
+repeating them until stable or contradictory, then apply the given
+directions in order. The expected outcome bit is compared with the
+computed answer only at the end. Disagreement or an unused supplied
+direction aborts verification. The bit cannot make the checker
+reject a row.
+
+For precision, integers in a file have little-endian base-128
+digits, the high bit of each non-final byte set. Read a positive
+gap from the preceding selected call, initially from zero. At that
+call read twice the direction count plus the expected bit (one for
+a still possible sum). Each direction gives strictly increasing
+one-based coordinate indices, each followed by twice the magnitude
+of its nonzero coefficient plus one if negative. A zero index ends
+the direction. At most 48 directions are allowed per call. Continue
+with the next gap. A zero gap ends the sequence and is followed by
+the final call count and end of file.
+
+\subsection{Arithmetic and indexing}
+
+The integer widths and tests below concern only the specified
+domain. Assertions must be enabled.
+\begin{itemize}
+\item Raw counts are at most 39. In Lemma~\ref{lem:cut} the targets
+are bounded by 156 per coordinate and there are at most 52
+coordinates. Coefficient magnitudes are below \(11{,}000{,}000\).
+Products are widened before multiplication, and
+\(52\cdot156\cdot11{,}000{,}000\cdot22<2^{42}\), leaving room for
+differences in signed 64-bit arithmetic.
+\item Products of counts on opposite sides in the general test are
+at most \(19\cdot20=380\). The charge in~\eqref{eq:charge} after
+scaling is at most \(6\cdot380\). Centred local coordinates are
+bounded in magnitude by \(21\cdot6\cdot380=47{,}880\), with at most
+\(12+6+2\cdot9=36\) of them. The global inequalities use at most
+\(22\cdot380\). The joint test uses at most 800 additions, and
+the simpler point test at most 1,200 additions to an initial row,
+with row coordinates bounded there by \(22\cdot39\). Coefficients
+fit in signed 32 bits and dot products in signed 64 bits.
+\item The largest common denominator used for chains is
+\(\prod_{j=1}^4\bin{21}j=35{,}103{,}820{,}500\). Even 39 times
+this fits in signed 64 bits. Layer counts use binomial coefficients
+on at most 22 points.
+\item Sorted edge triples have an exact radix encoding with radix
+less than \(2{,}000{,}000\), whose cube fits in signed 64 bits.
+For at most 610 live edge labels a dense index for sorted ranks
+\(0\le i\le j\le k\) is
+\(\bin{k+2}3+\bin{j+1}2+i\). The offsets count triples of smaller
+maximum and, at that maximum, pairs of smaller second rank. The
+code checks the ranges against the exact table. The deliberately
+many-to-one four-face dictionary of Section~\ref{sec:dictionary}
+uses unsigned arithmetic modulo \(2^{64}\) and \(2^{25}\) buckets.
+\end{itemize}
+
+\subsection{Reproduction}
+
+Use a 64-bit environment, Python 3.9 or later with its standard
+library, and a C++17 compiler supporting GCC or Clang bit-count
+builtins. Set \file{CXX} to the compiler executable if needed.
+In the extracted \file{four-list-checks/} directory, first run
+\begin{verbatim}
+umask 077
+shasum -a 256 payload.sha256
+\end{verbatim}
+Continue only if the digest matches the one in Section~8.1.
+Use a fresh output path and stop if any command fails.
+\begin{verbatim}
+shasum -a 256 -c payload.sha256 &&
+shasum -a 256 -c SHA256SUMS &&
+python3 -BS verify.py ../my-check &&
+python3 -BS gather.py ../my-check
+\end{verbatim}
+On GNU systems \file{sha256sum} can replace \file{shasum -a 256}.
+The verification driver rebuilds the two
+examples, recomputes the base, compiles the programs, runs the
+general check and then all 88 cells. Its final line must be
+{\small\begin{verbatim}
+PASS 5-point base, mixed induction, 88 roots and both 40-vertex constructions
+\end{verbatim}
+}
+The second driver checks the output and log digests, the exact
+set of cases and their counts. It does not rerun the deductions.
+For a partial test, append \file{-{}-cases n38q12a16} to the
+verification command, using another fresh output path. Such a run
+is labelled \file{PARTIAL}. To repeat with additional arithmetic
+and bounds checks on a supported compiler use \file{-{}-instrument}.
+The verification requires a complete successful run for every case,
+with no open entry, bad input, failed assertion or missing result.
+
+A complete serial run with Python 3.9.6 and Apple Clang 17 on
+64-bit Arm took 3,210.30 seconds elapsed including compilation.
+Across the general run and the 88 uniform runs there were
+16,238,090 nonempty sum calls, 9,410,374 selected calls and
+6,626,359 extra directions. These figures help detect different
+executions. Neither matching counts nor matching hashes establish
+the mathematical validity of a deletion.
+
+\subsection{Controls and limits}
+
+For the two examples the checker finds no split among 2,048 and
+4,096 assignments, respectively, and finds a split after every
+single deletion. It also constructs the minimal sets hitting all
+positive lists, successively adjoining a member of the next list
+and retaining only minimal sets. This works since every hitting set
+of a longer prefix contains both a minimal hit of the preceding
+prefix and a member of the new list. There are 20 and 24 minimal
+hits, respectively, all of size four, each containing a negative
+list.
+
+Two negative controls can be reproduced without running the large
+cases. After the partial test above, giving its output alone to
+\file{gather.py} must fail for missing cases. In a separate disposable
+copy of the verification files remove the last byte of
+\file{hints/n38q12a16.hint}. The manifest must fail. Running the
+same partial test on that damaged copy with a fresh output path
+must also fail, at the end-of-file check on the call count. Never
+use a modified copy for accepting the computation.
+
+A different risk is losing a true placement even when the file
+format is correct. In separate development tests the four-point
+sweeps were run on the known 40-list examples, restricting the
+lower labels to genuine ones, allowing the larger total and
+adjusting the shore bound to 24. True oriented placements were
+retained even when all dictionary keys were sent to one bucket.
+A mutation crediting only the first of several equal face labels
+failed the first dictionary check. Additional tests refined the
+point labels to exercise all five equality patterns among four
+faces. These diagnostics are outside the verification files.
+They test specific implementation errors and carry no part of the
+proof.
+
+\subsection{What remains to be trusted}
+
+The mathematical claim depends on correct enumeration, compilation
+and execution of the three finite checks. The programs check each effective direction by integer arithmetic.
+A lost actual extension, an invalid restriction, or a gap in
+coverage would require reopening the claim. There is no
+proof-assistant formalization or claim of independent human
+verification. The result concerns ordinary four-list colouring
+and total order only. The classification at order 40 and the general problem for
+other list sizes are outside its scope.
+
+\section*{Contributions and use of AI}
+
+Adrián Castro Puertas chose the question and its scope and authorized
+the research and drafting. OpenAI Codex developed the mathematical
+argument and verification programs, performed the computations and
+drafted the text. A separate ChatGPT Pro session reviewed an earlier
+manuscript, ran the computational checks and assessed two subsequent
+clarifications. This AI review may have shared prior context.
+
+\begin{thebibliography}{9}
+
+\bibitem{problem}
+T.~F. Bloom, \emph{Erd\H{o}s problem \#629}, Erd\H{o}s Problems,
+\url{https://www.erdosproblems.com/629}, accessed 22 December 2026.
+
+\bibitem{ert}
+P.~Erd\H{o}s, A.~L. Rubin and H.~Taylor,
+\href{https://users.renyi.hu/~p_erdos/1980-07.pdf}{Choosability in graphs},
+\emph{Congressus Numerantium} \textbf{26} (1980), 125--157.
+
+\bibitem{hmt}
+D.~Hanson, G.~MacGillivray and B.~Toft,
+\href{https://combinatorialpress.com/article/ars/Volume\%20044/volume-44-paper-14.pdf}{Choosability of bipartite graphs},
+\emph{Ars Combinatoria} \textbf{44} (1996), 183--192.
+
+\bibitem{order}
+N.~Kadalge, Every bipartite graph on at most 32 vertices is
+4-choosable, preprint, version 2, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25176576}{doi:10.5281/zenodo.25176576}.
+
+\bibitem{palette}
+N.~Kadalge, Jams of total at most 39: lower bounds on small and
+large palettes (Erd\H{o}s problem 629, \(k=4\)), preprint,
+14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25210874}{doi:10.5281/zenodo.25210874}.
+
+\bibitem{c33}
+Adri\'an Castro Puertas, Four-choosability of bipartite graphs on
+at most 33 vertices, preprint, 21 December 2026.
+\href{https://hexagonmath.org/2612.05304v1}{Hexagon 2612.05304v1}.
+
+\end{thebibliography}
+\end{document}

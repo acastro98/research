@@ -54,6 +54,14 @@ Each vertex has its own list of four colours. Can neighbours always choose diffe
 
 *Hexagon v1 · 21 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
 
+**[The minimum order of a bipartite graph that is not 4-choosable](mathematics/combinatorics/four-list-minimum/)**
+
+How small can a bipartite graph be if four colours per list do not always suffice? A classical example has 40 vertices. This paper proves that **every bipartite graph on at most 39 vertices** can be coloured from any four-element lists. This fixes the minimum at **40**, closing the interval in the [earlier paper](mathematics/combinatorics/bipartite-lists-33/).
+
+[Read the preprint](https://hexagonmath.org/2612.06139v1) · [PDF](mathematics/combinatorics/four-list-minimum/v1/four-list-minimum-v1.pdf) · [Reproduce the results](mathematics/combinatorics/four-list-minimum/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/four-list-minimum/v1/) · [Download the checks](https://github.com/acastro98/research/releases/download/ep0629-n4-checks-v1/Four-list-checks-v1.zip)
+
+*Hexagon v1 · 22 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**
