@@ -1,0 +1,55 @@
+\section{Four players against the field}\label{sec:start}
+
+In a round robin with no draws, can four of the players be chosen so that everyone else lost to at least one of them? To see what can go wrong, consider seven players numbered modulo seven, each beating the players one, two and four places ahead. Any \emph{two} players have a common beater, since the nonzero differences of \(1,2,4\) exhaust the nonzero residues. Thus no two players together beat the rest. We determine what happens with four choices among 52 players.
+
+Write \(i\to j\) if \(i\) beats \(j\). A tournament has exactly one such arc on each unordered pair and no loops. Let \(D(A)\) consist of all vertices beating every member of \(A\). We abbreviate \(D(\{i,j\})\) to \(D(i,j)\), and likewise for other sets. A set \(A\) dominates outwards precisely when \(D(A)=\varnothing\). Property \(S_k\) requires \(D(A)\ne\varnothing\) for every \(k\)-set. Let \(f(k)\) be the least order \(n\ge k\) allowing \(S_k\).
+
+\begin{theorem}\label{thm:main}
+Every tournament of order 52 has a dominating four-set.
+\end{theorem}
+
+\begin{corollary}\label{cor:bound}
+\(53\le f(4)\le 67\).
+\end{corollary}
+\begin{proof}
+A smaller example of order at least four could be enlarged to 52 by adding vertices losing to all old ones. Complete the old members of any new four-set to four old vertices and use their common predecessor. For the upper bound Graham and Spencer~\cite[p.~47]{GS} give the tournament on residues modulo 67 with \(i\to j\) when \(i-j\) is a nonzero square. This small example can also be checked by intersecting the four translates of the nonzero squares for each of the \(766\,480\) four-sets. The minimum intersection size is one.
+\end{proof}
+
+\subsection{What remains after earlier bounds}
+
+Erd\H{o}s~\cite{E} studied Sch\"utte's question of how \(f(k)\) grows. The present theorem concerns one value of \(k\) in Problem~902~\cite{EP}. In domination terminology the forbidden tournament has domination number at least five. Reid, McRae, Hedetniemi and Hedetniemi~\cite[Corollary 7]{R} gave 48 as a lower bound on its order. Mukunda~\cite[Theorem 1.1]{M} raised the bound to 52 by finding a triple with at most four common predecessors at every relevant smaller order. He explicitly asks whether the bound can be raised to 53.
+
+Call a pair \emph{tight} if it has exactly eleven common predecessors. For a hypothetical \(S_4\) tournament on 52 vertices, Mukunda~\cite[Theorem 1.6 and \S9]{M} used seven-vertex certificates to show that in the absence of a tight pair some indegree is at least 30. Patel~\cite{P1} excluded this alternative and thus forced a tight pair. Mukunda~\cite{MJ} and Patel~\cite{P2} both show that the eleven indegrees sum to at least 281. Patel~\cite{P2,P3} also gives the loss identities used below and a minimum indegree of 25. These results leave open the coexistence of the tight neighbourhoods. We give all the arguments needed here, including independent checks of the reductions at the two ends of the proof. We do not assume the computed certificates or the degree classification of those works.
+
+\subsection{Proof of Theorem~\ref{thm:main} given three propositions}
+
+Suppose henceforth that a tournament on 52 vertices has \(S_4\). Put
+\[
+ e_i=\abs{D(i)}-25,\qquad
+ x_{ij}=\abs{D(i,j)}-12\quad (i\ne j),\qquad x_{ii}=0 .
+\]
+Thus \(\sum_i e_i=26\) and a tight pair has \(x_{ij}=-1\). For each tight pair \(P\) let
+\[
+ R=R_P=D(P),\qquad J=J_P=\sum_{i\in R}e_i,\qquad
+ g=g_P=\abs{\{i\in R:e_i>0\}} .
+\]
+The net excess over 25 in the tournament is only 26. The first inequality below assigns at least ten units to each \(R\). The second controls how much excess two such sets can share when they overlap in five vertices.
+
+\begin{proposition}[Local calculation]\label{prop:local}
+Every tight pair satisfies
+\begin{equation*}\tag{H}\label{H}
+ J\ge10,\qquad J+g\ge18 .
+\end{equation*}
+\end{proposition}
+\begin{proposition}[Overlap]\label{prop:global}
+If \eqref{H} holds at every tight pair, there are no tight pairs.
+\end{proposition}
+\begin{proposition}[Tight pair, cf.\ Patel~\cite{P1}]\label{prop:signed}
+There exists a tight pair.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:local} and~\ref{prop:global} contradict Proposition~\ref{prop:signed}. Hence some four-set has no common predecessor, as required.
+\end{proof}
+
+Sections~\ref{sec:counts}--\ref{sec:labels} give the overlap argument by hand. Sections~\ref{sec:arrays}--\ref{sec:trees} prove the local calculation by an exhaustive search on integer arrays. The search uses only the initial incidence facts of Section~\ref{sec:counts}. It does not require the minimum indegree bound proved in Section~\ref{sec:degree}. Section~\ref{sec:signed} treats the case without tight pairs by two signed sums on seven vertices. Section~\ref{sec:verification} specifies the executable checks and the scope of the formal verification.

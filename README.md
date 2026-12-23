@@ -62,6 +62,14 @@ How small can a bipartite graph be if four colours per list do not always suffic
 
 *Hexagon v1 · 22 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
 
+**[Dominating four-sets in tournaments of order 52](mathematics/combinatorics/tournaments-52/)**
+
+In a round robin with **52 players** and no draws, can you choose four players so that everyone else lost to at least one of them? You always can. This raises the reported lower bound for Schütte's number *f*(4) from **52 to 53**. The case of 53 players remains open.
+
+[Read the preprint](https://hexagonmath.org/2612.06504v1) · [PDF](mathematics/combinatorics/tournaments-52/v1/tournaments-52-v1.pdf) · [Reproduce the results](mathematics/combinatorics/tournaments-52/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/tournaments-52/v1/) · [Download the checks](https://github.com/acastro98/research/releases/download/tournaments-52-checks-v1/Tournaments52-v03-checks.zip)
+
+*Hexagon v1 · 23 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**

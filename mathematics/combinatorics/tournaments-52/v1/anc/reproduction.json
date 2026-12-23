@@ -1,0 +1,71 @@
+{
+  "title": "Dominating four-sets in tournaments of order 52",
+  "author": "Adrián Castro Puertas",
+  "orcid": "0009-0002-2789-4772",
+  "manuscript": "signed v04",
+  "reference_pdf_sha256": "0b1ec07cf8a92b4745131246c4638782eeed39aa606814c00fb47772227a82a5",
+  "scope": "The source ZIP builds the paper. Its ancillary files check the scalar inequalities in Section 8. The proof of the theorem requires the separate companion in Section 9.",
+  "entry_point": "main.tex",
+  "build": {
+    "environment": "export SOURCE_DATE_EPOCH=1797971135 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C",
+    "command": "pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode main.tex",
+    "passes": 4,
+    "result": "main.pdf, 19 pages. TeX versions can change the bytes."
+  },
+  "scalar_check": {
+    "cwd": "source root",
+    "requires": "Python 3.11, standard library",
+    "command": "python3.11 -I -S -B anc/src/scalar.py anc/data/cap.json anc/data/special.json",
+    "expect": [
+      "SCALAR OK 4",
+      "SCALAR OK 26"
+    ],
+    "limits": "Only the scalar part. The seven-vertex sums, coverage and arithmetic replay need the companion."
+  },
+  "companion": {
+    "archive": "Tournaments52-v03-checks.zip",
+    "archive_sha256": "a195661f4ac5a3052c765e023bace59a104a56766cdafb0f93c3bedfc5543104",
+    "repository": "acastro98/research",
+    "access": "Download the named ZIP using download_url. Check archive_sha256 before extraction. GitHub also provides automatic repository snapshots.",
+    "identity": "The PDF digest in VERIFY.md identifies v03. The current reference PDF is v04. Only the access paragraph changed. The 149 proof inputs are unchanged.",
+    "instructions": "Read VERIFY.md at the companion root. Compare the digest of core/MANIFEST.sha256 with Section 9. Use a fresh writable extraction.",
+    "manifest_sha256": "aaa492cc0e0d8892426bbf4210403a490942543e30a2a599989005f6ef047ea4",
+    "proof_inputs": 149,
+    "requires": "Unix-like system, Python 3.11, Lean 4.21.0 and C++17 with population count builtins. Set LEAN and CXX if needed.",
+    "cwd": "core",
+    "commands": [
+      "python3.11 -I -S -B check.py inputs",
+      "python3.11 -I -S -B check.py list inventory",
+      "python3.11 -I -S -B check.py quick basic",
+      "python3.11 -I -S -B check.py formal kernel",
+      "python3.11 -I -S -B check.py pilot examples",
+      "python3.11 -I -S -B check.py run sweep",
+      "python3.11 -I -S -B check.py read sweep"
+    ],
+    "expect": "All commands succeed. Check the two premises separately. Require FULL LOCAL INVENTORY ACCEPTED, 128 unrestricted calls and 25401651 roots with none unresolved. The last command checks receipts only.",
+    "trust": "Lean proves implications. Its interpreter evaluates concrete data checks. The integer checker verifies the regenerated trees externally. Independent human verification remains pending.",
+    "tag": "tournaments-52-checks-v1",
+    "release_url": "https://github.com/acastro98/research/releases/tag/tournaments-52-checks-v1",
+    "download_url": "https://github.com/acastro98/research/releases/download/tournaments-52-checks-v1/Tournaments52-v03-checks.zip",
+    "asset_id": 921059146,
+    "guide_reference_pdf_sha256": "21a1c12f8d771570abb70b7b06d3f9b0392348b4d0e7e70bc2df6e40deb17dd9"
+  },
+  "sha256_of_other_source_members": {
+    "anc/data/cap.json": "40d4edc5698983724c9e1668fbde1dfec7de8af2cdc24588ef5f6c647ff992f8",
+    "anc/data/special.json": "9406130da095fb3d3172ff1ecea76a2152a67c4ea381fe466d27c66b8226bbb5",
+    "anc/src/scalar.py": "04b8ee6a27b851565ae9e62fe32b964f9ecd3e1330d93fa6220c3a8ef327a3b9",
+    "arrays.tex": "54d5f8bc758f9218acf0644b459f8ec5aa61a7c9ee28460eb696b2d61e084283",
+    "clean.tex": "5d0215980283c56e36dcba88a377f9f7d72751e9e23d56e8c5ca1b9ea0a8336a",
+    "counts.tex": "044319d34235f8c9e45e629ed832ce83da1591d9f3e3522297bf150b249d5a80",
+    "degree.tex": "4750b9d2bcf0f7b85f6fe4b83cfb2fc664a87b9be41376ad298c0474ce45276b",
+    "estilo.tex": "cb3e8484aea1c35884e62522c2c5f15f3ed45c50444b78f8686bf688e4f036ca",
+    "labels.tex": "40007c6be4f3db6416e5ccf27c38ac72f43cdf34ff5ea086660927cf878ae8c8",
+    "main.tex": "66ce79ef340b76765654e0060efd4adabc7ff2e3fcfb85c44ec5b3911b4c09e4",
+    "question.tex": "5bb4380f814d40e69a8fa6bd19fa08661c3cfd00348d5509a6396aed625d6134",
+    "references.tex": "93e707e77558921dde413921110003a06203e71ee5be32b201f09f3ea129a56a",
+    "schedule.tex": "ee0df2377f6f75431f7b6084846bf16320a14597561a9c5922d68163d0efe729",
+    "signed.tex": "3d733927d33e8f2029f3498775d9e89e6f47292c5f1b8cc6c9c1ffd42567deab",
+    "trees.tex": "514540770aa73f9851fb9b4d92c7d7d33b4ee91f965c8fbac4fba1391ac01eb1",
+    "verification.tex": "f6b47f1228ce0a6f3ed3687b2d504ba2623dc03a289af33ff271ba804ee4ea14"
+  }
+}

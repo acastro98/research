@@ -1,0 +1,100 @@
+\section{Forcing a tight pair}\label{sec:signed}
+
+It remains to prove Proposition~\ref{prop:signed}. We give a separate verification of the known tight-pair requirement~\cite{P1}. The argument uses the one-exception structure in that note and the finite seven-vertex method of~\cite[\S9]{M}. We give the evaluation rules below. The exact coefficient lists are in \file{data/cap.json} for \(m=4\) and \file{data/special.json} for \(m=26\). Both paths are listed in \file{core/MANIFEST.sha256}. This part uses no result about the arrays of a tight pair.
+
+\subsection{Two possible patterns}
+
+Assume \(x_{ij}\ge0\) everywhere. Then \(D(i)\) has minimum internal indegree at least twelve, so \(e_i\ge0\). Put \(Z=\{i:e_i=0\}\) and \(t=\abs Z\). We have
+\[
+ t=26+\sum_{e_v>0}(e_v-1)\ge26.
+\]
+By \eqref{eq:cross} and \eqref{eq:low}, all \(x\) between lows vanish and a positive \(x_{pi}\) with \(p\in Z\) requires \(i\) to lose to all of \(Z\).
+
+\paragraph{Bounded case.}
+Suppose every \(x\) meeting \(Z\) vanishes. The sign rows on \(Z\) are pairwise orthogonal by \eqref{eq:gram}. If \(e_i\ge5\), then \(t\ge30\) and
+\[
+ 0\le\left\|5s_i^\ast+\sum_{p\in Z}s_p^\ast\right\|^2
+   =1275+51t-20e_i t\le1275-49\cdot30<0 .
+\]
+Thus \(0\le e_i\le4\) for all \(i\). Use parameter \(m=4\).
+
+\paragraph{Exceptional case.}
+Otherwise some \(i\) loses to all lows, with \(25+e_i\ge t\ge25+e_i\). Equality forces \(D(i)=Z\) and every other high to have excess one. Such an \(i\) is unique, as two would beat each other. Mark this vertex only. Thus \(1\le e_i\le26\), the unmarked excesses are zero or one, the mark loses to every zero and beats every unmarked one, and all \(x\) meeting \(Z\) vanish away from the mark. Use \(m=26\).
+
+\subsection{The four rooted sums}
+
+For each case use its own certificate throughout. Let \(F_r(U)\) be a sum on the subtournament induced by any \(U\), over the following ordered lists of distinct vertices called roots. At size one take all vertices, at two all arcs \(a\to b\), at three all paths \(a\to b\to c\), and at four all ordered quadruples. Thus a cycle contributes three paths. Put \(\tau=\I{a\to c}\) for a path. Index the nonempty subsets of root positions by increasing size and then lexicographic order, starting at index zero. For each such subset \(A\), form the entry
+\[
+ z_A=\abs{U\cap D(A)}-b_{\abs A},\qquad (b_1,b_2,b_3,b_4)=(25,12,5,1).
+\]
+Here \(A\) in \(D(A)\) denotes the vertices at those positions. Other root vertices count if they qualify. The constants stay unchanged even when \(\abs U\) is small.
+
+A polynomial is a list of terms \((w,I)\), with value \(\sum w\prod_{j\in I}z_j\). Repetitions are powers and the empty product is one. At each root of size one, two or three add the scalar polynomial \file{p1}, \file{p2} or \file{p3}[\(\tau\)], respectively. The degree limits are six, five and four. There is no scalar polynomial at size four.
+
+In addition, at each root add all terms \(w M_j L^2\) stored as triples \((w,j,v)\) in \file{a1}, \file{a2}, \file{a3}[\(\tau\)] or \file{a4}[\(\rho\)]. Here \(w\ge0\), \(0\le j<5\), and \(\rho\) codes the six arcs of an ordered four-tuple by bits 0 through 5 in lexicographic order of position pairs, one for an arc from the earlier to the later position. The following conventions fully specify \(L\) and \(M\).
+
+\begin{itemize}
+\item For \(r=1\), sum \(v_{\rho(a,x,y,z)}\) over all ordered triples of distinct vertices of \(U\) outside the root to obtain \(L\). All five multipliers \(M_j\) equal one.
+\item For \(r=2,3\) let \(b(x)\) have bit \(i\) set when \(x\) beats the root vertex in position \(i\), starting at zero. Sum \(v_{2^r b(x)+b(y)}\) over all outside arcs \(x\to y\) in \(U\) for \(L\). At \(r=2\) use \(M=(z_0,z_1,m-z_0,m-z_1,1+z_2)\). At \(r=3\) all multipliers equal one.
+\item For \(r=4\), \(v\) is an affine polynomial evaluated at \(z\) to give \(L\). Use \(M_j=z_{10+j}\), the four triple entries and the four-set entry.
+\end{itemize}
+
+On the full vertex set \(V\), every multiplier is nonnegative by the case conditions, the triple bound and \(S_4\). Scalar signs must also be tested, as follows.
+
+\subsection{Checking scalar signs on the full tournament}
+
+Enumerate single roles as specified in the two cases. At an arc \(a\to b\), use the allowed roles and directions with at most one mark. Outside the arc the predecessor counts are \(25+e_a,24+e_b\), with intersection \(12+x_{ab}\). Try \(0\le x_{ab}\le38\), enforcing the prescribed zeros, intersection at most each count and union at most 50.
+
+For a path \(a\to b\to c\), impose all three arc tests with their actual directions. Let \((A,B,C)\) denote the three exterior predecessor counts, given by adding \((e_a,e_b,e_c)\) to \((24,24,24)\) for \(\tau=0\) and to \((25,24,23)\) for \(\tau=1\). Their exterior pair intersections in order \(ab,ac,bc\) are \(i=12+x_{ab}\), \(j=12+x_{ac}\), \(k=12+x_{bc}-\tau\). If the common count is \(v\), the eight cells among the 49 other vertices and the triple bound require
+\[
+ \max(5,i+j-A,i+k-B,j+k-C)\le v
+ \le\min(i,j,k,49-A-B-C+i+j+k).
+\]
+Enumerate all integers in this range, taking \(z_6=v-5\). No quotient by rotations or by the position of the mark is used. Table~\ref{tab:scalar} reports the counts. The minimum over all scalar tests in each case is zero. Thus \(F_r(V)\ge0\) for every \(r\).
+
+\begin{table}[ht]
+\centering
+\caption{Integer inputs tested for nonnegativity of the scalar polynomials. Counts include the local roles.}\label{tab:scalar}
+\begin{tabular}{lrrrr}
+\toprule
+Case&Vertex&Arc&Cycle path&Transitive path\\
+\midrule
+Bounded&5&253&481\,006&501\,745\\
+Exceptional&28&549&33\,201&111\,084\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why seven vertices suffice}
+
+Expand each root contribution into sums over witnesses, replacing counts by sums of indicators. A scalar monomial of degree \(d\) uses at most \(r+d\le7\) vertices. For a square term the two copies of \(L\) use at most \(3,2,2,1\) additional vertices \emph{each}, for \(r=1,2,3,4\), respectively. The multipliers use at most \(0,1,0,1\) further vertices. Thus a term, with all its witnesses chosen, has a support of size \(\ell\) between \(r\) and seven. Witnesses in different factors can coincide, including with another root position where allowed. Its value is unchanged on any restriction containing the support.
+
+For any seven-set \(H\) use the signed sum
+\begin{align}
+ B(H)&=\sum_{r=1}^4\sum_{k=r}^7 w_{rk}
+                 \sum_{\substack{U\subseteq H\\ \abs U=k}}F_r(U), \label{eq:lift}\\
+ w_{rk}&=W_r(-1)^{7-k}\frac{45}{52-k},\qquad
+ W_r=7!\cdot1260\,\frac{\binom{52-r}{7-r}}{\binom7r}.\notag
+\end{align}
+Here \(45=52-7\). The integers \(w_{rk}\) equal \(k!\) times the weights in \file{Factors.lean}, since Lean sums over ordered selections. For each support the total coefficient on summing over \(H\) is
+\begin{equation}\label{eq:weights}
+ \binom{52-\ell}{7-\ell}\sum_{k=\ell}^7\binom{7-\ell}{k-\ell}w_{rk}
+       = w_{r7}>0 .
+\end{equation}
+The two binomial factors count containing seven-sets and intermediate \(k\)-sets. To see the equality, put \(n=7-\ell\) and \(j=7-k\). The inner sum divided by \(W_r\) is
+\[
+ \sum_{j=0}^n(-1)^j\binom nj\frac{45}{45+j}
+ =45\int_0^1 x^{44}(1-x)^n\,dx=\binom{45+n}{n}^{-1}
+\]
+by expansion and integration by parts. This accounts even for coincident witnesses. It follows that \(\sum_{\abs H=7}B(H)=\sum_r w_{r7}F_r(V)\ge0\).
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:signed}]
+For each file evaluate \eqref{eq:lift} on all isomorphism types of order seven, without imposing any local sign conditions there. Every tournament has a directed Hamiltonian path, by inserting a new vertex before the first path vertex it beats, or at the end if there is none. Fixing a path leaves \(2^{15}\) orientations. Minimize the remaining arc code over all directed Hamiltonian paths. There are 456 minima up to relabelling and the orbit sizes sum to \(2^{21}\). The value depends only on the type since every tuple sum respects relabelling.
+
+In both files every \(B(H)\) is strictly negative. More precisely, the maxima of \(B(H)/544\,320\), an integer in all cases, are respectively
+\[
+ -12057619089417014190625481431449\cdot10^{19},\qquad
+ -11771281083395808808947281295240\cdot10^{19}.
+\]
+This contradicts \eqref{eq:weights} summed over supports. The two cases exhaust the possibilities without a tight pair.
+\end{proof}

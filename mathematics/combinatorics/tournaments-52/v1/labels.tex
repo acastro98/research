@@ -1,0 +1,48 @@
+\section{Common victims and the last two labels}\label{sec:labels}
+
+For each vertex \(i\) let \(s_i^\ast\) be its row in the skew sign matrix, with \(+1\) for wins, \(-1\) for losses and zero on the diagonal. Each has squared norm 51. The two agreement counts \(\abs{D(i,j)}\) and \eqref{eq:succ} among the 50 external positions give
+\begin{equation}\label{eq:gram}
+ \langle s_i^\ast,s_j^\ast\rangle=4x_{ij}-2(e_i+e_j)\qquad(i\ne j).
+\end{equation}
+Let \(Q\) be the vertices losing to all of \(C\). For \(y\in C\), all \(x_{yi}\ge0\), by Lemma~\ref{lem:clear}. Both sums in \eqref{eq:cross} vanish for \(p,y\in C\), \(p\ne y\), as does \(x_{py}\). The same vanishing on \(D(y)\) follows from \eqref{eq:low}. Hence
+\begin{equation}\label{eq:Q}
+ y\in C,\ x_{yi}>0\quad\Longrightarrow\quad i\in Q .
+\end{equation}
+The rows on \(C\) are pairwise orthogonal. Their sum has squared norm \(51n\), at least \(\abs Q n^2\) by looking only at the \(Q\)-columns. Thus \(\abs Q\le2\).
+
+No \(q\in Q\) can be an endpoint of a tight pair. Indeed,
+\begin{equation}\label{eq:budget}
+ \wt{D(q)}=26-e_q-\wt{W(q)}
+ \le \#\{\text{low vertices in }W(q)\}\le z\le8 ,
+\end{equation}
+since \(\abs{W(q)}=26-e_q\) and every high victim costs at least one unit. A tight pair at \(q\) would require at least ten units among its predecessors.
+
+\begin{lemma}\label{lem:label}
+Every tight pair \(P\) has exactly one member of \(Q\) in \(R_P\). Call it the label of \(P\).
+\end{lemma}
+\begin{proof}
+Among the \(n\) vertices in \(C\), at most \(11-g\) beat both endpoints and at most twelve lose to both. The endpoints are outside \(C\). Thus at least \(n-23+g\ge5\) vertices separate them, using \(b+g\ge J\ge10\). By \eqref{eq:separate} and \eqref{eq:Q}, \(R_P\) meets \(Q\).
+
+If \(i,j\in R_P\cap Q\) are distinct, then \(x_{ij}\ge n-12\) since all of \(C\) beat both. By \eqref{eq:active}, \(3n\ge52+4b\). Yet \(2\min(e_i,e_j)\le b+2\), so \eqref{eq:cap} gives
+\[
+ (64+16b)/3\le4x_{ij}\le6+5(b+2),
+\]
+which is impossible for \(b\ge0\).
+\end{proof}
+
+For a label \(q\) write \(d_q=\abs{D(q)\setminus C}=z-b-1+e_q\le z\). From its own set \(R\), \eqref{eq:point} and symmetry of the nonnegative \(x\) on \(R\) give
+\begin{equation}\label{eq:labeldeg}
+ 5e_q-(14-J)\le X_q(R)\le\sum_{v\in R\setminus\{q\}} X_v(R)
+       \le5(J-e_q).
+\end{equation}
+Thus \(10e_q\le4J+14\), so \(e_q\le7\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:global}]
+Assume some tight pair exists. If \(z=0\), any label has \(d_q=0\) and \(e_q=b+1\). Its five internal predecessors are in \(C\), giving \(g\le6\). Every other high has excess one, so \(J=e_q+g-1\). Then \eqref{H} requires \(e_q\ge19-2g\ge7\), whereas \eqref{eq:labeldeg} gives \(6e_q\le4g+10\le34\). Therefore \(z>0\).
+
+For every label and \emph{every} tight pair, \(d_q\le g\). Indeed \(g\ge4\) by \eqref{H} and \(J\le14\). If \(g\ge6\), use \(3z\le26-b\le8+2g\) and integrality. If \(g=4,5\), use \(b\ge18-2g\), \(3z\le26-b\) and \(d_q\le z+6-b\) to obtain respectively \(d_q\le1,4\).
+
+Take an active low \(p\) and any tight neighbour \(k\), in either direction. The label \(q\) of this pair beats \(p,k\). By \eqref{eq:budget} the pair \(q,k\) is not tight, so \(k\) has at least \(12-d_q\ge12-g\) predecessors in \(C\). At most \(11-g\) beat \(p\) too. Choose \(y\in C\) beating \(k\) and losing to \(p\). It separates \(p,k\). By \eqref{eq:separate}, \eqref{eq:Q} and uniqueness of the label we have \(x_{yq}\ge3\). Since \(q\to p\), \eqref{eq:cross} gives \(X_p(D(y))\le-3\). Some tight neighbour \(j\) of \(p\) therefore beats \(y\). Now \(y\) loses to both \(p,j\), so its entry at their label is at most one by \eqref{eq:separate} and nonnegativity. This label differs from \(q\).
+
+Consequently \(Q\) has exactly two members and both beat every active low. Any tight neighbour of an active low must beat the member of \(Q\) missing from their common predecessors. Equality with this missing vertex is impossible by \eqref{eq:budget}. Such neighbours lie outside \(C\) and therefore belong to two sets of total size at most \(2z\), the predecessors of the two labels outside \(C\). Lemma~\ref{lem:active} requires at least \(3z\) distinct such neighbours. This contradicts \(z>0\).
+\end{proof}

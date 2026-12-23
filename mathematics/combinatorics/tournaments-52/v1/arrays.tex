@@ -1,0 +1,54 @@
+\section{Covering all local arrays}\label{sec:arrays}
+
+We now prove Proposition~\ref{prop:local}, starting afresh from Section~\ref{sub:incidence}. Neither \eqref{H} nor any result derived from it will be used. The unknown data consist of a regular tournament on \(R\), nonnegative integers \(e_i,x_p,s_t\) within \(R\), and the multiplicities of its possible hits. We require \eqref{eq:incidence}, the total of 39 hits, and the two restrictions on covering \(D(u)\cap R\) or all of \(R\). This allows us to forget every arc between exterior vertices. It is enough to rule out even these relaxed arrays when
+\begin{equation}\label{eq:bad}
+ J\le9\quad\text{or}\quad J+g\le17 .
+\end{equation}
+
+\subsection{Two changes to short hits}
+
+Replace a one- or two-point hit by the empty hit. Subtract one from \(e_i\) at each of its points and from \(x_p\) at its pair, if any. The pair entry was at least one, since \(L_p\ge4\), \(3-c_p\le2\) and \(S_p\ge0\) in \eqref{eq:pair}. The triple entries do not change. Equations~\eqref{eq:incidence} still hold, hence so does \eqref{eq:point}, giving \(e_i\ge0\) again. The covering restrictions persist. Neither \(J\) nor \(g\) increases, so \eqref{eq:bad} persists. This operation is on arrays only. No tournament with the new counts need exist.
+
+Let \(r,c,a,b,f\) be the multiplicities by size \(0,3,4,5,6\), respectively, with sum 39. In the rest of the computation \(b\) denotes the number of five-hits. Summing \eqref{eq:incidence} gives
+\begin{align}
+ J&=14-6r-3c-2a-b,\notag\\
+ X:=\sum_p x_p&=15f+10b+6a+3c-550,\label{eq:masses}\\
+ S:=\sum_t s_t&=20f+10b+4a+c-715.\notag
+\end{align}
+Indeed each of the eleven internal rows contains ten pairs and ten triples. Enumerate \(0\le r\le2,\ 0\le c\le4,\ 0\le a\le7,\ 0\le b\le14\), the bounds from \(J\ge0\). Keep \(X,S\ge0\). If \(J=0\), \eqref{eq:point} permits only zero or six as a defect, contradicting total defect 14. For \(1\le g\le\min(11,J)\), require \eqref{eq:bad} and that \(g\) be at least the largest size of a hit of size three through five, if present. Indeed every such hit is supported on positive \(e\) by \eqref{eq:point}. This gives 134 tuples \((r,c,a,b,g)\).
+
+The second change combines cases. When \(c=1\) and \(J\in\{9,10\}\), call the unique three-hit \(U\). Omit it from the \emph{point and pair} counts only, reducing the corresponding \(e_i\) and \(x_p\) entries by one. For each of its pairs, \(L_p\ge3\) previously forced \(x_p\ge1\). Equation~\eqref{eq:point} persists since each affected row loses two units of \(x\) and three units of defect load. Thus the new \(e\) is nonnegative. Keep a variable for every possible position of \(U\), with total one, contributing to the triple counts. Write \(\varepsilon=1\) in this mode and \(\varepsilon=0\) otherwise.
+
+Call the nonempty hits other than the omitted hit \emph{ordinary}. Use the adjusted \(e,x\) below. Write \(N_A^\circ,L_A^\circ,V_i^\circ\) for the corresponding counts and charges on ordinary hits, and \(\eta_A=\I{\varepsilon=1,\ A\subseteq U}\), taken as zero if \(\varepsilon=0\). Then
+\begin{align}
+ N_i^\circ&=20+e_i,&N_p^\circ&=12-c_p+x_p,&
+ N_t^\circ+\eta_t&=5-C_t+s_t ,\label{eq:adjust}
+\end{align}
+\begin{align}
+ X_i(R)&=5e_i-L_i^\circ,\qquad S_p=3-c_p+4x_p-L_p^\circ+\eta_p,\notag\\
+ T_i&=5+10e_i-V_i^\circ+\eta_i . \label{eq:cost}
+\end{align}
+In fact the omitted hit cost three on each pair and nine on each point in \eqref{eq:pair}--\eqref{eq:triple}. The adjustments leave exactly one unit in each formula. The masses of \(e,x,s\) are now \(J-3\varepsilon,X-3\varepsilon,S\).
+
+Let \(K\) be the adjusted positive support and \(h=\abs K\). When \(\varepsilon=0\) take \(h=g\). Otherwise \(K\cup U\) was the old support, so \(g-3\le h\le\min(g,J-3)\). Ordinary hits shorter than six still lie in \(K\). For \(J=9\) there is one four-hit or two five-hits, giving respectively \(4\le h\le6\) or \(5\le h\le6\). For \(J=10\) there is one five-hit, \(5\le h\le7\), and \(\abs{K\cup U}\le7\) by \eqref{eq:bad}. At \(J=9\) the corresponding cap nine is automatic. In particular the omitted three-hit is allowed to extend outside \(K\).
+
+\subsection{The underlying eleven vertices}
+
+Each row of \file{rr.txt} gives a regular tournament on eleven vertices. Skip five metadata fields and read eleven win masks, with bit \(j\) denoting a win over vertex \(j\) in zero-based order. Here is a check on completeness independent of their generation. For each orientation, refine an ordered partition, starting with one cell, by the vectors of wins into its cells. Split each cell in lexicographic order of the vectors. When stable, branch by singling out each possible member of the first nonsingleton cell before the remainder. Continue to discrete orders. Relabelling transports the whole tree and different leaves give different orders. The least labelled orientation at a leaf specifies the isomorphism class. Its multiplicity is the automorphism order, since all relabellings giving that leaf value differ by automorphisms and the search respects them.
+
+The minima are distinct, giving the count also listed by McKay~\cite{McK}. Of the 1,223 types, 1,205 have trivial automorphism group. Orders \(3,5,9,11,55\) occur \(6,7,1,3,1\) times respectively. Summing \(11!\) divided by these orders gives \(48\,251\,508\,480\). To count all labelled possibilities separately, start with eleven required loss counts of five. Remove a fixed vertex of maximum requirement \(m\), choose the \(m\) others that beat it, and decrement the requirement of each remaining loser to it. Reject impossible requirements and count the empty list once. Equal histograms have equal counts by relabelling, so choices within each bucket carry binomial factors. The recursion gives the same total, excluding missing classes.
+
+Retaining precisely the orientations with \(c_p\ge1\) throughout gives 551 types. We use \emph{every} mask for \(K\), including masks equivalent by symmetry. Table~\ref{tab:schedule} gives 120 ordinary and eight adjusted calls. A range contributes \(\sum_h\binom{11}h\) masks per type. The total is \(46\,101\) per type, hence \(25\,401\,651\) initial boxes. Coverage requires only that every counterexample enter a box. Some alternatives before the second change can map to the same call.
+
+\begin{table}[ht]
+\centering
+\caption{Complete schedule for the local test. Each half lists inclusive integer ranges for the last coordinate. The mode is \(d=3+\varepsilon\). One call fixes all six entries, then considers every retained orientation and every \(h\)-set.}\label{tab:schedule}
+\small
+\begin{tabular}{rrrrrr@{\hspace{12mm}}rrrrrr}
+\toprule
+\(d\)&\(r\)&\(c\)&\(a\)&\(b\)&\(h\)&\(d\)&\(r\)&\(c\)&\(a\)&\(b\)&\(h\)\\
+\cmidrule(r){1-6}\cmidrule(l){7-12}
+\ReadTable schedule.tex 
+\bottomrule
+\end{tabular}
+\end{table}

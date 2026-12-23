@@ -1,0 +1,119 @@
+\section{Counting at one pair and across two}\label{sec:counts}
+
+Every triple \(t\) has at least five common predecessors. First extend \(t\) to a four-set to see that \(D(t)\) is nonempty. If \(1\le\abs{D(t)}\le4\), choose a four-set containing \(D(t)\) and let \(y\) beat its four members. Then \(y\notin t\), since all members of \(t\) lose to \(D(t)\). A beater of \(t\cup\{y\}\) would belong to \(D(t)\) and beat \(y\), a contradiction. Hence \(D(i,j)\) has minimum internal indegree at least five, so its order is at least eleven. This gives \(x_{ij}\ge-1\). Similarly \(\abs{D(i)}\ge23\).
+
+We use three general counts. Let \(W(p)\) be the vertices beaten by \(p\). Write \(X_y(U)=\sum_{u\in U}x_{yu}\) and \(\wt{U}=\sum_{u\in U}e_u\). For \(N=D(p)\) of size \(m\),
+\begin{align}
+ X_p(N)&=\binom m2-12m, &
+ X_p(N)+X_p(W(p))&=25m-\wt{N}-51\cdot12 .\label{eq:rows}
+\end{align}
+The first identity counts arcs inside \(N\). For the second, each \(u\in N\) beats \(25-e_u\) vertices other than \(p\). For distinct \(i,j\), the common successors number
+\begin{equation}\label{eq:succ}
+ \abs{W(i)\cap W(j)}=13+x_{ij}-e_i-e_j
+\end{equation}
+by removing \(D(i)\cup D(j)\) and the loser of the pair. Call \(i\) \emph{low} if \(e_i=0\) and \emph{high} if \(e_i>0\). For distinct lows \(p,y\),
+\begin{equation}\label{eq:cross}
+ X_y(D(p))+X_p(D(y))=-x_{py}.
+\end{equation}
+Indeed, count arcs from \(D(p)\) into \(D(y)\) and back. There are \(25^2-(12+x_{py})\) in all. Counting by recipient gives \(50\cdot12\) plus the two sums on the left and a correction of 13. Exactly one recipient equals the vertex defining the opposite set and receives 25 arcs instead of \(12+x_{ii}=12\).
+
+\subsection{Local incidence identities}\label{sub:incidence}
+
+Fix a tight pair \(P\). The tournament on its eleven predecessors \(R\) is regular, since its minimum indegree is five. The two endpoints beat nobody in \(R\). Each of the 39 remaining vertices \(y\), called exterior vertices, has a \emph{hit} \(H_y=W(y)\cap R\). Write
+\[
+ \delta_P(y)=6-\abs{H_y}=\abs{D(y)\cap R}-5\ge0
+\]
+by the triple bound. Set \(\delta_P=0\) on \(R\cup P\), and use \(\delta_P(U)\) for its sum on \(U\). We count hits with multiplicity. For any \(u\in R\), no hit contains all of \(D(u)\cap R\). Otherwise \(P,u,y\) would have no common predecessor. Nor can two hits cover \(R\), by the same test with their owners and \(P\).
+
+For a pair \(p\subset R\) and triple \(t\subset R\), let \(c_p=\abs{D(p)\cap R}\), \(C_t=\abs{D(t)\cap R}\) and \(s_t=\abs{D(t)}-5\). Use \(x_p\) for the corresponding pair entry. Then \(1\le c_p\le4\). Apply \(S_4\) to \(P\cup p\) for the lower bound. Of the five internal predecessors of the loser of \(p\), one is the winner of \(p\). Also \(x_p\ge0\). In fact the nine triples through \(p\) have at least 45 predecessors counted with multiplicity, and each common predecessor of \(p\) contributes at most four, since it beats at most six in \(R\).
+
+Write \(N_A\) for the number of hits containing \(A\). Removing the internal contributions gives
+\begin{equation}\label{eq:incidence}
+ N_i=20+e_i,\qquad N_p=12-c_p+x_p,\qquad N_t=5-C_t+s_t .
+\end{equation}
+In particular \(\sum_y\delta_P(y)=39\cdot6-(220+J)=14-J\). Let \(L_A\) be the total defect of hits containing \(A\), and \(V_i\) the sum of \(\delta(9-\delta)/2\) over hits containing \(i\). Then
+\begin{align}
+ X_i(R)&=5e_i-L_i, \label{eq:point}\\
+ S_p:=\sum_{t\supset p}s_t&=3-c_p+4x_p-L_p,\label{eq:pair}\\
+ T_i:=\sum_{t\ni i}s_t&=5+10e_i-V_i .\label{eq:triple}
+\end{align}
+All sums here range within \(R\). To get \eqref{eq:point}, sum \(N_p\) through \(i\), using \(\sum_{p\ni i}c_p=20\) and \(5-\delta\) other points per hit through \(i\). For \eqref{eq:pair} count three extensions per internal predecessor of \(p\) and \(4-\delta\) per exterior predecessor, then subtract 45. Sum this identity through \(i\) and divide by two to get \eqref{eq:triple}. These are the loss counts of~\cite{P2} in our notation.
+
+In particular \(e_i\ge0\) on \(R\), and a low vertex there has zero \(x\) throughout \(R\) and belongs to no hit of positive defect. We also have, for \(i\in p\),
+\begin{equation}\label{eq:cap}
+ 4x_p\le 2+c_p+10e_i-V_i+L_p\le6+10e_i
+\end{equation}
+since \(S_p\le T_i\) and \(V_i\ge L_p\).
+
+\subsection{The cost of separating the endpoints}
+
+From here through Section~\ref{sec:labels} suppose that \eqref{H} holds at every tight pair. Thus each has total defect at most four. If \(y\notin R\), count the wins in \(R\) of each member of \(D(y)\), obtaining
+\begin{equation}\label{eq:external}
+ X_y(R)=6(25+e_y)-\abs{R\cap D(y)}-6\abs{P\cap D(y)}
+              -\delta_P(D(y))-132 .
+\end{equation}
+An exterior low \(y\) \emph{separates} the pair if it beats just one endpoint. The two disjoint contributions \(\delta_P(y)\) and \(\delta_P(D(y))\) sum to at most \(14-J\). Consequently
+\begin{equation}\label{eq:separate}
+ X_y(R)\ge J-7\ge3\quad\text{if \(y\) separates \(P\)},\qquad
+ X_y(R)\le1\quad\text{if \(y\) loses to both.}
+\end{equation}
+For a tight arc \(i\to j\) put \(A_{ij}=\delta_P(D(i))\), \(B_{ij}=\delta_P(D(j))\). Since the intersection is \(R\),
+\begin{equation}\label{eq:endpoints}
+ A_{ij}+B_{ij}\le4,\qquad X_i(R)=7+6e_i-A_{ij},\quad
+ X_j(R)=1+6e_j-B_{ij}.
+\end{equation}
+
+\subsection{Three ways for tight arcs to meet}\label{sub:meeting}
+
+For distinct tight pairs \(P,P'\) with one shared endpoint put \(R'=D(P')\) and \(\abs{R\cap R'}=5+s\), where \(s\ge0\). The number of arcs between these sets, counted in both directions, is \(121-(5+s)\). On the other hand each recipient has five predecessors in the opposite set plus its defect for that set, with six extra instead for an endpoint. Equating the counts gives
+\begin{equation}\label{eq:meeting}
+ \delta_P(R')+\delta_{P'}(R)+6\big(\abs{P\cap R'}+\abs{P'\cap R}\big)=6-s .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begingroup\setlength{\unitlength}{1pt}
+\newcommand{\threepoints}[3]{%
+ \put(23,26){\makebox(0,0){\(#1\)}}%
+ \put(63,66){\makebox(0,0){\(#2\)}}%
+ \put(103,26){\makebox(0,0){\(#3\)}}}
+\begin{picture}(392,78)
+\put(0,0){\begin{picture}(126,78)
+ \threepoints{i}{p}{j}
+ \thicklines\put(30,33){\vector(1,1){26}}\put(96,33){\vector(-1,1){26}}
+ \thinlines\put(32,26){\vector(1,0){62}}
+ \put(63,6){\makebox(0,0){\small \(s=0\)}}
+\end{picture}}
+\put(133,0){\begin{picture}(126,78)
+ \threepoints{j}{i}{k}
+ \thicklines\put(56,59){\vector(-1,-1){26}}\put(70,59){\vector(1,-1){26}}
+ \thinlines\put(32,26){\vector(1,0){62}}
+ \put(63,6){\makebox(0,0){\small \(B_{ij}+B_{ik}\le2\)}}
+\end{picture}}
+\put(266,0){\begin{picture}(126,78)
+ \threepoints{i}{p}{j}
+ \thicklines\put(30,33){\vector(1,1){26}}\put(70,59){\vector(1,-1){26}}
+ \thinlines\put(94,26){\vector(-1,0){62}}
+ \put(63,6){\makebox(0,0){\small \(B_{ip}+A_{pj}\ge6\)}}
+\end{picture}}
+\end{picture}
+\endgroup
+\caption{Applications of \eqref{eq:meeting} under \eqref{H}. The two sloping arcs are tight. The horizontal arc specifies only the direction between the other vertices.}\label{fig:meet}
+\end{figure}
+
+\paragraph{Common head.}
+For \(i\to p\) and \(j\to p\), one tail belongs to the opposite set. Thus \(s=0\) and both defect sums in \eqref{eq:meeting} vanish.
+
+\paragraph{Common tail.}
+For \(i\to j,i\to k\), take \(j\to k\). No endpoint is in the opposite set. Both sets lie in \(D(i)\), so \(A_{ij}+A_{ik}\ge6-s\). The vertex \(k\) has defect \(s\) for \(ij\) and lies outside \(D(i)\cup D(j)\), whence \(A_{ij}+B_{ij}+s\le4\). Adding \(A_{ik}+B_{ik}\le4\) gives
+\begin{equation}\label{eq:tail}
+ B_{ij}+B_{ik}\le2 .
+\end{equation}
+Mark a tight arc when its \(B\) is at least two. At most one marked arc leaves each vertex.
+
+\paragraph{Directed cycle.}
+For \(i\to p\to j\to i\) with the first two arcs tight, again there is no endpoint contribution. Both sets lie in \(D(p)\). In addition \(i\in D(p)\setminus R_{ip}\) has defect \(s\) for \(pj\). Therefore
+\begin{equation}\label{eq:cycle}
+ B_{ip}+A_{pj}\ge(6-s)+s=6 .
+\end{equation}
+Figure~\ref{fig:meet} records just the three configurations used in the proof.

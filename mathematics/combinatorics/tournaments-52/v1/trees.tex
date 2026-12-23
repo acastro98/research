@@ -1,0 +1,100 @@
+\section{Refuting a box by integer inequalities}\label{sec:trees}
+
+One box fixes a call, a retained tournament \(R\) and a support \(K\). The seven families of variables are \(e,x,s\) and the multiplicities of hits of sizes \(3,4,5,6\), in this order. A three-hit in the adjusted mode contributes only its triple incidence. The respective family sums are
+\[
+ J-3\varepsilon,\quad X-3\varepsilon,\quad S,\quad c,\quad a,\quad b,\quad f .
+\]
+There are \(11+55+165=231\) incidence equations in \eqref{eq:adjust}. Each variable has an integer interval \([l,u]\), initially nonnegative. Put \(1\le e_i\le J-3\varepsilon-h+1\) on \(K\) and zero elsewhere. Set \(x_p=0\) unless \(p\subseteq K\), by the point identity. Bound \(x_p,s_t\) by 39 from \eqref{eq:adjust}. Each hit multiplicity is bounded by its family sum. Give it upper bound zero if it fails the one-owner test of Section~\ref{sub:incidence}, the support condition for ordinary hits shorter than six, or the union cap for the omitted hit.
+
+For example, the first call in Table~\ref{tab:schedule} with \(h=1\) has \(f=39\). All pair entries then vanish because no pair lies in \(K\), whereas their required sum is 35. This closes all \(551\cdot11\) boxes of that call before any choice of weights.
+
+\subsection{Interval deductions}\label{sub:deductions}
+
+Each step intersects old bounds with necessary bounds. An empty interval refutes the box. Here are the rules, including the signs used in the adjusted mode.
+
+\paragraph{Sums.}
+For distinct variables \(z_j\), use a separate pivot \(v\) when \(k>0\). A line \(A\le\sum_j z_j-kv\le B\) bounds \(kv\) between \(\sum_j l(z_j)-B\) and \(\sum_j u(z_j)-A\). Divide by \(k\) with the lower endpoint rounded up and the upper down. Conversely bound each summand by isolating it and bounding the other terms, using the updated pivot. With \(k=0\) this tests the family sums. Earlier, wider intervals remain valid for any such deduction.
+
+\paragraph{Defect loads.}
+A hit of positive lower multiplicity forbids every other hit whose union with it is \(R\). Only sizes five and six can participate. Count the obligatory copies of ordinary hits at their lower bounds. Denote their charges by \(L_A^0,V_i^0\), and let \(F\) be the remaining total ordinary defect, excluding empty and omitted hits. Then \(L_A^\circ\in[L_A^0,L_A^0+F]\). Apply the sum rule to
+\begin{align*}
+ -L_i^0-F &\le X_i(R)-5e_i \le -L_i^0,\\
+ 3-c_p-L_p^0-F &\le S_p-4x_p \le 3-c_p-L_p^0+\varepsilon .
+\end{align*}
+For \(i\in p\), use \(S_p\le T_i\) to obtain the further bound
+\begin{equation}\label{eq:optional}
+ 4x_p\le2+c_p+10u(e_i)-V_i^0+L_p^0+\varepsilon.
+\end{equation}
+Every further hit adds at least as much to \(V_i^\circ\) as to \(L_p^\circ\). Ignoring its net cost can only weaken the bound. Repeat these line and pair tests until no endpoint changes.
+
+\paragraph{One further copy.}
+For an ordinary hit of size at most five whose interval is not fixed, provisionally add one copy to the obligatory charges, writing \(L',V'\) for the result. At each point \(i\) of the hit the minimum required on each incident pair is at least
+\[
+ m_p=\max\big\{l(x_p),\lceil(c_p-3+L'_p-\varepsilon)/4\rceil\big\},
+\]
+by \(S_p\ge0\). Check \(m_p\le u(x_p)\), \eqref{eq:optional} with \(m_p,L',V'\), and \(\sum_{p\ni i}m_p+L'_i\le5u(e_i)\). If any test fails, fix the multiplicity to its previous lower bound. Testing the extra copy never makes it obligatory.
+
+\paragraph{Avoiding a triple.}
+There are \(n_0=39-r-\varepsilon\) ordinary hits. For a triple \(t\), the number disjoint from it is
+\begin{equation}\label{eq:room}
+ n_0-\sum_{i\in t}N_i^\circ+\sum_{p\subset t,\ \abs p=2}N_p^\circ
+       -(5-C_t+s_t)+\eta_t\ge0 .
+\end{equation}
+Using lower \(e\), upper \(x\) and the upper bound on \(\eta_t\) gives an upper bound on \(s_t\). Inserting lower \(s_t\) also bounds the multiplicity of each six-hit disjoint from \(t\).
+
+\paragraph{A polynomial on the complement.}
+Consider a six-hit \(H\) of positive multiplicity \(\mu_H\). For any ordinary hit \(H'\), \(k=\abs{H'\cap(R\setminus H)}\le4\) by the forbidden union. The polynomial
+\[
+ P(k)=4-3k+2\binom{k}{2}-\binom{k}{3}
+\]
+takes values \(4,1,0,0,0\) on \(0,\ldots,4\). Thus \(4\mu_H\le\sum_{H'}P(k)\), with multiplicity. Writing \(\binom Yj\) for the \(j\)-subsets of \(Y=R\setminus H\), the latter sum is
+\[
+ 4n_0-3\sum_{i\in Y}N_i^\circ
+       +2\sum_{p\in\binom Y2}N_p^\circ-\sum_{t\in\binom Y3}N_t^\circ.
+\]
+Use lower \(e\), upper \(x\), lower \(s\), and at most \(\varepsilon\) in all for the omitted triple. Divide by four and round down. Take the maximum of this bound and zero, since an absent \(H\) need not enforce the restriction on \(k\). Test the family sums again.
+
+\subsection{Weighted incidence equations}
+
+The proof generator proposes integers, which need have no optimality property. Move \(e,x,s\) to the left of \eqref{eq:adjust} with coefficient \(-1\), and take an integer linear combination of the 231 equations. Write the result as \(\sum_v w_v v=B\), where \(v\) ranges over all variables. For family \(G\) of sum \(m_G\), choose an integer \(\lambda_G\), called its price. A necessary inequality is
+\begin{equation}\label{eq:price}
+ B\le M=\sum_G\left(\lambda_G m_G+
+ \sum_{v\in G}\max\{(w_v-\lambda_G)l(v),(w_v-\lambda_G)u(v)\}\right).
+\end{equation}
+This follows by subtracting and adding the priced family sums. If \(\sigma=M-B\ge0\), the loss relative to the maximizing endpoint for any single term is at most \(\sigma\), since all losses are nonnegative. For \(w_v>\lambda_G\) we get
+\[
+ v\ge u(v)-\left\lfloor\frac{\sigma}{w_v-\lambda_G}\right\rfloor .
+\]
+For \(w_v<\lambda_G\) we get \(v\le l(v)+\lfloor\sigma/(\lambda_G-w_v)\rfloor\). The checker uses two price vectors with the same equation weights, one to raise lower endpoints and one to lower upper endpoints. Each uses its own slack on the original box. A negative slack or crossed bounds close the node.
+
+\subsection{Acceptance and the count of proofs}\label{sub:accept}
+
+Start each node with the interval deductions. After any successful weighted tightening, apply the deductions again. A split of an unfixed integer coordinate at \(l\le k<u\) creates two boxes with intervals \([l,k]\) and \([k+1,u]\), leaving all other current bounds unchanged. Both children must be refuted. A purported fixed leaf must have every variable fixed and fail an original incidence equation. Thus induction from the leaves proves emptiness of every accepted box. A limit, a missing child or an infeasible status from a numerical solver supplies no proof.
+
+The input to the separate checker \file{integer.cpp} is a stream of signed 32-bit words. Its own loops select the type index and support mask and require these two words before each tree. A zero closes only a detected contradiction. A one introduces the 231 equation weights followed by two lists of seven prices. A two introduces a coordinate and split point followed by both proofs, lower child first. A three requires the fixed-leaf test. A complete call ends with \(-902\) and end of file. Any illegal request, unexpected end or trailing input invalidates the run. The independent scope checks in Section~\ref{sec:verification} also require an unrestricted call for every row and value of \(h\) in Table~\ref{tab:schedule}.
+
+Absolute weights are bounded by \(2^{23}\), prices by \(2^{29}\). At most \(6+15+20=41\) weights enter a column. Even after subtracting the price its magnitude is below \(2^{30}\). All weighted products and sums use signed 64-bit arithmetic. There are fewer than 1,700 variables, the masses are at most 65 and the bounds at most 39. Allowing \(65\cdot2^{30}\) for each term, including 231 right-side and seven price terms, stays below \(2^{63}\). The smaller unweighted sums involve at most 462 coordinates per family, with incidence coefficients of magnitude at most ten, within signed 32-bit range. No floating-point predicate is trusted in the checker.
+
+\begin{table}[ht]
+\centering
+\caption{Executed tree checks. Depth counts edges from a root. Prices count applications of \eqref{eq:price} with a pair of price vectors.}\label{tab:result}
+\begin{tabular}{lrrr}
+\toprule
+& \(d=3\)&\(d=4\)&Combined\\
+\midrule
+Calls &120&8&128\\
+Initial boxes &23\,510\,619&1\,891\,032&25\,401\,651\\
+Nodes &65\,834\,551&3\,892\,384&69\,726\,935\\
+Splits &21\,161\,966&1\,000\,676&22\,162\,642\\
+Interval leaves &15\,395\,215&168\,604&15\,563\,819\\
+Weighted leaves &29\,277\,370&2\,723\,104&32\,000\,474\\
+Fixed leaves &0&0&0\\
+Prices &142\,353\,858&11\,355\,094&153\,708\,952\\
+Maximum depth &123&26&123\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:local}]
+The calculation in Table~\ref{tab:result} accepts every required tree. At each of the \(128\cdot551=70\,528\) cumulative records the number of nodes equals the number of roots plus twice the splits, and the number of leaves equals roots plus splits. The covering argument of Section~\ref{sec:arrays} places every violation of \eqref{H} in one of these refuted boxes, a contradiction.
+\end{proof}

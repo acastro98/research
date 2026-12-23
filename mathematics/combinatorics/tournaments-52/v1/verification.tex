@@ -1,0 +1,50 @@
+\section{Verification and reproducibility}\label{sec:verification}
+
+\subsection{The logical boundary}
+
+The companion directory \file{core/} contains the proof sources and data. Its final interface is in \file{lean/Index52.lean}, namespace \file{EP.Audit.Mask}. For any Boolean matrix \(M\) indexed by \(\{0,\ldots,51\}\), \file{verifiedFour} assumes a false diagonal and unequal opposite entries off the diagonal. It gives four pairwise distinct indices, no row true at all four, and an arc from one of the four to every outside index. The theorem \file{verifiedLower} gives the lower bound for any finite list of distinct players forming an \(S_4\) tournament of order at least four.
+
+Both theorems take the following two premises on the \emph{same} data record \(x\).
+\begin{enumerate}
+\item \file{checks x = true} in \file{Bound53.lean}. This conjoins the tests of the two rooted certificates and of coverage by the catalogue. The kernel checks the implication from successful Boolean tests. They check all scalar signs, rooted sums, permutations and score recurrences needed for the signs at order seven. For coverage through order seven, every one-point extension of every listed smaller tournament must be mapped isomorphically to a listed one. Deletion maps allow scores on smaller sets to be reused. For order eleven, distinguish one vertex, list its two sides of size five and fill the \(5\times5\) block between them subject to the required margins. The test checks 31,405 proposed maps to the catalogue. The Lean interpreter evaluates these tests on a single record. The separate integer checks in Python use the path and orbit counts described above.
+\item \file{indexedProofs x.catalogue}. For every listed call, eligible catalogue entry and support mask of the specified weight, this requires a finite derivation of \file{Arithmetic task task.initial}. The theorem \file{index_correct} identifies this concrete index with the full coverage condition. The kernel checks that every counterexample reaches a task and that the arithmetic constructors refute feasibility. In particular \file{ReasonTree.lean} admits specified reasons for endpoint changes, contradictions and two-child splits. It does not take arbitrary pruning assertions as axioms. The existence of the derivations for these inputs is established by the external execution in Section~\ref{sub:accept}.
+\end{enumerate}
+
+For a source audit, \file{Initial11.lean} gives the initial intervals. Compare the sum rule with \file{ReasonLines.lean} and \file{ReasonNarrow.lean}, the remaining interval tests with \file{ReasonLocal.lean}, and the weighted rule with \file{MoneyRule} in \file{ReasonNarrow.lean} and its justification in \file{Price.lean}. In \file{src/integer.cpp}, \file{line} intersects the sum and pivot intervals, \file{propagate} applies the local deductions, \file{inequality} checks both price vectors and \file{tree} requires the entire derivation. An earlier, wider box may be used for simultaneous updates. A subset has its eleven-bit mask as index for \(e,x,s\), and the mask plus 2048 for multiplicities. Within a family masks run in increasing order.
+
+The 126 modules were checked with Lean 4.21.0. The axiom reports for the final implications list only \file{propext}, \file{Classical.choice} and \file{Quot.sound}. These reports leave the two explicit arguments above to be supplied. The kernel did not evaluate the large concrete tests or verify the C++ implementation. Trust in ordinary execution, the interface to the same inputs and the correspondence of the arithmetic checker to its rules remains necessary.
+
+\subsection{Reproducing the computation}
+
+In a clean copy of \file{core/}, the SHA-256 digest of \file{MANIFEST.sha256}, covering 149 inputs, is
+\begin{center}
+\small\ttfamily aaa492cc0e0d8892426bbf4210403a490942543e30a2a599989005f6ef047ea4
+\end{center}
+Download \href{https://github.com/acastro98/research/releases/download/tournaments-52-checks-v1/Tournaments52-v03-checks.zip}{\file{Tournaments52-v03-checks.zip}} from the \href{https://github.com/acastro98/research/releases/tag/tournaments-52-checks-v1}{\file{tournaments-52-checks-v1}} release of \href{https://github.com/acastro98/research}{\file{acastro98/research}} on GitHub. The PDF digest in \file{VERIFY.md} refers to manuscript v03. The proof inputs are unchanged. Extract the archive, check the manifest digest above and follow \file{VERIFY.md} to run the commands in \file{core/}. The Hexagon source ZIP builds the paper and includes only the scalar check from Section~\ref{sec:signed}.
+
+Use a Unix-like system, Python 3.11 with its standard library, Lean 4.21.0 and a C++17 compiler with population count builtins. The runs here used Python 3.11.14 and Apple Clang 17 on arm64. Use the supplied flags, with no fast-math. Set \file{LEAN} and \file{CXX} to executable paths if \file{lean} and \file{c++} are not on the search path. With new work names run
+\begin{small}
+\begin{verbatim}
+python3.11 -I -S -B check.py inputs
+python3.11 -I -S -B check.py list inventory
+python3.11 -I -S -B check.py quick basic
+python3.11 -I -S -B check.py formal kernel
+python3.11 -I -S -B check.py pilot examples
+python3.11 -I -S -B check.py run sweep
+python3.11 -I -S -B check.py read sweep
+\end{verbatim}
+\end{small}
+
+Require success at each stage. The first two check inputs and schedule. The quick check rebuilds the integer data, verifies the signs and counts the eleven-vertex orbits. The formal stage builds the modules, evaluates the first premise and compares the ordered lists of 551 retained orientations, 128 commands and \(46\,101\) command--mask combinations against the external loops. It also rejects eleven corrupted inventories. The pilot checks five selected call--type pairs and rejects 38 damaged streams. These two stages took about sixteen minutes and half a minute respectively in the clean build.
+
+The run stage establishes the second premise. The guide in \file{src/check.cpp} alternates floating-point corrections for the equations and the current bounds. It rescales and rounds a direction to integer weights, tries prices by weighted selection, and favours splits at fractional coordinates. These are heuristics. The driver compiles the guide in both modes and sends its suggestions through a pipe to the separately compiled integer checker. No optimizer or network access is needed. The full run must report \file{FULL LOCAL INVENTORY ACCEPTED}, with all 128 calls, exactly \(25\,401\,651\) initial boxes and none unresolved. The last command checks the receipts only. One may instead combine the quick, formal and full checks with readback using \file{check.py all fresh}. The pilot remains separate.
+
+Table~\ref{tab:result} uses a complete execution in four disjoint batches. Elapsed times summed over its individual calls were about ten hours. The \(37\,977\,257\,841\) words of instructions were streamed and are regenerated on replay. The full streams are not archived. The manuscript build rechecked the inputs, the three executable digests, the formal and direct inventories, the pilot counters and the full receipts against that execution. A separate Python checker with unbounded integers verified the five pilot pairs and a further type attaining depth 123. These samples cover only part of the tree calculation. Numerical proposals can vary across platforms, so later node counts may vary. Failure to complete a proof on a machine is inconclusive. An omitted case, unsound bound or unexplained mismatch of inputs would require rechecking the exclusion.
+
+\subsection{Scope}
+
+The proof imposes no symmetry or degree assumptions on the original tournament. It gives no decision at order 53, no exact value of \(f(4)\), and no estimate improving the general order of growth in Problem~902.
+
+\clearpage
+\section*{Contributions and use of AI}
+The research question and scope were set by a human. OpenAI Codex developed the mathematical arguments, generated the certificates, wrote and ran the verification programs, checked sources and prepared this preprint. The computational evidence was checked within the same research project. Separate implementations provide a check against programming errors but may share assumptions. This preprint makes no claim of independent human verification or peer review.

@@ -1,0 +1,48 @@
+\section{Minimum indegree from overlap}\label{sec:degree}
+
+\begin{lemma}\label{lem:min}
+Under \eqref{H}, every vertex has indegree at least 25.
+\end{lemma}
+
+\begin{proof}
+Fix \(p\), put \(N=D(p)\) and \(F=\wt{N}\). The minimum internal indegree in \(N\) is at least eleven. We treat the two possible small orders.
+
+\paragraph{Order 23.}
+Then \(N\) is regular. All 23 arcs into \(p\) are tight and each member of \(N\) lies in eleven of their sets \(R\). Thus \(11F\ge230\). Yet each of the 28 victims of \(p\) has at least eleven predecessors in \(N\), by the pair bound applied with \(p\). A member \(v\) of \(N\) beats \(14-e_v\) of these victims after its eleven internal wins and its win over \(p\). Hence \(28\cdot11\le23\cdot14-F\), a contradiction. This proves \(e\ge-1\) everywhere.
+
+\paragraph{Order 24.}
+For \(i\in N\) put \(k_i=\abs{D(i)\cap N}-11\ge0\), so \(\sum k_i=12\). Let \(L=\{i\in N:k_i=0\}\), of size \(\ell\ge12\). These vertices are exactly the tails of tight arcs into \(p\). Put \(R_i=D(i,p)\) for \(i\in L\). Each two such sets meet in five vertices and each has zero defect on the other by \eqref{eq:meeting}.
+
+A vertex outside all these sets in \(N\) beats nobody in \(L\). There is at most one such vertex in \(L\), a sink there. If such a vertex \(u\) is outside \(L\), it has \(k_u\ge\ell-11\). The other \(23-\ell\) positive entries are at least one, exhausting the total twelve. Thus equality holds, \(u\) loses in \(N\) precisely to \(L\), and every other positive entry is one. In particular there is at most one such \(u\). Since all covered vertices have nonnegative \(e\), one set \(R_i\) already gives \(F\ge10-2=8\).
+
+By \eqref{eq:rows}, \(X_p(W(p))=-F\). Hence at least \(F\) tight arcs leave \(p\). For any such \(p\to j\) there is an \(i\in L\) losing to \(j\), since \(\ell>11=\abs{D(p,j)}\). Thus \eqref{eq:cycle} gives \(B_{ip}\ge2\). Some vertex in \(N\) has positive defect for \(ip\). It cannot be in \(L\), since the intersections have size five and the endpoints have defect zero. Nor can it belong to any \(R_v\), by the vanishing just proved. This establishes existence of the exceptional \(u\) above.
+
+Fix a tight \(p\to j\) and another tight \(p\to v\). Write \(5+s=\abs{D(p,j,v)}\). As in the common-tail calculation,
+\[
+ A_{pj}+A_{pv}\ge6-s,\qquad A_{pv}+s\le4 ,
+\]
+where the second inequality uses the defect of \(j\) for \(pv\) outside \(D(p)\). Hence \(2\le A_{pj}\le4\). By \eqref{eq:endpoints}, \(X_p(R_{pj})=1-A_{pj}\), and \(k_i=1+x_{pi}\) on \(N\). We obtain
+\begin{equation}\label{eq:k}
+ 8\le\sum_{i\in R_{pj}} k_i\le10.
+\end{equation}
+Except at \(u\), \(k_i=\I{u\to i}\). If \(u\notin R_{pj}\), it would beat at least eight members of that set, exceeding the hit limit six. Thus \(u\in R_{pj}\) for \emph{every} such \(j\), with five internal wins there. The sum in \eqref{eq:k} is \(k_u+5=\ell-6\). It follows that \(14\le\ell\le16\).
+
+Now \(e\ge0\) on \(N\). Indeed \(u\) is covered by an outgoing set and a sink in \(L\) would have at least thirteen losses in \(N\) instead of eleven. The wins of \(u\) over \(p\), the \(23-\ell\) other positive \(k\)-positions and the tight outgoing endpoints give
+\(26-e_u\ge24-\ell+F\). On \(U=N\setminus\{u\}\), therefore, \(\wt{U}\le\ell+2\).
+
+\paragraph{An integral moment bound.}
+For \(v\in U\) let \(a_v\) count the sets \(R_i\) containing \(v\), and put \(w_v=e_v+\I{e_v>0}\). We have \(a_v\le11\). It counts wins over \(L\), and a vertex of \(L\) has twelve wins in \(N\), one of them over \(u\). A vertex outside \(L\) has at least twelve losses in \(N\). On \(U\) the sizes, intersections and \eqref{H} give
+\[
+ \sum a=11\ell,\quad \sum a^2=5\ell^2+6\ell,\quad
+ \sum ae\ge10\ell,\quad \sum aw\ge18\ell .
+\]
+For each position we have
+\[
+ 4a(e+w)\le90e+3(a-6)(a-7).
+\]
+At \(e=0\) this follows by integrality. At \(e\ge1\) the right side minus the left is \(3(a-8)(a-9)+(90-8a)(e-1)\ge0\). Summing over the 23 positions yields
+\[
+ 112\ell\le90(\ell+2)+3(5\ell^2+6\ell-143\ell+42\cdot23).
+\]
+The right side minus the left is \(15\ell^2-433\ell+3078\), taking values \(-44,-42,-10\) for \(\ell=14,15,16\), respectively.
+\end{proof}

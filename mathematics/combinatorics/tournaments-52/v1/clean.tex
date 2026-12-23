@@ -1,0 +1,78 @@
+\section{Low vertices incident with tight arcs}\label{sec:clean}
+
+By Lemma~\ref{lem:min} every vertex is now low or high. Let
+\[
+ b=26-\#\{\text{high vertices}\}=\sum_{e_v>0}(e_v-1).
+\]
+There are \(26+b\) lows. Call a low vertex \emph{active} if it sends a tight arc. Let \(z\) be their number, \(z'\) the number sending a marked arc. Let \(C\) be the inactive lows and \(n=\abs C=26+b-z\). For any low \(p\), with \(N=D(p)\), \eqref{eq:rows} gives
+\begin{equation}\label{eq:low}
+ X_p(N)=0,\qquad X_p(W(p))=13-\wt{N}.
+\end{equation}
+
+\begin{lemma}\label{lem:active}
+At least \(3z\) different vertices send marked arcs to active lows. In particular
+\begin{equation}\label{eq:active}
+ 3z+2z'\le26-b+z',\qquad z\le8,\qquad n\ge18+b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If a low \(p\) sends a tight arc to \(j\), then \(R_{pj}\subset N\) and \(X_p(R_{pj})=7-A_{pj}\). By \eqref{eq:low} at least that many vertices \(i\in N\setminus R_{pj}\) send tight arcs to \(p\). Each loses to \(j\), so \eqref{eq:cycle} marks its arc to \(p\). We have \(7-A_{pj}\ge3\), and at least five if \(p\to j\) is itself marked. Each vertex sends at most one mark by \eqref{eq:tail}. Only highs and the \(z'\) specified lows can send one.
+\end{proof}
+
+\subsection{Two or more incoming tight arcs}
+
+For \(p\in C\) let \(T_p=\{i:i\to p,\ x_{ip}=-1\}\) and \(t_p=\abs{T_p}\). Call \(p\) multiple if \(t_p\ge2\). Its predecessor set \(N\) has \(\wt{N}\le13\), since no negative \(x\) leaves \(p\). For different \(i,j\in T_p\), abbreviate \(R_i=R_{ip}\), \(J_i=J_{ip}\), \(g_i=g_{ip}\), and likewise for \(j\). The intersection has size five. Thus
+\[
+ 13\ge \wt{R_i\cup R_j}\ge J_i+g_j-5,\qquad
+ 13\ge \wt{R_i\cup R_j}\ge J_j+g_i-5 .
+\]
+The right sides sum to at least 26 by \eqref{H}, forcing equality everywhere. All incoming sets have the same \(g\) and \(J=18-g\). Every intersection is entirely high and every union contains every high in \(N\). Also \(\wt{N}=13\), so \eqref{eq:low} makes all outgoing \(x\) at \(p\) zero. The sum of the positive \(x\) at \(p\) is exactly \(t_p\).
+
+Here \(5\le g\le8\). Of the \(2g-5\) highs in \(N\), each is missed by at most one set. Each low belongs to at most one. Counting omissions and memberships gives
+\[
+ t_p(g-5)\le2g-5,\qquad t_p(11-g)\le30-2g .
+\]
+With \(b\ge J-g=18-2g\) and \eqref{eq:active} these imply Table~\ref{tab:multi}. In particular \(t_p\le J_i-7\) for any \(p\in C\) and \(i\in T_p\), including the case \(t_p=1\).
+
+\begin{table}[ht]
+\centering
+\caption{Bounds at a multiple vertex, before excluding three or more tails. The last two columns give lower bounds.}\label{tab:multi}
+\begin{tabular}{rrrrr}
+\toprule
+\(g\)&Upper bound on \(t_p\)&\(J-7\)&\(n\)&\(n-2(11-g)\)\\
+\midrule
+5&3&6&28&16\\
+6&3&5&26&16\\
+7&4&4&23&15\\
+8&3&3&20&14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:tails}
+If \(p,y\in C\) and \(p\to y\), every member of \(T_p\) beats \(y\). Moreover \(t_p\le3\), with equality only for three low tails forming a directed cycle.
+\end{lemma}
+\begin{proof}
+Suppose \(y\) beats \(i\in T_p\). It separates \(i,p\), so by \eqref{eq:separate} the positive terms of \(X_y(D(p))\) total at least \(J_i-7\ge t_p\). In \(X_p(D(y))\) at most \(t_p-1\) negative units occur, since \(i\notin D(y)\). If any negative term occurs in \(X_y(D(p))\), some tail of \(y\) beats \(p\). Thus \(p\) separates that tail and \(y\), giving at least \(t_y\) positive units in \(X_p(D(y))\) to offset the at most \(t_y\) negative units in the other sum. In either case \eqref{eq:cross} is impossible, as \(x_{py}\ge0\).
+
+At a multiple \(p\), a vertex of \(C\) beating a tail \(i\) must therefore beat \(p\) too, hence belongs to \(R_i\). There are at most \(11-g\) such vertices. The tails themselves are outside \(C\). Any two tails have at least \(n-2(11-g)>13\) common victims in \(C\), so their \(x\) is positive by \eqref{eq:succ}.
+
+A high tail misses its own set, hence lies in all the others. It beats all other tails, so there is at most one high tail. In a transitive triple of tails the two winners belong to the incoming set of the loser. At least one winner is low, contradicting their positive \(x\) by \eqref{eq:point}. Four vertices always contain a transitive triple, by taking a vertex with at least two wins. A cycle of three tails cannot contain a high tail.
+\end{proof}
+
+\subsection{Excluding all incoming tight arcs at inactive lows}
+
+\begin{lemma}\label{lem:clear}
+Every \(p\in C\) is free of tight arcs in both directions.
+\end{lemma}
+\begin{proof}
+First suppose \(y,p\) are multiple and \(y\to p\). Since \(y\) is low, it cannot lie in the intersection of two incoming sets at \(p\). It therefore loses to some \(i\in T_p\), separating \(i,p\). This requires at least three net units of \(x\) from \(y\) to \(R_i=D(i,p)\). Since the total positive part at \(y\) is \(t_y\le3\), we have \(t_y=3\) and none of \(T_y\) belongs to \(R_i\). All three beat \(p\) by Lemma~\ref{lem:tails}. Thus none beats \(i\), and \(i\notin T_y\) since the tails there form a cycle. Hence \(i\) beats all three and \(y\), so belongs to all three incoming sets at \(y\). It is high. This precludes \(t_p=3\). We have proved that between two multiple vertices the winner has three tails and the loser two. In particular there are at most two multiple vertices.
+
+If \(t_p=1\), at least \(n-3\) other vertices \(y\in C\) have at most one tail. None can separate \(p\) and its tail. Indeed the three positive units then needed on \(D(p)\) could not be balanced in \eqref{eq:cross} by at most two negative units in all. At most \(11-g\) of these \(y\) beat both endpoints and at most twelve lose to both by \eqref{eq:succ}. But \(n-3\ge15+b>23-g\), since \(b+g\ge J\ge10\) for this pair.
+
+Suppose now \(t_p=3\). Each tail beats every member of \(C\). For victims of \(p\) in \(C\) this is Lemma~\ref{lem:tails}. If \(y\in C\) beats \(p\), it cannot be multiple by the comparison just proved, so \(t_y=0\). Again it separates an incoming pair at \(p\). As all its \(x\) are nonnegative, \(X_y(D(p))\ge3\), forcing \(X_p(D(y))\le-3\) by \eqref{eq:cross}. Thus all three tails beat \(y\).
+
+Write the cycle \(i\to j\to k\to i\). The common victims of \(i,k\) include all of \(C\), giving \(x_{ik}\ge n-13\ge7\) by Table~\ref{tab:multi}. Apply \eqref{eq:cross} to \(i,p\). Since the outgoing \(x\) at \(p\) are zero, \(X_p(D(i))=X_p(R_i)\ge-1\), with only \(k\) a possible negative. Hence \(X_i(N)\le2\). Yet \(x\) from \(i\) is zero throughout \(R_j\), which contains \(i\) as a low, and \(X_i(R_k)\ge3\), since \(i\) separates \(k,p\). Their union has 17 vertices, contributing at least three. Its complement in \(N\) has eight vertices including \(k\), so contributes at least \(7-7=0\), a contradiction.
+
+Finally a vertex with two tails would be the sole multiple vertex, with all other \(y\in C\) having \(t_y=0\). For either incoming pair the same count as in the one-tail case applies, again with at most two negative units in \eqref{eq:cross}.
+\end{proof}
