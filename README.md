@@ -70,6 +70,14 @@ In a round robin with **52 players** and no draws, can you choose four players s
 
 *Hexagon v1 · 23 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
 
+**[Binary coverings with a one-dimensional label kernel](mathematics/combinatorics/shared-label-binary-coverings/)**
+
+Morello covered every seven-point set on 96 points with **332 blocks** of size 48. The paper proves that no smaller covering works under his shared-label rules with fixed group coordinates and complete words. For eight-point sets on 192 points, the restricted minimum is **636 blocks** of size 96. Morello uses **633** when other blocks are allowed.
+
+[Read the preprint](https://hexagonmath.org/2612.11334v1) · [Reproduce the results](mathematics/combinatorics/shared-label-binary-coverings/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/shared-label-binary-coverings/v1/)
+
+*Hexagon v1 · 29 December 2026 · Preprint · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**

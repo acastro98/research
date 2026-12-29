@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{Binary coverings with a\texorpdfstring{\\}{ }one-dimensional label kernel}{\ResearchAdrian}{Shared-label binary coverings}{Combinatorics}{Preprint}
+\hypersetup{pdfkeywords={Binary covering designs, finite geometry, ORCID 0009-0002-2789-4772}}
+\renewcommand{\ResearchAuthor}{\ResearchAdrian\\[-1pt]{\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\D}{\mathcal D}
+\newcommand{\nz}{\setminus\{0\}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\begin{document}
+\ResearchOpening
+\begin{abstract}
+Let $q=2^m$ with $m\ge5$. On three binary spaces of size $q$, we determine the minimum number of blocks of size $3q/2$ covering all $(m+2)$-sets in Morello's shared-label coset-word model. It is $8(q-1)+6T$, where $T+2$ is the least value of $2^u+2^v$ over positive integers $u,v$ with $u+v=m+1$. Each triple word above the necessary $q-1$ raises the lower bound by two blocks. The key is a sharp bound for two sets of points tested against subspaces of complementary dimensions, with an arbitrary bijection between the nonzero points. It also gives the exact cost of completing the fixed diagonal family on three groups.
+\end{abstract}
+
+\section{The covering problem}
+
+How many 48-element blocks on 96 points suffice to cover every seven-element set? Morello constructs 332 blocks and asks whether fewer suffice under a shared-label restriction \cite[\S7, question 1]{I}. We prove optimality in that class. The restriction matters. For eight-element sets on 192 points, the minimum is 636 in this class. Morello obtains 633 by allowing other blocks on pairs of groups \cite[Remark 13]{I}.
+
+Write $V=\F^m$, $q=2^m$ and $U^*=U\nz$ for a subspace $U\le V$. The points form three disjoint copies of $V$, called groups. A \emph{word} specifies a subspace in each group it uses. Take one coset of each such subspace and form their union. The word includes these blocks for all independent coset choices. Discard repeated words. A block identifies its groups and recovers each subspace by within-group differences, so the block counts add.
+
+We use \cite[Definitions 2 and 5]{I} at $j=m-2$. Every set of $2m-j=m+2$ points must lie in some block. Blocks have size $3q/2$, so their group sizes are, up to order,
+\[
+  (q/2,q/2,q/2),\qquad (q,q/4,q/4),\qquad (q,q/2,0).
+\]
+Indeed the nonzero sizes are powers of two summing to $3q/2$. A half is given by $x\cdot p=\epsilon$ with nonzero normal $x$ and $\epsilon\in\F$. A quarter has a two-dimensional space of normals.
+
+After one fixed invertible linear change of coordinates in each group, use the same projection $\lambda:V\to\F^{m-1}$ onto the first $m-1$ coordinates. The point map $p\mapsto Ap$ acts on normals by the inverse transpose of $A$. In a \emph{triple word} the three half normals must have equal labels under $\lambda$. Both normal planes of a word with quarters would have to lie in $\ker\lambda$, which is impossible. A \emph{half word} uses one whole group and one half with arbitrary nonzero normal, omitting the third group. Triple and half words cost eight and two blocks respectively.
+
+\section{The minimum and the pair test}
+
+For positive integers $u,v$ let
+\begin{equation}\label{T}
+ T=T_m=\min_{u+v=m+1}(2^u+2^v-2)
+ =\begin{cases}
+  2\cdot2^r-2 & (m=2r-1),\\
+  3\cdot2^r-2 & (m=2r).
+ \end{cases}
+\end{equation}
+Moving a unit from the larger exponent to the smaller decreases the sum whenever their difference is at least two.
+
+\begin{theorem}\label{main}
+For every $m\ge5$, the minimum number of blocks in a shared-label covering as above is $8(q-1)+6T$. Every such covering has $q-1+E$ triple words with $E\ge0$. For each omitted group at least $T-E$ half words are necessary, and the total is at least $8(q-1)+6T+2E$.
+\end{theorem}
+
+Morello's construction \cite[Theorem 1]{I} gives the upper bound. His Theorem 6 proves optimality in total for $j\le2$ and bounds the main word counts for all $j$. Its proof already uses the accounting by excess $E$. The task here is to prove the pair bound for $j=m-2\ge3$. The earlier affine result of Castro Puertas \cite[Theorem 1]{CP} concerns strength $2m+1$. In particular, its lower bound does not descend to strength $m+2$.
+
+\paragraph{Normal spaces and attainment.}
+For a target meeting a group in $s>0$ points, let its normal space be the orthogonal complement of the span of their differences. It has dimension at least $m+1-s$. A half with normal $x$ can contain those points exactly when $x$ lies in this space. Conversely, any $d$-space is realised by $m+1-d$ points, using zero and a basis of its orthogonal complement \cite[Lemma 4]{I}. The choices in distinct groups are independent.
+
+Take the $q-1$ diagonal triple words $(x,x,x)$, $x\in V^*$. For each pair, choose subspaces of dimensions $u,v$ attaining \eqref{T}, one in each group. Use each of their nonzero vectors as a half normal with the other group whole. A target occupying three groups has normal dimensions summing to at least $2m+1$, so there is a common nonzero normal. On two groups the sum is at least $m$. If both normal spaces avoided the respective chosen subspaces off zero, the sum would be at most $2m-u-v=m-1$. A single occupied group can be taken whole. This gives $8(q-1)+6T$ blocks.
+
+\paragraph{The geometric ingredient.}
+The following lemma permits even bijections that fail to preserve lines. The test spaces need only have dimensions summing to $m$.
+
+\begin{lemma}\label{pair}
+Let $m\ge5$, $f:V^*\to V^*$ be any bijection and $X,Y\subseteq V^*$. Suppose that for every $U,W\le V$ with $\dim U+\dim W=m$,
+\begin{equation}\label{test}
+ U\cap X\ne\varnothing\quad\text{or}\quad
+ W\cap Y\ne\varnothing\quad\text{or}\quad
+ f(U^*)\cap W\ne\varnothing .
+\end{equation}
+Then $|X|+|Y|\ge T$. Equality is attainable for every $f$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} using Lemma~\ref{pair}]
+Targets occupying the groups in sizes $(m,1,1)$ force every prescribed one-dimensional normal space in the first position. Only a triple word can cover. Permuting the groups shows that every nonzero vector occurs in each position, giving the count $q-1+E$ with $E\ge0$.
+
+Fix two groups. Join two normals when some triple word uses them in these positions. Within each label the bipartite graph has no isolated vertices. The zero label gives a single nonzero vector on either side. Each other label gives two on each side. In the latter case choose one edge from each row. If both meet the same column, use an edge of the other column to switch one row. This gives a perfect matching, hence a bijection $f$ on the nonzero normals. We choose it separately for each pair.
+
+Let $A,B$ be the half normals on the respective sides in words omitting the third group. Keep one representative triple word for each matching edge. Exactly $E$ triple words remain, including any with a repeated projection. Put $X=A$ and enlarge $B$ to $Y$ by adding the second normals of all remaining triples. Then $|X|+|Y|\le |A|+|B|+E$.
+
+Realise $U,W$ as the two normal spaces using $m+1-\dim U$ and $m+1-\dim W$ points. Both groups are occupied and the total is $m+2$. A covering half word must omit the third group and gives one of the first two alternatives in \eqref{test}. A retained triple gives the last alternative. Any other triple covering this target has its second normal in $W\cap Y$. Thus Lemma~\ref{pair} gives $|A|+|B|\ge T-E$.
+
+Each half word belongs to one pair. Even counting the full possible saving on all three pairs, the number of blocks is at least
+\[
+   8(q-1+E)+6(T-E)=8(q-1)+6T+2E .
+\]
+This and the construction prove the theorem.
+\end{proof}
+
+\section{Proof of the pair bound}
+
+Call a subspace \emph{free} of a set if it misses the set. Assume \eqref{test} holds and $x+y\le T-1$, where $x=|X|$ and $y=|Y|$. We may interchange the two sides by replacing $f$ with $f^{-1}$. In the application this interchanges the already enlarged sets and incurs no further charge.
+
+For comparison, if $f$ extends linearly and $d+k=m$, applying $f$ to the $X$-free $d$-spaces gives a family cross-intersecting the $Y$-free $k$-spaces. For $d=k$, the product of the two densities is at most $(2^d+1)^{-2}$ by \cite[Theorem 2]{Tok} or \cite[Theorem 1.1]{ST}, since a fraction $1/(2^d+1)$ of the $d$-spaces contain a fixed nonzero point. For positive complementary dimensions, \cite[Proposition 1.3]{GIM} bounds the proportion of disjoint pairs between two nonempty subspace families. We allow arbitrary $f$, so $f(U^*)$ need not be the nonzero part of a subspace.
+
+\paragraph{Choosing dimensions.}
+For $d+k=m$ with $d,k\ge1$ put $N=2^d$, $M=2^k$. If $x\le2M-2$, an $X$-free $d$-space exists. Indeed, an $X$-free $i$-space with $i<d$ has $2^{m-i}-1\ge2M-1$ nonzero cosets, at most $x$ of which meet $X$. Adjoining a representative of a missed coset extends the space by that coset alone. For every $X$-free $d$-space $U$,
+\[
+ C_U=Y\cup f(U^*)
+\]
+meets all $k$-spaces by \eqref{test}. The same extension argument with $d,k$ exchanged gives $|C_U|\ge2N-1$. As $|f(U^*)|=N-1$, we have proved
+\begin{equation}\label{greedy}
+ x\le2M-2\quad\Longrightarrow\quad y\ge N .
+\end{equation}
+
+Write $a\le b$ for the sorted sizes and $s=2^r$ with $r$ as in \eqref{T}. Choose the orientation and dimensions by the following table.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Case & $(x,y)$ & $(d,k)$ & Initial bound on $x$\\
+\midrule
+$m=2r-1$ & $(a,b)$ & $(r,r-1)$ & $a\le s-2$\\
+$m=2r$, $a<s-1$ & $(a,b)$ & $(r+1,r-1)$ & $a\le s-2$\\
+$m=2r$, $a\ge s-1$ & $(b,a)$ & $(r,r)$ & $b\le2s-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column follows from $a+b\le T-1$ and the case conditions. In each row $x\le2M-2$, so $y\ge N$. In the first row $a\le s/2-2$ would allow \eqref{greedy} with $d=r+1$, forcing $b\ge2s$, impossible. This auxiliary use allows $k=1$ at $m=5$. Thus $b\le3s/2-2$. In the second row $b\le3s-3$, and in the third $a\le\lfloor(3s-3)/2\rfloor=3s/2-2$. In all three rows $T=N+2M-2$, so $x+y<T$ now gives
+\begin{equation}\label{range}
+ d\ge3,\qquad 2\le k\le d,\qquad
+ x\le2M-3,\qquad N\le y\le 3N/2-2 .
+\end{equation}
+
+\paragraph{A distinct large subspace for each free space.}
+By \eqref{range}, $|C_U|\le5N/2-3$. In the binary projective space $\mathrm{PG}(m-1,2)$ the nonzero vectors are the points. The set $C_U$ meets every projective $(k-1)$-space, with $1\le k-1\le(m-1)-2$. By Govaerts and Storme \cite[Theorem 1.4(3)]{GS}, such a set containing no projective $d$-space has size at least
+\[
+ 2^{d+1}+2^{d-1}+2^{d-2}-1=11N/4-1.
+\]
+Hence $C_U$ contains $H^*$ for some vector $(d+1)$-space $H$.
+
+Call a $(d+1)$-space $H$ eligible if $|H\cap Y|\ge N$. Every selected $H$ is eligible, since $|H^*|=2N-1$ and only $N-1$ points can come from $f(U^*)$. Moreover
+\[
+ f^{-1}(H^*\setminus Y)\subseteq U^*,\qquad
+ |H^*\setminus Y|\ge 2N-1-y\ge N/2+1.
+\]
+Two different $d$-spaces share at most $N/2-1$ nonzero vectors. Thus choosing any one such $H$ for each $U$ defines an injection into the eligible spaces. Here $f$ is fixed throughout.
+
+\paragraph{Counting eligible spaces.}
+Two distinct eligible spaces share at least $2N-y\ge N/2+2$ points of $Y$, so their intersection has dimension exactly $d$. For $k\ge3$ this gives the classical star or top dichotomy for Grassmann cliques \cite[Proposition 3.1, citing Chow]{KMP}. For $k=2$ all members are already hyperplanes of $V$. We give the argument directly.
+
+Fix two of them $H_1,H_2$, if available, and put $R=H_1\cap H_2$ and $P=H_1+H_2$. Any member missing part of $R$ is spanned by its two distinct hyperplane intersections with $H_1,H_2$, so it lies in $P$. If such a member exists, a member containing $R$ but leaving $P$ would meet $P$ exactly in $R$, hence meet that member in dimension at most $d-1$. This is impossible. Consequently all members contain $R$ or all lie in $P$.
+
+In the first case their parts outside $R$ are disjoint, and each requires a point of $Y$ outside $R$ since $|R^*|=N-1$. There are at most $y$ members. In the second case they are hyperplanes of the $(d+2)$-space $P$. Each pair of distinct points of $Y\cap P$ lies in exactly $N-1$ hyperplanes of $P$ altogether, since the linear forms vanishing on both form a $d$-space and each nonzero form has a distinct kernel. Counting incidences with pairs bounds the number of eligible spaces by
+\[
+ \binom y2 (N-1)\big/\binom N2 = \frac{y(y-1)}N .
+\]
+Both bounds are strictly below $9N/4$ by \eqref{range}, as is the count if there are fewer than two members.
+
+\paragraph{Counting free spaces.}
+At step $i$ of an ordered basis construction, exclude the current span and its translates by all points of $X$. At most $(x+1)2^i$ vectors are excluded. Dividing by the number of ordered bases of one $d$-space gives at least
+\[
+  \prod_{i=0}^{d-1}\frac{MN-(x+1)2^i}{N-2^i}
+\]
+$X$-free $d$-spaces. The last factor is $2M-x-1\ge2$. For $i<d-1$ the factor is strictly larger than $M(N-2^{i+1})/(N-2^i)$. These fractions telescope, giving a count strictly above
+\[
+ 2M^{d-1}\frac{N-2^{d-1}}{N-1}
+ =M^{d-1}\frac N{N-1}
+ \ \ge\ \frac{N^3}{4(N-1)}\ >\ \frac{9N}4 .
+\]
+Here $M\ge4$ and $N^2-9(N-1)=(N-8)(N-1)+1>0$ for $N\ge8$. This contradicts the injection. Finally take $X,Y$ to be the nonzero parts of the two spaces of dimensions $u,v$ in the construction. The dimension argument there ensures the first or second alternative in \eqref{test} for every $f$. This proves Lemma~\ref{pair}.\hfill$\square$
+
+\section{Completion with a prescribed omission}
+
+For $g$ groups, Morello \cite[\S10, question 2]{II} asks for the smallest completing family when $q>3(g-1)$. For $g=3$ the starting family $\D$ consists of the $q-1$ diagonal words. Fix one omitted group. A completing family consists of half words omitting that group which, together with $\D$, cover every target meeting exactly the other two groups.
+
+\begin{corollary}\label{completion}
+For $g=3$ and every $q=2^m>6$, the minimum size of a completing family for a prescribed omission is $T_m$ words, or $2T_m$ added blocks.
+\end{corollary}
+
+\begin{proof}
+By the half-normal test, $\D$ misses a two-group target precisely when its normal spaces intersect trivially. Their dimensions sum to at least $m$, so in this case they are complementary. Conversely every complementary pair occurs. The two endpoint pairs $(0,V)$ and $(V,0)$ force both orientations of half words, since a group with zero normal space must be whole.
+
+Copy any completing family of $F$ words to each of the three pairs, using the common coordinates. The diagonals are invariant under permutations of the groups. The copies handle the two-group tests with the diagonals, and both orientations ensure that a single occupied group can be made whole. The diagonals cover all three-group targets. This is a shared-label covering with $8(q-1)+6F$ blocks. For $m\ge5$, Theorem~\ref{main} gives $F\ge T$. For $m=3,4$ the same conclusion follows from \cite[Theorem 6]{I} with $j=1,2$. The balanced construction attains the bound in every case \cite[Theorem 12]{II}.
+\end{proof}
+
+The values six at $q=8$ and ten at $q=16$ are already in \cite[\S\S9--10]{II} and \cite[\S5]{I}, respectively. We prove optimality from $q=32$ onwards. For $q=32$ and $q=64$, the counts in Morello's construction are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & Points & Strength & Half words per pair & Diagonal blocks & Total blocks\\
+\midrule
+5 & 96  & 7 & 14 & 248 & 332\\
+6 & 192 & 8 & 22 & 504 & 636\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row, replacing the $44$ blocks per pair by a $43$-block covering of that pair gives Morello's $504+3\cdot43=633$. Such an odd total is impossible with complete words in our model. We leave the other cases $3\le j<m-2$ of the first question in \cite{I} and the remaining cases with more groups in \cite{II} open.
+
+\paragraph{Verification.}
+The proofs require no computation. The accompanying script \texttt{anc/check.py} tests all 193 triple supports using both normals at each position in a two-point fibre, verifies the numerical inequalities for $5\le m\le20$ and recovers the two small completion minima. From the source directory, run \texttt{python3 -I -B anc/verify.py} with Python 3.9 or later to compare the output with the supplied log. Add \texttt{-{}-proof} to read an elementary proof of the weaker blocking estimate sufficient for Section~3.
+
+\paragraph{Contributions and use of AI.}
+Adrián Castro Puertas directed the investigation. \mbox{OpenAI} models developed and checked the arguments, wrote and ran the code and drafted the manuscript. A separate ChatGPT review examined an earlier unsigned draft, first alone and then with supporting material. No independent human mathematical review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CP} Adrián Castro Puertas.
+\emph{Covering designs with half-size blocks from binary affine spaces}.
+\href{https://hexagonmath.org/2612.02329v1}{Hexagon 2612.02329v1}, 15 December 2026.
+\bibitem{GIM} S.~P. Glasby, F. Ihringer and S. Mattheus.
+The proportion of non-degenerate complementary subspaces in classical spaces.
+\emph{Des. Codes Cryptogr.} \textbf{91} (2023), 2879--2891.
+\href{https://doi.org/10.1007/s10623-023-01235-3}{doi:10.1007/s10623-023-01235-3}.
+\href{https://arxiv.org/pdf/2207.04678v2}{Preprint, Prop.~1.3}.
+\bibitem{GS} P. Govaerts and L. Storme.
+The classification of the smallest nontrivial blocking sets in $\mathrm{PG}(n,2)$.
+\emph{J. Combin. Theory Ser. A} \textbf{113} (2006), 1543--1548.
+\href{https://doi.org/10.1016/j.jcta.2005.11.002}{doi:10.1016/j.jcta.2005.11.002}.
+\bibitem{KMP} J. Kosiorek, A. Matras and M. Pankov.
+\href{https://www.emis.de/ft/32011}{Distance preserving mappings of Grassmann graphs}.
+\emph{Beitr. Algebra Geom.} \textbf{49} (2008), 233--242.
+\bibitem{I} Adam Morello.
+\emph{A family of covering designs with half-size blocks from products of binary cosets}.
+\href{https://hexagonmath.org/2612.08981v1}{Hexagon 2612.08981v1}, 27 December 2026.
+\bibitem{II} Adam Morello.
+\emph{Completing the hyperplane covering on several groups of points}.
+\href{https://hexagonmath.org/2612.09545v1}{Hexagon 2612.09545v1}, 27 December 2026.
+\bibitem{ST} S. Suda and H. Tanaka.
+A cross-intersection theorem for vector spaces based on semidefinite programming.
+\emph{Bull. Lond. Math. Soc.} \textbf{46} (2014), 342--348.
+\href{https://doi.org/10.1112/blms/bdt101}{doi:10.1112/blms/bdt101}.
+\href{https://arxiv.org/pdf/1304.5466v1}{Preprint, Thm.~1.1}.
+\bibitem{Tok} N. Tokushige.
+The eigenvalue method for cross $t$-intersecting families.
+\emph{J. Algebraic Combin.} \textbf{38} (2013), 653--662.
+\href{https://doi.org/10.1007/s10801-012-0419-4}{doi:10.1007/s10801-012-0419-4}.
+\href{https://n-tokushige.github.io/x/eigen7.pdf}{Author's version, Thm.~2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+positive 2x2x2 supports, pair/representative choices, ordered side tests: 193 1488 23808
+m, T, B: 3 6 92
+m, T, B: 4 10 180
+m, T, B: 5 14 332
+m, T, B: 6 22 636
+m, T, B: 7 30 1196
+m, T, B: 8 46 2316
+Source substitutions and minimization verified for m=3..128.
+m, d, max x, basis, uniform strict benchmark, ceiling: 5 3 5 520/21 128/7 18
+m, d, max x, basis, uniform strict benchmark, ceiling: 6 3 13 600/7 512/7 18
+m, d, max x, basis, uniform strict benchmark, ceiling: 6 4 5 6032/63 1024/15 36
+m=5..20 sorted pairs, survivors after the two specified filters: 4538660 1218738
+q=8, complementary tests=58, padded families excluded (up to swap)=1001, minimum=6
+q=8, all 4691 completing families, all 42504 targets, either order per pair, missed by D (1,2,3 occupied)=[168, 8064, 0]
+q=16, complementary tests=802, padded families excluded (up to swap)=7153575, minimum=10
