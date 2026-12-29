@@ -78,6 +78,14 @@ Morello covered every seven-point set on 96 points with **332 blocks** of size 4
 
 *Hexagon v1 · 29 December 2026 · Preprint · Independent human review pending*
 
+**[Prime-order automorphisms of 53-vertex tournaments with no dominating four-set](mathematics/combinatorics/tournaments-53-symmetry/)**
+
+Imagine a round robin with **53 players** in which every four have lost to a common opponent. Could all results be preserved by rotating four groups of 13 players and fixing the last player? No. In fact, the only possible prime divisors of the number of symmetries are **3, 5, 7 and 11**. Whether such a round robin exists remains open.
+
+[Read the preprint](https://hexagonmath.org/2612.11368v1) · [PDF](mathematics/combinatorics/tournaments-53-symmetry/v1/tournaments-53-symmetry-v1.pdf) · [Reproduce the results](mathematics/combinatorics/tournaments-53-symmetry/#reproduce-the-results) · [Browse the source](mathematics/combinatorics/tournaments-53-symmetry/v1/) · [Proof files](mathematics/combinatorics/tournaments-53-symmetry/v1/native/)
+
+*Hexagon v1 · 29 December 2026 · Preprint · Computer-assisted proof · Independent human review pending*
+
 ### Information theory
 
 **[Single-deletion tags under periodic checksums](mathematics/information-theory/gtin-13/)**

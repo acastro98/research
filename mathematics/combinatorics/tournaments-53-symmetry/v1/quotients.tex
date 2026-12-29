@@ -1,0 +1,40 @@
+\newpage
+\section{Two quotients with five classes}\label{sec:quotient}
+The class sizes \(s\) are \((17,17,17,1,1)\) or \((13,13,13,13,1)\). For classes \(i,j\) define \(w_{ij}\) as the wins in \(j\) of one source in \(i\), and \(b_{ij}\) as the predecessors in \(i\) of one target in \(j\). Transitivity on each class makes both counts constant. Complementing and counting edges in two ways give
+\begin{equation}\label{eq:orientation}
+ b_{ij}=s_i-w_{ji}-[i=j],\qquad s_j b_{ij}=s_i w_{ij},\qquad d_j=\sum_i b_{ij}.
+\end{equation}
+Here \(d_j\) is the indegree in class \(j\), and brackets denote an indicator. In a moving block \(b_{ij}=w_{ij}\). For a fixed source beating a 13-cycle, \(w_{ij}=13\) but \(b_{ij}=1\).
+
+\subsection{Mean and tight-pair tests}
+Let \(m_j\) be the number of targets in class \(j\), with \(0\le m_j\le s_j\). For each vector of total size two, three or four, count each target set once per common predecessor. Its mean number of predecessors is
+\begin{equation}\label{eq:mean}
+ \frac{\sum_i s_i\prod_j\binom{w_{ij}}{m_j}}{\prod_j\binom{s_j}{m_j}}.
+\end{equation}
+This must be at least eleven, five or one, respectively. All comparisons use integer products.
+
+If a pair type with endpoints in classes \(t,u\) has mean below twelve, some pair of that type is tight. Write \(r_i=\abs{R\cap i}\) for the composition of its predecessor set. Enumerate all nonnegative vectors with \(\sum_i r_i=11\), \(r_i\le s_i\). Intersection sizes and Lemma~\ref{lem:local} require
+\[
+ \max(0,b_{it}+b_{iu}-s_i)\le r_i\le\min(b_{it},b_{iu}),
+ \qquad r_i>0\ \Longrightarrow\ d_i\ge25.
+\]
+There are \(m_i\) endpoints in class \(i\). Counting edges from that class into \(R\) gives
+\begin{equation}\label{eq:cap}
+ \sum_j b_{ij}r_j\le 5r_i+6(s_i-r_i-m_i)=6(s_i-m_i)-r_i.
+\end{equation}
+For a singleton in \(R\) equality is required. The same holds for a singleton beating a member of \(R\) of indegree 25. Such a source outside \(R\) cannot be an endpoint. Its edges to every class are known. Allow a separate composition for each forced type, retaining the numerical quotient whenever each has some admissible composition. This relaxation is safe because every realisation supplies all of them.
+
+\subsection{Enumeration at 17}
+Write \(AB=w_{AB}\), and similarly for the other moving blocks. A word \((AB,AC,BC)\) determines the moving matrix. Opposite entries sum to 17 and the diagonal is eight. For each fixed pattern \file{quotient.hpp} tries all \(18^3\) words, requiring only \(d_j\ge23\) before the two tests. The last column checks the case already reduced in \S\ref{sec:actions}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fixed targets & \(\blank,\blank\)&\(\blank,A\)&\(A,\blank\)&\(A,B\)&\(A,A\) (control)\\
+\midrule
+Degree &444&558&558&684&678\\
+Means &16&16&16&24&16\\
+Final &4&4&4&4&12\\
+\bottomrule
+\end{tabular}
+\end{center}

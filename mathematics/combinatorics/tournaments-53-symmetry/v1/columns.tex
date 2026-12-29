@@ -1,0 +1,60 @@
+\newpage
+\section{One or two columns at a time}\label{sec:columns}
+For a column of \(T\), enumerate its skew internal mask and the three normalised external masks of the prescribed sizes. Intersect their translates within each source orbit and add the resulting cardinalities. Count \(F\) once if it beats every target in the set. Translation lets us test sets in \(T\) through \(T_0\) only, giving 12 pairs, 66 triples and 220 quartets.
+
+\subsection{Eight single columns}
+For each row marked by a single unstarred letter, the indicated \(T\) beats \(F\). Only the sorted triple of external sizes matters because the three contributions are added. The following counts are successive filters in \file{columns.hpp}. Each initial count is \(64\prod_a(\binom{13}a/13)\) with the three sizes taken with multiplicity.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Sizes&Rows&Columns&Pairs&Triples&Quartets\\
+\midrule
+\(4,7,8\)&6&45,999,360&2,473,260&0&0\\
+\(6,6,8\)&1&110,398,464&19,805,484&0&0\\
+\(6,7,7\)&1&147,197,952&17,537,040&24&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Equality in row 1.18}
+The \(B\) column has sizes \((5,6,5,9)\) in \(A,B,C,D\) and no fixed predecessor, so \(d_B=25\). Of 34,499,520 columns, 3,351,624 pass the pair test and 25,668 also pass the triple test. For each tight pair \(B_0,B_i\) take the composition \(r\) of its predecessor set \(R\). Every target outside the pair receives at least five edges from \(R\) by the triple bound. The endpoints each receive eleven. Thus, coordinatewise,
+\[
+       \left(\sum_{s=A}^D r_s w_{sj}\right)_{j=A}^D\ge(65,77,65,65).
+\]
+Also every pair in \(R\cap B\) has exactly twelve predecessors by Lemma~\ref{lem:local}. The \(B\) column determines all these counts. Among the 25,668 columns the first condition alone retains 96, the second alone retains 2,784 and their intersection is empty.
+
+\subsection{Rows 1.22 and 1.26}
+Here \(F\) beats only \(A\). First apply pair and triple tests to the \(A,B\) columns separately. A tight \(AA\) pair includes \(F\) in its predecessor set, so exactly five of its members lie in \(A\) by regularity. Enforce this with the pair test. Use the following moving sizes.
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Column&Sizes&Columns&Pairs&Triples\\
+\midrule
+\(A\) in 1.22&\(6,7,7,5\)&110,398,464&340,800&2,376\\
+\(A\) in 1.26&\(6,7,6,6\)&147,197,952&75,648&80\\
+\(B\) in both&\(6,6,9,4\)&25,555,200&3,977,688&112,772\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{Restoring the relative positions}\label{sec:join}
+Fix the \(A\) column, using the origins of \(B,C,D\) to normalise its three external masks. The two columns share one block. By \eqref{eq:rev}, \(M_{AB}=\rho(M_{BA})\). Reversal preserves the index sum modulo 13, since the total residue sum vanishes. The relative shift between \(A\) and \(B\) therefore normalises both directions at once.
+
+In the separately enumerated \(B\) list take every column with exactly that \(M_{AB}\). Keep its internal mask and restore \emph{both} independent translations of \(M_{CB},M_{DB}\). Indeed, once a realisation has its \(A\) column normalised, its \(B\) column differs from an entry of this list by precisely these two possible shifts. Translating one external mask does not affect counts internal to the target orbit. The \(13^2\) placements per matching pair of columns thus include every required possibility.
+
+For each placement test all 13 pairs \(B_0,A_i\) and all 78 triples \(B_0,A_i,A_j\) with \(i<j\). The fixed contribution is zero. The weaker triple test with threshold four is a control.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Row&Matching block&With shifts&\(AB\ge11\)&\(AAB\ge4\)&\(AAB\ge5\)\\
+\midrule
+1.22&2,469,684&417,376,596&36,527,292&2,461,488&0\\
+1.26&100,496&16,983,824&204,336&1,244&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes all thirty rows with \(k\le1\).

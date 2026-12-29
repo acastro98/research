@@ -1,0 +1,37 @@
+\newpage
+\section{Reproducing the finite argument}\label{sec:replay}
+An \(S_4\) tournament with the proposed action would pass its assigned test. Counts refer to partial assignments in chosen coordinates, without counting isomorphism classes.
+
+\subsection{Replay}
+Use Python 3.9 or later and a C++17 compiler with Clang or GCC population-count builtins. From the source root, run this command offline.\par
+\noindent\hspace*{\leftmargini}\file{python3 -B anc/reproduce.py prepare proof}\par
+It generates C++ sources from templates, adds the scripts and data, and checks all twenty files. Sort their paths relative to \file{proof} in ASCII order. For each file write its lowercase SHA-256, two spaces, its path using \file{/} and one LF. This ASCII manifest has SHA-256
+\begin{center}
+\small\file{812013d00cdad6c55c4b2b21c54da856793699f83486ed74be4bb728b92bf77a}
+\end{center}
+In the new \file{proof} directory, run the following commands with assertions enabled.
+\begin{quote}
+\file{python3 -B check/run.py}\\
+\file{python3 -B relabel.py}\\
+\file{python3 -B audit/run.py}
+\end{quote}
+The first command verifies the inner manifest \file{check/SHA256SUMS}, builds three programs and compares their full outputs byte for byte with the logs. Set \file{CXX} to choose a compiler. For optional undefined-behaviour checks where supported, run
+\par\noindent\hspace*{\leftmargini}\texttt{python3 -B check/run.py -\kern0pt-sanitize}\par
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Scope of the associated log\\
+\midrule
+\file{cyclic.cpp}&Full cycle and controls at 53 and 67\\
+\file{seventeen.cpp}&Rotations as in \S\ref{sec:17} and all 256 skew choices\\
+\file{small.cpp}&Both quotients, the 46 words and all tests at 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(k=0,1\) the program checks list size, uniqueness and membership by full word after generation. For \(k=2\) it derives both sizes for each column. Across \(19+8+1+2+16=46\) rows, each of the three size tests in \S\ref{sec:columns} runs once. At 13 and 17 the explicit predecessor masks fit in 52 and 51 bits respectively. Large counts use 64-bit integers. The cyclic test uses fixed-width bitsets, accepts the nonzero squares at 67 and rejects \(1,\ldots,26\) at 53.
+
+\subsection{Checks on coverage}
+The second command reuses the main code. It normalises proper nonempty masks at 13 to index sum one modulo 13, reorders the words and uses greatest rotations at 17. All 46 keys change position. The counts agree by key at 13 and by both distributions at 17.
+
+The third command uses separate implementations. A base-14 scan with ordered target counts recovers all 46 words. At 17 it checks all sixteen ordered fixed choices before renaming. Starting with the block into \(B\), taking greatest rotations and shifting the \(A\) side recovers both rows of \S\ref{sec:join}, including the weaker threshold. Direct set calculations check the examples in \S\ref{sec:offsets} and on \(W\). These checks give no formal verification of the code or shared deductions.

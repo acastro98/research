@@ -1,0 +1,33 @@
+\newpage
+\section{Four 13-cycles and the 46 quotients}\label{sec:words}
+For each \(k\) generate the \(14^6=7\,529\,536\) words
+\[
+             (AB,AC,AD,BC,BD,CD).
+\]
+The moving diagonal is six and opposite entries sum to thirteen. The fixed vertex \(F\) beats just the first \(k\) orbits. Its indegree is at least 26. Require moving indegrees at least 24 by Lemma~\ref{lem:moving}. Keep the lexicographically least word under permutations of the orbits preserving the two sides of the partition given by \(F\). Reordering uses the entire moving matrix, including reverse entries. These are relabellings of the problem, so every example has a representative. Apply \eqref{eq:mean} and the tight-pair tests of \S\ref{sec:quotient}.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\)&Degree&Representatives&Means&Final\\
+\midrule
+0&110,784&4,630&27&4\\
+1&155,748&25,972&140&26\\
+2&210,948&52,737&51&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Row \(k.i\) designates the \(i\)-th survivor for \(k\). The generation loops visit \(BC\) before \(AD\), while the word and the lexicographic comparison always place \(AD\) before \(BC\).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}rcc@{\qquad\qquad}rcc@{}}
+\toprule
+Row&Word&Test&Row&Word&Test\\
+\midrule
+\ReadTable words.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The 19 labels \(TU_q\) specify two orbits and a minimum number of tight offsets (\S\ref{sec:offsets}). A single letter selects a column, \(B^*\) adds equality and \(A+B\) joins two columns (\S\ref{sec:columns}). The 16 labels \(W\) use the predecessors of \(F\) (\S\ref{sec:fixed}). Test selection uses \(k\) and the whole word, independently of row numbers.

@@ -1,0 +1,64 @@
+\section{Two orbits beaten by the fixed vertex}\label{sec:fixed}
+For \(k=2\), the predecessors of \(F\) form \(W=U\cup V\), where \(U,V\) rename \(C,D\). For any set \(L\) of one, two or three distinct moving targets we have
+\begin{equation}\label{eq:F}
+ \abs{D(L)\cap W}=\abs{D(L\cup\{F\})}\ge
+ \begin{cases}
+ 11 & \abs L=1,\\
+ 5 & \abs L=2,\\
+ 1 & \abs L=3.
+ \end{cases}
+\end{equation}
+This constrains two new columns before we choose any edges inside \(A\cup B\).
+
+\subsection{The tournament on \texorpdfstring{\(W\)}{W}}
+If each \(V\) vertex beats \(a\) members of \(U\), the mean in \eqref{eq:F} for pairs in \(U\) is
+\[
+  \frac{13\binom62+13\binom a2}{\binom{13}2}
+   =\frac{30+a(a-1)}{12}\ge5 .
+\]
+Thus \(a\ge6\). The reverse valency also has to be at least six. Name the orbits so that \(a=6\). The first column for \(U_0\) combines one of \(\binom{13}6/13=132\) normalised masks in \(V\) and a skew mask in \(U\). Of the \(132\cdot64\) choices, twelve satisfy \eqref{eq:F} on \(U\). For each, the reverse block is determined. Append each of the 64 internal masks of \(V\). Checking the tournament condition and \eqref{eq:F} throughout \(W\) leaves 52 choices. Use all 52 with their labels.
+
+\newpage
+\subsection{Extending the same labelled \texorpdfstring{\(W\)}{W} twice}
+For \(Q=A,B\) the predecessors of \(Q_0\) in \(W\) have sizes \((l,r)=(b_{UQ},b_{VQ})\) computed from the word. The 16 words yield fourteen different size pairs. Both entries lie between one and twelve and their sum is at least eleven. For each size pair enumerate
+\(\binom{13}l\binom{13}r/13\) choices. Normalise only the second mask. Changing the origin of \(Q\) translates both masks together, keeps \(W\) fixed and is independent for \(A,B\). The first mask must therefore run over \emph{all} subsets of its size.
+
+Check \eqref{eq:F} first on \(Q\), then on subsets of \(Q\cup W\) meeting both. In mixed tests one member of \(Q\) may be taken to be \(Q_0\) by translation. For each word take the full Cartesian product of the accepted lists for \(A\) and \(B\) on the very same labelled \(W\). Check \eqref{eq:F} for all \(A_0,B_j\) and their extensions by one other moving vertex in \(W,A,B\). This exhausts the tests involving \(F\). Only five words have nonempty products.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Row&\(W\)'s with both lists&Product sum&Mixed pairs&All of \eqref{eq:F}\\
+\midrule
+2.2&16&20,436&36&0\\
+2.7&16&20,436&36&0\\
+2.8&28&3,480&0&0\\
+2.11&28&3,480&0&0\\
+2.16&52&6,784&6,056&5,908\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Triples with no fixed target}
+Each of the 5,908 assignments now determines the \emph{entire} predecessor set of every vertex of \(W\). The tournament on \(W\) is known, \(F\) loses to \(W\), and \eqref{eq:rev} gives all edges from \(A,B\) into \(W\). No choice within \(A\cup B\) can change these sets. The program \file{fixed.hpp} verifies the reversal at every individual edge and computes
+\[
+  h_W=\min_{\substack{L\subseteq W\\\abs L=3}}\abs{D(L)}
+\]
+over all 2,600 triples, with sources now allowed anywhere. The distribution is
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(h_W\)&1&2&3&\(\ge4\)\\
+\midrule
+Assignments&1,952&3,604&352&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, write the masks of \(W\) predecessors in order \(U,V\) with bit \(i\) of weight \(2^i\). One surviving assignment before this last test has masks
+\[
+ \begin{array}{c|cccc}
+ \text{Target}&U_0&V_0&A_0&B_0\\ \hline
+ \text{Masks}&(2954,622)&(623,5236)&(311,2618)&(237,5237)
+ \end{array}
+\]
+after rechoosing origins. Here \(D(U_0,U_1,U_8)=\{U_9,A_2,B_4\}\). All assignments fall short of the required minimum of five. Alternatively, in row 2.16 alone the \(D\) column has external sizes \(7,7,6\) and no fixed predecessor, so \S\ref{sec:columns} already rules it out on quartets. This finishes the 16 rows and the proof of Theorem~\ref{thm:main}. \hfill\(\square\)

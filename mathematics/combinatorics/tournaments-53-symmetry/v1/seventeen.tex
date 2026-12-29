@@ -1,0 +1,37 @@
+\newpage
+\section{Three 17-cycles}\label{sec:17}
+For each of the four required patterns, the words left by \S\ref{sec:quotient} are
+\[
+ (6,11,6),\quad (7,10,7),\quad (10,7,10),\quad (11,6,11).
+\]
+Exchanging \(A,B\) takes \((a,b,c)\) to \((17-a,c,b)\). We may therefore take
+\((17-\ell,\ell,17-\ell)\) for \(\ell=10,11\). The only fact we use about the fixed vertices from now on in this section is that neither beats \(C\).
+
+Label moving vertices by residues modulo 17, increasing by one under the action. Let \(X,Y,Z\) list the \emph{targets in \(C\)} beaten by \(A_0,B_0,C_0\), respectively. The moving predecessors of \(C_i\), in order \(A,B,C\), are
+\[
+ i-X,\quad i-Y,\quad i-Z,\qquad
+ (\abs X,\abs Y,\abs Z)=(\ell,17-\ell,8).
+\]
+A \emph{skew} set contains exactly one residue from each nonzero opposite pair and omits zero. Thus \(Z\) has \(2^8=256\) choices. The origins of \(A,B\) may be shifted independently. For \(X,Y\) take the least integer mask in each translation class, using bit \(i\) for residue \(i\). A nonempty proper subset of a prime cycle has no nonzero period. This leaves \(\binom{17}\ell/17\) choices for each, namely 1,144 or 728. Keep every \(Z\).
+
+Check the 120 triples \(C_0,C_i,C_j\), \(0<i<j\), and then the sixteen pairs \(C_0,C_i\). Translation covers the others. Only \(\ell=11\) reaches the pair test. For a tight pair with \(q\) endpoints in \(B\) and \(2-q\) in \(C\), \(q=0,1\), write \(u,v,w\) for its predecessor counts in \(A,B,C\). No fixed vertex contributes. The three moving inequalities \eqref{eq:cap} read
+\[
+\begin{aligned}
+ 8u+6v+11w &\le102-u,\\
+ 11u+8v+6w &\le102-v-6q,\\
+ 6u+11v+8w &\le102-w-6(2-q).
+\end{aligned}
+\]
+Apply these with \(q=0\) to tight \(CC\) pairs. Add a target \(B_0\). Its moving predecessors are a six-set \(U\) in \(A\), a skew set \(H\) in \(B\) and the complement of \(Y\) in \(C\). Include all \(12\,376\cdot256\) choices of \(U,H\), with no further shifts removed. For each \(B_0,C_i\) and each contribution from \(U\), store the \(H\)'s meeting the pair bound and, at equality, the inequalities with \(q=1\). Intersect these lists over all \(i\) for each \(U\). Finally require five common predecessors on all 136 triples \(B_0,C_i,C_j\) with \(i<j\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(\ell\)&\(XYZ\)&\(CCC\ge5\)&\(CC\ge11\)&\eqref{eq:cap} on \(CC\)&\(BC\) extensions&\(BCC\ge5\)\\
+\midrule
+10&335,036,416&0&---&---&---&---\\
+11&135,675,904&97,168&85,328&7,616&385,648&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \file{seventeen.cpp} also builds all arcs from 51 moving sources to the 18 targets for each of the 385,648 extensions. The minimum on \(BCC\) is \(1,2,3,4\) on \(2\,048,99\,232,282\,000,2\,368\) extensions respectively. At \(\ell=10\) the weaker \(CCC\ge4\) admits 977,664 choices. Neither value of \(\ell\) allows the required minimum of five.

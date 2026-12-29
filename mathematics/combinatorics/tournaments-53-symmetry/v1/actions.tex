@@ -1,0 +1,61 @@
+\newpage
+\section{Reducing the action}\label{sec:actions}
+Assume henceforth that \(T\) satisfies the hypotheses of Theorem~\ref{thm:main}. An automorphism of prime order \(p\ge13\) consists of \(m\ge1\) cycles of length \(p\) and \(f=53-mp\) fixed vertices. Each moving orbit is regular with \(h=(p-1)/2\) wins per vertex by transitivity. Each fixed vertex either beats an entire orbit or loses to it.
+
+\begin{lemma}\label{lem:moving}
+Every moving vertex has indegree at least 24.
+\end{lemma}
+\begin{proof}
+If \(d(v)=23\), each member of \(D(v)\) has at least eleven predecessors there. Thus \(D(v)\) is regular. Each member beats some \(z\in D(v)\) and belongs to the predecessor set of the tight pair \(v,z\). All members therefore have global indegree at least 25. But \(h\) of them are in the orbit of \(v\) and have indegree 23.
+\end{proof}
+
+The following list accounts for all 18 possibilities, since \(p\le53\) and \(mp\le53\).
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\(m\)&Primes \(p\)&Reduction\\
+\midrule
+1&\(13,17,19,23,29,31,37,41,43,47\)&Fixed vertices\\
+1&\(53\)&Full cycle\\
+2&\(13,17,19,23\)&Fixed vertices\\
+3&\(13\)&Fixed vertices\\
+3&\(17\)&Two fixed vertices, then cyclic blocks\\
+4&\(13\)&One fixed vertex, then cyclic blocks\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{One moving orbit}
+Let \(A\) be that orbit and first suppose \(f>0\). Write \(X\) for the fixed vertices beating \(A\) and \(t=\abs X\). Since \(h\le23\), Lemma~\ref{lem:moving} gives \(t>0\). For \(x\in X\) and \(a\in A\), the common predecessors of \(x,a\) are precisely the predecessors of \(x\) in \(X\). Hence \(t\ge23\) by averaging. The mean global indegree on \(X\) is at most \((t-1)/2+f-t=f-(t+1)/2\), at most 22 if \(p\ge19\).
+
+For \(p=13,17\) we have \(f\le40\) and \(h\le8\). For every fixed \(y\notin X\), the set \(Z=X\cap D(y)\) has size at least \(11-h>0\) by considering \(D(y,a)\). For \(x\in Z\) the predecessors of \(y,a,x\) are exactly the predecessors of \(x\) in \(Z\), so \(\abs Z\ge11\). Counting edges into \(X\) now gives
+\[
+ 23t\le \binom t2+(40-t)(t-11),
+ \qquad t^2-55t+880\le0,
+\]
+impossible since the discriminant is \(-495\).
+
+If \(f=0\), label the 53 vertices by residues in cycle order. The predecessors of zero choose one residue in each pair \(\{i,-i\}\), \(1\le i\le26\). Those of \(j\) are their translate by \(j\). Every quartet translates to one containing zero. For each of the \(2^{26}=67\,108\,864\) choices, \file{cyclic.cpp} finds a quartet through zero with empty intersection of its four predecessor sets. This reproduces the cyclic exclusion.
+
+\newpage
+\subsection{Two moving orbits}
+Let \(X,Y\) be the fixed vertices beating \(A,B\), respectively. If \(X\cap Y\ne\varnothing\), each member has at least five predecessors there, by taking it with \(a\in A,b\in B\). The intersection then has at least eleven members. Since both moving orbits lose to it, its mean global indegree is at most \(f-6\le21\), impossible. Thus \(X,Y\) are disjoint.
+
+If both are empty, the moving mean indegree is \((2p-1)/2<23\). Suppose both are nonempty. For \(y\in Y\) and \(x\in X\), all predecessors of \(x,y,a\) lie in \(X\cap D(y)\), since no moving vertex beats both \(x\) and \(y\). This set is nonempty. Taking \(x\) in it shows that its minimum internal indegree is at least five. Each \(y\) therefore has at least eleven predecessors in \(X\), and conversely. This requires
+\[
+11(\abs X+\abs Y)\le\abs X\abs Y\le(\abs X+\abs Y)^2/4,
+\]
+whereas \(0<\abs X+\abs Y\le f\le27\).
+
+By symmetry the only remaining case has \(X\ne\varnothing\) and \(Y=\varnothing\). Then \(D(x,b)\) for \(x\in X\) consists of the \(h\) internal predecessors of \(b\) in \(B\). Only \(p=23\) reaches eleven, with equality. Each vertex of \(B\) belongs to such a tight predecessor set, so has indegree at least 25. It beats eleven vertices in \(B\) and all seven fixed vertices, leaving at most \(52-25-11-7=9\) wins in \(A\). But this gives
+\[
+115\le\sum_{a\in A}\abs{D(x,b,a)}\le11\cdot9=99 .
+\]
+
+\subsection{Three or four moving orbits}
+\emph{Three 13-cycles.} If a fixed vertex \(x\) beats \(A,B\), it must lose to \(C\) since every outdegree is at most 29. For \(c\in C\), at most six members of \(D(x,c)\) are moving. Choose five fixed members \(y\), each beating \(C\). No vertex of \(A\) or \(B\) beats \(x\), and no vertex of \(C\) beats \(y\). Thus all predecessors of \(x,y\) are fixed, so each \(y\) has at least eleven fixed predecessors. Yet their average fixed indegree is at most \(2+8=10\) since \(x\) loses to all five. Thus each of the fourteen fixed vertices beats at most one orbit. The moving mean indegree is at most \(19+14/3<24\), contrary to Lemma~\ref{lem:moving}.
+
+\emph{Three 17-cycles.} Write \(f_0\to g_0\) for the fixed edge. Each endpoint beats at most one orbit. If both beat \(A\), delete \(g_0\). Every remaining quartet beaten by \(g_0\) lies in \(A\) and is also beaten by \(f_0\). Hence \(S_4\) persists. Add a new fixed sink. Quartets containing it have a predecessor by the triple bound on the remaining tournament. This preserves the action and reduces the common-target case to \(f_0\) beating \(A\) and the new sink beating no orbit. Up to renaming, the ordered targets to test are
+\((\blank,\blank),(\blank,A),(A,\blank),(A,B)\), where a dash means none.
+
+\emph{Four 13-cycles.} The single fixed vertex \(F\) beats \(k=0,1,2\) orbits. Name them first in the order \(A,B,C,D\). For \(k=0\) the fixed point is a sink, so its deletion would preserve \(S_4\). We include this case directly to keep the proof independent of the order-52 result.

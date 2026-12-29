@@ -1,0 +1,26 @@
+\newpage
+\section{Known bounds and local equalities}\label{sec:local}
+Reid et al.~\cite[p.~166]{R} report Fisher's rotational minimum of 67 for domination number five. At 53 the domination number is at most five. Indeed, a vertex of indegree at most 26 together with a dominating set of its in-neighbourhood dominates the tournament. That neighbourhood can be dominated by at most four vertices by Lemma~\ref{lem:local} below. Direct cyclic computations at 53 also appear in \cite{Canli,Jain}. We repeat this case as a check.
+
+Beltran \cite{B} treats two equal cycles and at most one fixed vertex through order 66. At 53 this would require cycles of even length 26, impossible by taking a power giving an involution. Two prime cycles here leave at least seven fixed vertices. The hardest cases have more cycles still. Deleting a fixed vertex in general can destroy \(S_4\) by removing the only predecessor of a quartet.
+
+Let \(d(x)=\abs{D(x)}\) be the indegree. Call a pair \(P\) \emph{tight} if \(\abs{D(P)}=11\). We recall the local incidence argument in \cite{P,CP,J}. Mukunda \cite[Lemma~6.1 and proof of Lemma~6.2]{M} shows that every member of \(D(P)\) for a tight pair \(P\) has indegree at least 25. This bound also holds for every in-neighbour of a vertex of indegree 23, an observation we use in Lemma~\ref{lem:moving}. Patel's row identity \cite{P} gives both equality conclusions below. Jugosky \cite{J} treats order 53, including an additional global degree bound. We need only the following elementary estimates.
+
+\begin{lemma}\label{lem:local}
+In any \(S_4\) tournament of order at least four, triples, pairs and single vertices have at least \(5,11,23\) common predecessors, respectively. If \(P\) is tight and \(R=D(P)\), then
+\begin{enumerate}
+\item each member of \(R\) beats five members of \(R\) and each outsider beats at most six,
+\item distinct \(u,v\in R\) have at least twelve common predecessors, and \(d(u)\ge25\),
+\item if \(u\in R\) and \(d(u)=25\), then \(\abs{D(u,v)}=12\) for every other \(v\in R\), and each predecessor of \(u\) outside \(R\) beats six members of \(R\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every set of at most three targets has a predecessor by extension. If \(1\le\abs{D(L)}\le4\) for a triple \(L\), extend \(D(L)\) to a quartet and let \(y\) beat it. Then \(y\notin L\), since every member of \(D(L)\) beats \(L\). The quartet \(L\cup\{y\}\) has no predecessor. Thus \(\abs{D(L)}\ge5\). For any pair \(P\), each \(z\in D(P)\) has at least five predecessors inside \(D(P)\), by adding \(z\) to \(P\). Averaging gives \(\abs{D(P)}\ge11\). Repeating gives \(d(x)\ge23\), hence order at least 47.
+
+At equality for \(P\), the tournament on \(R\) is regular. An endpoint beats none of \(R\). Any other outsider loses to at least five members by the triple bound. For \(u,v\in R\), the nine triples extending them within \(R\) need at least 45 predecessors with multiplicities. Each common predecessor contributes at most four, giving \(\abs{D(u,v)}\ge12\). Summing at \(u\),
+\[
+120\le\sum_{v\in R\setminus\{u\}}\abs{D(u,v)}
+\le5\cdot4+(d(u)-5)\cdot5 .
+\]
+The five internal predecessors contribute four each and every other one at most five. This proves the degree bound and both equality statements.
+\end{proof}

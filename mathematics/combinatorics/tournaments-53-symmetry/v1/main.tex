@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\input{estilo.tex}
+\pdftrailerid{}
+\newcommand{\ResearchAdrian}{Adrián Castro Puertas}
+\ResearchSetup{Prime-order automorphisms of 53-vertex tournaments with no dominating four-set}{\ResearchAdrian}{Prime-order automorphisms at order 53}{Combinatorics}{Preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\makeatletter
+\let\ReadTable\@@input
+\makeatother
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\blank}{\text{--}}
+\begin{document}
+\ResearchOpening
+\vspace{-9pt}
+{\centering\small\href{https://orcid.org/0009-0002-2789-4772}{ORCID 0009-0002-2789-4772}\par}
+\begin{abstract}
+Suppose every four vertices of a tournament on 53 vertices have a common predecessor. We prove that every prime divisor of the order of its automorphism group belongs to \(\{3,5,7,11\}\). The exclusion of a single 53-cycle is known. The main cases are three 17-cycles with two fixed vertices and four 13-cycles with one fixed vertex. We bound incidences between orbits using pairs with exactly eleven common predecessors. Exact finite checks then rule out the remaining arrangements of cyclic blocks, including 46 numerical possibilities at 13. The argument leaves open whether such a tournament exists.
+\end{abstract}
+\input{question}
+\input{local}
+\input{actions}
+\input{quotients}
+\input{seventeen}
+\input{thirteen}
+\input{offsets}
+\input{columns}
+\input{fixed}
+\input{verification}
+\input{references}
+\end{document}

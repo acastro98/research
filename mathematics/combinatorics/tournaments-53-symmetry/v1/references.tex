@@ -1,0 +1,58 @@
+\newpage
+\section{Scope of the result}
+The multi-cycle obstruction combines local constraints on tight predecessor sets with consistency between translated blocks. Row 1.22 illustrates the role of mixed triples. Millions of relative placements meet the mixed pair bound, but every one fails on a triple. A cyclic search on all 53 vertices imposes different incidences and would not give this test.
+
+The proof is computer-assisted. It uses no classification of tournaments, no general minimum-indegree-24 result at 53 and no computed exclusion at order 52. It gives no answer for the smaller odd primes or for an asymmetric tournament. In particular it neither constructs an \(S_4\) tournament on 53 vertices nor rules out one without the symmetries studied here.
+
+\section*{Contributions and use of AI}
+Adrián Castro Puertas selected the question and authorised the investigation. OpenAI Codex developed the mathematical argument, wrote the programs, compared sources and drafted the paper. Separate AI agents checked parts of the argument and implemented further enumerations. ChatGPT Pro reviewed an earlier draft and the same twenty proof files. Independent human mathematical verification is pending.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\bibitem{E}
+P.~Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1963-08.pdf}{On a problem in graph theory}.
+\emph{The Mathematical Gazette} \textbf{47} (1963), 220--223.
+\bibitem{EP}
+T.~F.~Bloom.
+\href{https://www.erdosproblems.com/902}{Erd\H{o}s Problem \#902}.
+Problem statement, consulted 29 December 2026.
+\bibitem{CP}
+Adri\'an Castro Puertas.
+\href{https://hexagonmath.org/2612.06504v1}{Dominating four-sets in tournaments of order 52}.
+Hexagon 2612.06504v1, 23 December 2026. Theorem 1 and local incidence identities.
+\bibitem{GS}
+R.~L.~Graham and J.~H.~Spencer.
+\href{https://doi.org/10.4153/CMB-1971-007-1}{A constructive solution to a tournament problem}.
+\emph{Canadian Mathematical Bulletin} \textbf{14} (1971), 45--48.
+\bibitem{R}
+K.~B.~Reid, A.~A.~McRae, S.~M.~Hedetniemi and S.~T.~Hedetniemi.
+\href{https://ajc.maths.uq.edu.au/pdf/29/ajc_v29_p157.pdf}{Domination and irredundance in tournaments}.
+\emph{Australasian Journal of Combinatorics} \textbf{29} (2004), 157--172. See p.~166 and reference 4 for D.~Fisher's 1996 private communication.
+\bibitem{Canli}
+A.~Canli.
+\href{https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/README.md\#L71-L103}{Computations for Erd\H{o}s Problem 902}, \S3.
+\href{https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/902/results/circ_sweep.log\#L4}{Cyclic enumeration log}, 16 November 2026, line 4.
+\bibitem{Jain}
+BhavJain07.
+\href{https://github.com/BhavJain07/open-problems-results/blob/f43c20a22a654d3e85a3ccdf5ce332f817278532/results/erdos-902/WRITEUP.md\#L17}{Cayley tournaments with property \(S_4\) below 67 vertices}, Theorem A. Repository write-up, consulted 29 December 2026.
+\bibitem{B}
+J.~Beltran.
+\href{https://erdosproblemaday.com/submission/x94yf8}{Two equal cycles in tournaments with property \(S_4\)}.
+Submission of 27 December 2026.
+\href{https://github.com/Mandrilsquad1441/erdos-resultados/blob/0b4a07e8967769b2d708b4bfb48f7a6a6585fbcd/erdos902/cuerpo_envio.md\#L41-L74}{Theorem 1 and Lemmas 1--2}.
+\bibitem{P}
+Z.~Patel.
+\href{https://gist.github.com/Kapersky1337/5dc6b7804f0a0fcea5db54c5724e9e57/db68621f1f4a3c59bbc5ba71ca344b587a0be140\#file-six-tex-L28}{Where the extra losses fall}.
+Working note, 13 December 2026, \file{six.tex}, lines 28--42.
+\bibitem{J}
+Jugosky.
+\href{https://erdosproblemaday.com/submission/2fjndm}{Minimum indegree at order 53}.
+Submission of 25 December 2026, proof of the local degree and equality estimates.
+\bibitem{M}
+V.~Mukunda.
+\href{https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/1eed1fd1454d2174bf79e482df0078008db5bcc4/paper/schutte_lower_bounds.pdf\#page=7}{Improved lower bounds for Sch\"utte's tournament problem (Erd\H{o}s Problem \#902)}.
+Manuscript dated 25 November 2026, p.~7.
+\end{thebibliography}
+\endgroup

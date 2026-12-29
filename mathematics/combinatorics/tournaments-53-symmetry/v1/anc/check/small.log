@@ -1,0 +1,71 @@
+17 fixed -1 -1 degree 444 means 16 profiles 4
+17 fixed -1 0 degree 558 means 16 profiles 4
+17 fixed 0 -1 degree 558 means 16 profiles 4
+17 fixed 0 1 degree 684 means 24 profiles 4
+17 fixed 0 0 degree 678 means 16 profiles 12 (sink reduction control)
+13 k 0 degree 110784 canonical 4630 means 27 profiles 4
+0.1 3 8 9 5 4 6 offsets AD need 8 tested 225280 eligible 0 after-self 0 pass 0
+0.2 3 8 9 6 4 7 offsets AB need 7 tested 90112 eligible 4716 after-self 744 pass 0
+0.3 4 6 9 7 4 6 offsets BD need 6 tested 225280 eligible 13436 after-self 3728 pass 0
+0.4 4 8 8 5 6 6 single B 478 45999360/2473260/0 quartets 0
+13 k 1 degree 155748 canonical 25972 means 140 profiles 26
+1.1 3 8 9 5 4 6 offsets AD need 8 tested 225280 eligible 0 after-self 0 pass 0
+1.2 3 8 9 6 4 7 offsets AB need 7 tested 90112 eligible 4716 after-self 744 pass 0
+1.3 4 5 10 7 4 5 offsets BD need 8 tested 225280 eligible 0 after-self 0 pass 0
+1.4 4 6 10 6 4 5 offsets AD need 7 tested 90112 eligible 4716 after-self 744 pass 0
+1.5 4 6 9 7 4 6 offsets BD need 6 tested 225280 eligible 13436 after-self 3728 pass 0
+1.6 4 6 9 8 3 7 offsets BD need 7 tested 90112 eligible 4716 after-self 744 pass 0
+1.7 4 7 9 6 4 6 offsets AD need 6 tested 225280 eligible 13436 after-self 3728 pass 0
+1.8 4 7 9 7 4 7 offsets AB need 6 tested 225280 eligible 13436 after-self 3728 pass 0
+1.9 4 7 9 8 3 8 offsets AB need 8 tested 225280 eligible 0 after-self 0 pass 0
+1.10 4 8 8 5 6 6 single B 478 reused
+1.11 5 6 9 6 5 5 single C 668 110398464/19805484/0 quartets 0
+1.12 5 6 9 7 4 6 single C 677 147197952/17537040/24 quartets 0
+1.13 5 6 8 8 4 7 single D 478 reused
+1.14 5 6 8 9 3 9 offsets BC need 8 tested 225280 eligible 0 after-self 0 pass 0
+1.15 5 7 7 3 9 4 offsets BC need 7 tested 90112 eligible 4716 after-self 744 pass 0
+1.16 5 7 7 4 8 5 single C 478 reused
+1.17 5 7 8 7 4 7 offsets AD need 4 tested 405504 eligible 1932 after-self 1296 pass 0
+1.18 5 7 8 8 4 8 tight BB 34499520/3351624/25668 sums 96 equality 2784 both 0
+1.19 5 7 8 8 4 9 offsets BC need 7 tested 405504 eligible 0 after-self 0 pass 0
+1.20 5 7 8 9 3 9 offsets AB need 4 tested 405504 eligible 1932 after-self 1296 pass 0
+1.21 6 6 7 4 9 4 offsets BC need 6 tested 225280 eligible 13436 after-self 3728 pass 0
+1.22 6 6 8 4 9 3 paired A 110398464/340800/2376 B 25555200/3977688/112772 join 2469684 shifted 417376596 AB 36527292 AAB4 2461488 AAB5 0
+1.23 6 6 8 5 7 4 single D 478 reused
+1.24 6 7 7 3 9 3 offsets BD need 6 tested 225280 eligible 0 after-self 0 pass 0
+1.25 6 7 7 4 8 4 single D 478 reused
+1.26 6 7 7 4 9 4 paired A 147197952/75648/80 B 25555200/3977688/112772 join 100496 shifted 16983824 AB 204336 AAB4 1244 AAB5 0
+13 k 2 degree 210948 canonical 52737 means 51 profiles 16
+W first 12 both 52
+shape 3 8 tried 28314 self 1248 accepted 0
+shape 3 9 tried 15730 self 15730 accepted 52
+shape 4 8 tried 70785 self 21606 accepted 0
+shape 4 9 tried 39325 self 39325 accepted 7000
+shape 5 7 tried 169884 self 3432 accepted 0
+shape 5 8 tried 127413 self 85371 accepted 6948
+shape 5 9 tried 70785 self 70785 accepted 174840
+shape 6 6 tried 226512 self 234 accepted 60
+shape 6 7 tried 226512 self 76726 accepted 5716
+shape 7 5 tried 169884 self 3432 accepted 0
+shape 7 6 tried 226512 self 76726 accepted 8680
+shape 8 4 tried 70785 self 21606 accepted 36
+shape 8 5 tried 127413 self 85371 accepted 22944
+shape 9 5 tried 70785 self 70785 accepted 428688
+2.1 4 5 10 8 4 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.2 5 4 10 8 5 6 W 16 Cartesian 20436 pairs 36 all-F 0 pass 0
+2.3 5 5 9 8 4 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.4 5 5 10 8 4 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.5 5 6 8 8 4 7 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.6 5 6 8 9 4 7 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.7 6 4 10 8 5 6 W 16 Cartesian 20436 pairs 36 all-F 0 pass 0
+2.8 6 4 9 9 5 6 W 28 Cartesian 3480 pairs 0 all-F 0 pass 0
+2.9 6 5 9 8 5 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.10 6 5 10 8 4 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.11 6 5 9 9 4 7 W 28 Cartesian 3480 pairs 0 all-F 0 pass 0
+2.12 6 6 8 7 6 6 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.13 6 6 8 8 4 7 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.14 6 6 8 8 5 7 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.15 6 6 8 9 5 7 W 0 Cartesian 0 pairs 0 all-F 0 pass 0
+2.16 6 7 7 6 7 6 W 52 Cartesian 6784 pairs 6056 all-F 5908 pass 0
+W triple minima 0 1952 3604 352 0
+All 46 order-13 quotient words excluded.

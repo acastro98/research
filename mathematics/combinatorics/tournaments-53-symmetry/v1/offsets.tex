@@ -1,0 +1,30 @@
+\newpage
+\section{Cyclic blocks and incompatible offsets}\label{sec:offsets}
+Now work in \(G=\Z/13\Z\). Use a column convention throughout the rest of the proof. The mask \(M_{iT}\) lists the \emph{sources in \(i\)} beating \(T_0\). Those beating \(T_j\) are \(M_{iT}+j\). For different moving orbits,
+\begin{equation}\label{eq:rev}
+ M_{Ti}=\rho(M_{iT}),\qquad \rho(X)=G\setminus(-X).
+\end{equation}
+Indeed, \(T_s\) beats \(i_0\) exactly when \(i_{-s}\) fails to beat \(T_0\). An internal mask is skew, with 64 choices. The program checks \(\rho^2(X)=X\) on all \(2^{13}\) masks.
+
+Each nonempty proper subset of size \(a\) has a unique translate of index sum zero, since translating by \(j\) adds \(aj\) to the sum. Call this translate normalised. Empty and full masks have just one translate. For a single target orbit the other three origins can be shifted independently. Internal masks are unchanged by shifts of origin. When combining columns we specify exactly which shifts remain free. We never identify masks by multiplying indices by a common unit.
+
+\subsection{The offset test}
+In each row marked \(TU_q\), \(F\) cannot beat both orbits. Put \(c_j=\abs{D(T_0,U_j)}\). Counting wins in \(U\) of each predecessor of \(T_0\) gives
+\[
+ \sum_{j\in G}c_j=\sum_{i=A}^D w_{iT}w_{iU},\qquad
+ q=156-\sum_{i=A}^D w_{iT}w_{iU}.
+\]
+Each \(c_j\ge11\), so at least \(q\) offsets must be tight, since \(13\cdot12=156\). Enumerate the normalised \(x=M_{TU}\) and all skew \(y=M_{TT},z=M_{UU}\). For each \(j\), the common predecessors within the two orbits are
+\[
+ S_j=y\cap(x+j),\qquad V_j=\rho(x)\cap(z+j).
+\]
+Call \(j\) eligible if \((\abs{S_j},\abs{V_j})\) occurs in positions \(T,U\) of some composition of eleven among the four moving classes satisfying their four inequalities \eqref{eq:cap}. Every tight offset is eligible.
+
+Suppose \(j\) is tight. For \(s\in S_j,v\in V_j\), Lemma~\ref{lem:local} gives \(\abs{D(T_s,U_v)}\ge12\), hence \(c_{v-s}\ge12\) by translation. Consequently any \(q\) tight offsets form a subset \(J\) of the eligible offsets satisfying
+\[
+             J\cap(V_j-S_j)=\varnothing\quad\text{for every }j\in J.
+\]
+This condition includes \(j\) itself. The test in \file{offsets.hpp} enumerates all \(q\)-subsets for each of the \(64^2\binom{13}{w_{TU}}/13\) choices per row. None works in any of the 19 rows.
+
+\emph{Example.} Row 1.15 has \(\sum c_j=35+18+60+36=149\), so \(q=7\). Take
+\(x=\{1,2,10\}\), \(y=\{1,2,3,4,5,6\}\), \(z=\{1,2,4,5,7,10\}\). The admissible size pairs are \((0,4),(1,4),(2,4)\). The eligible offsets are \(1,2,6,7,9,10,11\). But \(S_2=\{3,4\}\) and \(V_2=\{4,6,7,9\}\), so \(6-4=2\) forbids 2 itself. Only six candidates remain. Across all 90,112 choices, 4,716 have enough eligible offsets and 744 still do after removing such conflicts. None passes the subset test.

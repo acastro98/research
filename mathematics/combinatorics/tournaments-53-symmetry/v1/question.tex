@@ -1,0 +1,15 @@
+\section{The question at order 53}
+A permutation of 53 vertices can fix one vertex and rotate four disjoint sets of thirteen simultaneously. Suppose it preserves every edge of a tournament. Can each set of four vertices still have a common predecessor? This action allows six different blocks of edges between moving orbits, each with its own relative positions. There is no requirement that one rotation act transitively on all 53 vertices.
+
+Write \(x\to y\) when \(x\) beats \(y\). A tournament orients each pair in exactly one direction and has no loops. Write \(D(S)\) for the vertices beating every member of \(S\), and use \(D(x,y,\ldots)\) for a list of targets. The property \(S_4\) requires \(D(S)\ne\varnothing\) whenever \(\abs S=4\). A dominating set beats all outside vertices collectively. A four-set is dominating exactly when it has no common predecessor. Since smaller dominating sets can be enlarged, \(S_4\) at this order is equivalent to domination number at least five.
+
+\begin{theorem}\label{thm:main}
+If \(T\) is a tournament on 53 vertices with property \(S_4\), then
+\(\abs{\operatorname{Aut}(T)}\) has no prime divisor \(p\ge13\).
+\end{theorem}
+
+By Cauchy's theorem it suffices to exclude automorphisms of prime order in this range. An involution would interchange two vertices and reverse their edge. Thus only \(3,5,7,11\) can be prime divisors. The trivial group is allowed.
+
+Sch\"utte's function \(f(4)\) is the smallest order, at least four, of an \(S_4\) tournament \cite{E,EP}. The order-52 exclusion \cite{CP} and the quadratic-residue example at 67 \cite{GS} give the reported interval \(53\le f(4)\le67\). An example at a smaller order could be enlarged by adding sinks, as every triple already has a predecessor. Theorem~\ref{thm:main} restricts the symmetries of a possible example at the lower endpoint. It leaves both bounds unchanged.
+
+The proof passes from the permutation to the number of edges between its orbits, then to the edges themselves. The link between these steps is a pair with exactly eleven common predecessors. Such a pair forces many local equalities. In particular two of its predecessors cannot themselves form another such pair. For a cyclic action, this simple observation can forbid several relative positions at once.
