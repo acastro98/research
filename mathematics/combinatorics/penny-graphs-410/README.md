@@ -33,7 +33,7 @@ python3 -I -B anc/verify.py
 
 Expect 966 unit contacts, no overlaps, 128 marks and `PASS 64/205 < 69/221`. Six negative controls are deliberately rejected. The [constructor](v1/anc/construct.py) builds the coordinates and the [standalone checker](v1/anc/audit.py) works from the [exact table](v1/anc/cell.json). The [figure](v1/cell.tex) can be rebuilt with [draw.py](v1/anc/draw.py).
 
-The [Lean proof](v1/formal/ExactCoin.lean) uses Lean 4.8.0 and Mathlib v4.8.0. It covers the explicit encoded instance, the finite patches and the upper bound on the limiting guarantee. The [guide](v1/VERIFY.md) gives the checked commands, proof statements and separate checks for the transcription and the PDF.
+The [Lean proof](v1/formal/ExactCoin.lean) uses Lean 4.8.0 and Mathlib v4.8.0. It covers the explicit encoded instance, the finite patches and the upper bound on the limiting guarantee. The [guide](v1/VERIFY.md) gives the checked commands, proof statements and separate checks for the transcription and the PDF. [Optional replay of the compiled module with lean4checker](LEAN4CHECKER.md).
 
 ## Contributions and status
 
